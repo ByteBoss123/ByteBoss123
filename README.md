@@ -27,6 +27,7 @@ These are portfolio evaluation results, not claims of commercial production perf
 - **Machine Learning Engineer Co-Op, CEC TechConnect DC** (Feb–Apr 2026): built geospatial clustering and logistic regression over 1,500+ grant applications and $19.4M in requested funding across eight DC wards, reducing analysis time by 40%. Built a seven-source real-estate data pipeline, random-forest valuation model and image-based condition scoring.
 - **Data Science Intern, Smart Mieten Tech** (2023–2024): fraud classification on 300K+ regulated financial records and warehouse ETL that reduced data refresh time by 35%.
 - **Data Analyst Intern, Pantechelearning** (2021–2023): SQL data-quality workflows behind six dashboards serving 1,000+ learners.
+- **Orientation Leader, George Mason University** (Jul–Sep 2025): led orientation for 100+ incoming students.
 
 ## Additional research and analytics
 
