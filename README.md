@@ -21,6 +21,10 @@ Open to Applied AI Engineer, Machine Learning Engineer and Data Scientist roles.
 
 These are portfolio evaluation results, not claims of commercial production performance. See the linked repositories for methods and limitations.
 
+## How I work with AI
+
+I use AI coding assistants to move faster, and I treat their output as untrusted until it is checked. In [Grocery Retail Data Quality](https://github.com/ByteBoss123/grocery-retail-data-quality), a reconciliation check caught a null-handling bug in AI-assisted pipeline code that was silently dropping 2,158 rows; the Spark job now certifies 98.05% of 1.47M real transactions and quarantines the rest.
+
 ## Experience
 
 - **Business Data Scientist, Pearmund Cellars** (Jan–Sep 2026): consolidated 3M+ transactions across 12 vintages into PostgreSQL with Python/Pandas ETL, reducing nightly runtime from 80 to 44 minutes. Built three Tableau sales KPI dashboards; analysis supported a shift of 2,400 bottles from wholesale to retail, capturing $43,200 in incremental retail margin.
