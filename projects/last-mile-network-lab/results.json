@@ -1,0 +1,71 @@
+{
+  "routes": 60,
+  "stops": 8490,
+  "packages": 14767,
+  "wage_per_hour": 21.221153846153847,
+  "cpp": {
+    "actual": 0.648753,
+    "ortools_1_wave": 0.636632,
+    "ortools_2_waves": 0.672083
+  },
+  "dph_stops_per_driver_hour": {
+    "actual": 18.806,
+    "ortools_1_wave": 19.164,
+    "ortools_2_waves": 18.154
+  },
+  "drive_time_cut_ortools_vs_actual": 0.0528,
+  "routes_ortools_shorter": 0.75,
+  "two_wave_finish_time_cut": 0.4249,
+  "service_share_of_driver_time": 0.6461,
+  "mdp": {
+    "routes": 50,
+    "zones_range": [
+      4,
+      9
+    ],
+    "zones_median": 6,
+    "dp_zone_time_cut_vs_actual": 0.0446,
+    "qlearn_matches_dp": "49/50",
+    "qlearn_failed_route": "9 zones, +16.7% vs optimum"
+  },
+  "calibration_station_to_stop": {
+    "intercept_s": 741.3,
+    "s_per_m": 0.05594,
+    "mae_s": 168.8,
+    "pairs": 8490
+  },
+  "network": {
+    "h3_res": 6,
+    "hexes": 229,
+    "stations": 6,
+    "gurobi_vars": 1374,
+    "daily_packages": 17702,
+    "stem_min_actual": 28.4886,
+    "stem_min_optimized": 27.3902,
+    "dark_mode_stem_min": {
+      "DLA3": 28.0877,
+      "DLA4": 28.6787,
+      "DLA5": 28.4908,
+      "DLA7": 30.689,
+      "DLA8": 28.8339,
+      "DLA9": 32.8461
+    },
+    "dark_mode_overflow_pkgs": 0,
+    "dark_mode_stem_increase": {
+      "DLA3": 0.0255,
+      "DLA4": 0.047,
+      "DLA5": 0.0402,
+      "DLA7": 0.1204,
+      "DLA8": 0.0527,
+      "DLA9": 0.1992
+    },
+    "dark_mode_cpp_increase_usd": {
+      "DLA3": 0.002,
+      "DLA4": 0.0037,
+      "DLA5": 0.0032,
+      "DLA7": 0.0095,
+      "DLA8": 0.0041,
+      "DLA9": 0.0157
+    }
+  }
+}
