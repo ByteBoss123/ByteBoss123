@@ -33,7 +33,7 @@ Dec 2010 to Dec 2011. `data/download.sh` fetches it and verifies its SHA-256.
    (Nov 2011 for 296 of 300).
 4. `src/plot.py`: the shrinkage chart above.
 
-Run everything: `pip install -r requirements.txt && bash run.sh` (about a minute on a laptop CPU).
+Run everything: `pip install -r requirements.txt && bash run.sh`. Runtime depends on the sampler and MILP solver. The script also evaluates the risk-aware extension below.
 
 ## Limitations
 
@@ -42,7 +42,24 @@ Run everything: `pip install -r requirements.txt && bash run.sh` (about a minute
   responding to a price cut. A -3.75 catalog elasticity is high for retail; treat the optimizer's revenue
   projections as an upper bound until tested with a randomized price experiment.
 - The optimizer plans on posterior-mean elasticities, so it ignores uncertainty; the posterior check shows the
-  plan overspends the budget about half the time. A production version would add a budget buffer or optimize
-  expected value over draws.
+  plan overspends the budget about half the time. The risk-aware extension below addresses this at the model-scenario level; real-world budget risk remains unverified.
 - Constant elasticity is only trustworthy near observed prices; the selected 10% discounts stay inside that range.
 - One year of data, so trend and seasonality cannot be fully separated.
+
+
+## Risk-aware promotion allocation (extension)
+
+The original optimizer is retained as a historical benchmark: its posterior-mean plan exceeded the GBP 5,000 budget in 53.3% of posterior draws. The new `src/risk_optimizer.py` chooses discounts by maximizing average projected incremental revenue under budget constraints for each of 100 randomly selected joint posterior scenarios (seed 42). It compares with a mean-cost plan using those same design draws and evaluates both on the remaining posterior draws, without tuning on the evaluation draws.
+
+Run after generating the original clean inputs:
+
+```bash
+PYTHONPATH=src python -m pytest -q tests
+python src/risk_optimizer.py
+```
+
+Outputs: `results/risk_optimizer_summary.json` and `results/risk_optimizer_solution.csv`, with solver status/gap, expected and downside revenue, held-out budget exceedance, and selected discounts. A feasible incumbent may not be proven optimal; inspect solver status and gap. The scenario constraints protect only against design draws, not every possible future outcome.
+
+**Validation status:** four local synthetic tests passed (zero discount response, scenario feasibility and repeatability, tight budget, invalid input). The synthetic experiment (12 products, 120 simulated elasticity draws; 30 design/90 evaluation; GBP 500 budget) reduced held-out over-budget frequency from 35.6% to 1.1% with an 11.8% lower mean projected revenue. These are not the original retailer's results. Real-data rerun pending; no new retailer-level performance is claimed. The common-design mean-cost comparator differs from the original posterior-mean-elasticity plan. The equal budget is a cap, not equal realized spend.
+
+This is conditional model-risk analysis, not independent predictive validation or causal proof of price effects. Observational elasticity endogeneity remains a limitation; randomized price experiments would be needed for causal validation.

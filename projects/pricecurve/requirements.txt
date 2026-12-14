@@ -4,3 +4,5 @@ pymc>=5.10
 arviz>=0.17
 pulp==2.9.0
 matplotlib>=3.7
+scipy>=1.11,<2
+pytest>=8,<10
