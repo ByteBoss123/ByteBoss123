@@ -1,0 +1,101 @@
+{
+  "leg_models": {
+    "approach": {
+      "train_legs": 6403,
+      "test_legs": 12412,
+      "intercept_s": 47.599620454379846,
+      "s_per_m": 0.37542706281319466,
+      "test_mae_s": 112.25308814832272,
+      "test_mae_constant_speed_s": 138.44726362839995,
+      "error_reduction": 0.18919966197659088
+    },
+    "first": {
+      "train_legs": 1052,
+      "test_legs": 1608,
+      "intercept_s": 220.75269242278088,
+      "s_per_m": 0.2646207691799276,
+      "test_mae_s": 159.48498012741592,
+      "test_mae_constant_speed_s": 195.9712938211988,
+      "error_reduction": 0.18618192992629023
+    },
+    "drop": {
+      "train_legs": 6449,
+      "test_legs": 12548,
+      "intercept_s": 166.56642622134214,
+      "s_per_m": 0.30942028597920734,
+      "test_mae_s": 131.49501174738188,
+      "test_mae_constant_speed_s": 186.55956299669012,
+      "error_reduction": 0.295158020124035
+    }
+  },
+  "observed_fleet": {
+    "20221017": 151,
+    "20221018": 149,
+    "20221019": 157,
+    "20221020": 153,
+    "20221021": 161,
+    "20221024": 165
+  },
+  "calibration_abs_error_by_policy": {
+    "no_bundling": 0.24295626856689764,
+    "b3_cap5": 0.0520117546064068,
+    "b5_cap10": 0.06516734904594079
+  },
+  "reference_policy": "b3_cap5",
+  "validation": {
+    "20221020": {
+      "observed_ontime": 0.8441874619598296,
+      "simulated_ontime": 0.6835057821059038,
+      "sim_mean_bundle": 1.3542300669507
+    },
+    "20221021": {
+      "observed_ontime": 0.8378216636744464,
+      "simulated_ontime": 0.8438061041292639,
+      "sim_mean_bundle": 1.2621184919210053
+    },
+    "20221024": {
+      "observed_ontime": 0.8391013964784456,
+      "simulated_ontime": 0.7079538554948391,
+      "sim_mean_bundle": 1.3485124468731027
+    }
+  },
+  "fleet_needed_to_match_observed_ontime": {
+    "no_bundling": {
+      "couriers": {
+        "20221020": 176,
+        "20221021": 171,
+        "20221024": 188
+      },
+      "deliveries_per_courier_hour": 3.096421710573446,
+      "courier_minutes_per_order": 19.416119129943656,
+      "mean_bundle_size": 1.0
+    },
+    "b3_cap5": {
+      "couriers": {
+        "20221020": 163,
+        "20221021": 160,
+        "20221024": 177
+      },
+      "deliveries_per_courier_hour": 3.3142877052210786,
+      "courier_minutes_per_order": 18.145676135634652,
+      "mean_bundle_size": 1.2725862245250585
+    },
+    "b5_cap10": {
+      "couriers": {
+        "20221020": 159,
+        "20221021": 153,
+        "20221024": 170
+      },
+      "deliveries_per_courier_hour": 3.4381263616557733,
+      "courier_minutes_per_order": 17.493246274651533,
+      "mean_bundle_size": 1.5937668850625262
+    }
+  },
+  "h3": {
+    "cells": 29,
+    "district_ontime": 0.8457677233033074,
+    "weak_cells": 2,
+    "share_orders_in_weak_cells": 0.03910653399206736,
+    "weak_cell_ontime": 0.7829181494661922
+  }
+}

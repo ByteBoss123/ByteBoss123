@@ -1,0 +1,4 @@
+polars>=1.0
+numpy
+simpy
+h3>=4

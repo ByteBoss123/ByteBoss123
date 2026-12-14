@@ -1,0 +1,23 @@
+{
+  "pairs": 4000,
+  "test_pairs": 1002,
+  "circuity_median": 2.6827536869852198,
+  "circuity_p90": 4.982681628374512,
+  "straightline_model": {
+    "intercept_s": 87.15801372305371,
+    "s_per_m": 0.28604643054768325,
+    "r2_train": 0.16902521933416437
+  },
+  "test_MAE_s": 73.2721858195294,
+  "test_MAPE_pct": 58.87643038486723,
+  "test_share_off_by_over_60s": 0.44610778443113774,
+  "bundles_tested": 3000,
+  "bundle_accept_rate_osrm": 0.4523333333333333,
+  "bundle_accept_rate_straightline": 0.8676666666666667,
+  "decision_agreement": 0.502,
+  "straightline_accepts_osrm_rejects": 0.45666666666666667,
+  "straightline_rejects_osrm_accepts": 0.04133333333333333,
+  "h3_hexes": 9,
+  "h3_worst_hex_MAE_s": 115.90106428396604,
+  "h3_best_hex_MAE_s": 36.70941356314098
+}
