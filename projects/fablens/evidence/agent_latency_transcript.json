@@ -1,0 +1,56 @@
+{
+  "mode": "live_azure_latency_only",
+  "dataset": "real_uci_secom",
+  "case_count": 6,
+  "agent_passed": 6,
+  "manual_passed": null,
+  "agent_median_seconds_all": 2.791939100003219,
+  "matched_correct_cases": 0,
+  "evidence_unchanged": true,
+  "evidence_sha256": {
+    "metrics.json": "db6d1ea5a45e6fe9cf2ba5f05fb8f916de2c0099251d34d09b4181e7a85cf45e",
+    "analytics.db": "ae2cb3e7ed23da3dde4fd4ecc0ee5fc1556a7d8d2992fff86f72933ce54344cd"
+  },
+  "cases": [
+    {
+      "id": "yield_02",
+      "agent_seconds": 3.65080719999969,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    },
+    {
+      "id": "quality_02",
+      "agent_seconds": 2.6938379000057466,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    },
+    {
+      "id": "statistics_02",
+      "agent_seconds": 3.274310999986483,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    },
+    {
+      "id": "model_01",
+      "agent_seconds": 2.1645427999901585,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    },
+    {
+      "id": "multi_01",
+      "agent_seconds": 2.890040300000692,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    },
+    {
+      "id": "multi_02",
+      "agent_seconds": 2.6114234999986365,
+      "agent_pass": true,
+      "execution_path": "azure_or_openai_graph"
+    }
+  ],
+  "limitations": "Single session and operator; fixed manual-first order, learning effects possible. Manual time includes lookup and typing; agent time includes graph, network and automated checks. Correctness checks cover selected fragments, and agent additionally validates tool payloads and limits. Not a full semantic or production productivity study.",
+  "paired_time_reduction_pct": null,
+  "comparison_status": "No productivity claim: manual timings absent, a correctness check failed, or evidence changed.",
+  "provenance_note": "Transcribed from user-supplied PowerShell benchmark JSON, not independently executed in this environment."
+}
