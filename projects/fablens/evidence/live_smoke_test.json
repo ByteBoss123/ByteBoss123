@@ -1,0 +1,74 @@
+{
+  "status": "observed_success",
+  "provenance": "Sanitized structured transcription of user-supplied Windows PowerShell execution output on 2026-12-15 Eastern time; not independently rerun by the publisher.",
+  "dataset": "real_uci_secom",
+  "provider": "Azure OpenAI",
+  "model": "GPT-4.1-mini",
+  "framework": "LangGraph",
+  "agent_revision": "b5c579c1f20bd5b9bf74c7e9ce167cea70f8f8c6",
+  "tests": [
+    {
+      "description": "Combined summary requested get_report, get_statistics and get_model; final answer reported real dataset statistics and limitations.",
+      "final_answer_observed": true,
+      "tool_trace_provided": false,
+      "reported_sensor_ids": [
+        "sensor_059",
+        "sensor_247",
+        "sensor_519",
+        "sensor_021",
+        "sensor_103"
+      ]
+    },
+    {
+      "description": "Combined yield and model query with explicit message trace.",
+      "final_answer_observed": true,
+      "tool_trace_provided": true,
+      "calls": [
+        {
+          "name": "get_report",
+          "limit": 5,
+          "source": "metrics.json",
+          "tool_response_observed": true
+        },
+        {
+          "name": "get_model",
+          "limit": 5,
+          "source": "metrics.json",
+          "tool_response_observed": true
+        }
+      ]
+    }
+  ],
+  "verified_from_trace": {
+    "rows": 1567,
+    "sensors": 590,
+    "yield_rate": 0.9336311423101468,
+    "significant_train_associations_fdr_05": 13,
+    "model": "random_forest",
+    "holdout": {
+      "n": 314,
+      "failures": 17,
+      "average_precision": 0.066878221397478,
+      "roc_auc": 0.4981184392949099,
+      "brier": 0.058800295442883066,
+      "review_capacity": 32,
+      "failures_detected": 2,
+      "recall_at_capacity": 0.11764705882352941,
+      "precision_at_capacity": 0.0625,
+      "random_expected_failures": 1.732484076433121,
+      "ap_lift_vs_prevalence": 1.2352800893416525
+    },
+    "baseline": {
+      "average_precision": 0.054140127388535034,
+      "roc_auc": 0.5,
+      "brier": 0.05192244812045684,
+      "failures_detected": 1
+    }
+  },
+  "limitations": [
+    "Only two tool invocations explicitly traced; no comprehensive pass rate established.",
+    "Historical labeled process measurements; pre-inspection sensor availability unverified.",
+    "Association is not causation; retrospective ranking; uncalibrated risk scores.",
+    "No production or Intel data."
+  ]
+}
