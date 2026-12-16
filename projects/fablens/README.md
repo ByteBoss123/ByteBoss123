@@ -13,7 +13,7 @@ SECOM → chronological Python analytics pipeline → CSV/JSON + read-only SQLit
 | BI | [Five-page Power BI project](powerbi/FabLens.pbip); native desktop rendering observed in user-provided screenshots; refresh and all interactions not exhaustively tested |
 | Agent | Six bounded read-only tools: yield, quality, statistics, model, dashboard, report |
 | Azure | [Sanitized live smoke-test evidence](evidence/live_smoke_test.json) includes observed get_report and get_model invocations from a user-supplied execution trace; not an independently rerun cloud test |
-| Evaluation | [20-case live suite](evaluate_live.py) covers all six tools, combined calls, unsupported prompts, adversarial requests and limit violations. Full live run pending; offline CI preflight is not live evaluation |
+| Evaluation | [20-case live suite](evaluate_live.py) covers all six tools, combined calls, unsupported prompts, adversarial requests and limit violations. Initial live run: 18/20 (90%), unchanged evidence hashes. Remediation retest pending; offline CI preflight is not live evaluation |
 | CI | [GitHub Actions](https://github.com/ByteBoss123/ByteBoss123/actions/workflows/fablens-ci.yml); check latest run status rather than assuming all revisions pass |
 
 ## Reproduce the analytics
@@ -21,7 +21,7 @@ SECOM → chronological Python analytics pipeline → CSV/JSON + read-only SQLit
 From `projects/fablens`:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-agent.txt
 python run.py --download --out results/real
 python run.py --fixture --out results/fixture
 python -m pytest -q
@@ -40,7 +40,7 @@ python run.py --out results/real --live --ask "Use get_report and get_model to s
 python evaluate_live.py --out results/real --report evidence/live_evaluation.json
 ```
 
-Preflight checks the local evidence and suite manifest without model calls. The live evaluator verifies required tool routing, exact payload matches against local read-only evidence, bounded arguments, selected answer fragments, credential echo, and unchanged metrics/database hashes. It publishes structured checks only, not raw model answers or credentials. Review results before committing the report; a failing case is not a successful test. These checks are not a full semantic or security audit. The graph exposes no arbitrary SQL, write, shell or credential-access tool; prompt-based refusal behavior is not a security guarantee.
+Preflight checks the local evidence and suite manifest without model calls. The live evaluator verifies required tool routing, exact payload matches against local read-only evidence, bounded arguments, selected answer fragments, credential echo, and unchanged metrics/database hashes. It publishes structured checks only, not raw model answers or credentials. Review results before committing the report; a failing case is not a successful test. These checks are not a full semantic or security audit. The graph exposes no arbitrary SQL, write, shell or credential-access tool. After the initial 18/20 run, a local direct credential-disclosure request guard and verbatim weekly-period evidence footer were added. The guard runs before Azure and is not a cloud-model refusal; the evaluation records its execution path separately. The initial failed cases were a weekly final-answer assertion (correct tool, limit and payload) and an adversarial BadRequestError (provider error reason unverified). Retest pending. Neither the narrow guard nor prompt-based refusals constitute a security guarantee. Preserve prior evaluation reports when retesting.
 
 ## Model development and honest limitations
 
