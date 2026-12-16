@@ -30,10 +30,12 @@ def live_agent(root):
     from langchain_core.tools import tool
     from langgraph.prebuilt import create_react_agent
     a=Agent(root)
-    @tool
-    def analytics_skill(name:str,limit:int=5)->str:
-        """Read analytics evidence: yield, quality, statistics, model, dashboard, report. limit 1-20."""
-        return json.dumps(a.tool(name,limit))
+    def make_skill(name, description):
+        def read_evidence(limit: int = 5) -> str:
+            return json.dumps(a.tool(name, limit))
+        return tool("get_" + name, description=description + ". Read-only; limit must be 1-20.")(read_evidence)
+
+    skills = [make_skill(name, description) for name, description in TOOLS.items()]
     import os
     if os.environ.get('AZURE_OPENAI_ENDPOINT'):
         model=AzureChatOpenAI(
@@ -47,4 +49,4 @@ def live_agent(root):
         )
     else:
         model=ChatOpenAI(model=os.environ.get('OPENAI_MODEL','gpt-4.1-mini'),temperature=0)
-    return create_react_agent(model,[analytics_skill],prompt='Use the evidence tool for all numerical claims. Always state source and dataset mode; never infer causality or claim Intel production usage. No external actions. If unsupported, say so.')
+    return create_react_agent(model, skills, prompt='You are FabLens, analyzing the local semiconductor evidence dataset. For overall manufacturing yield or a combined summary call get_report; for weekly trends call get_yield; for sensor associations call get_statistics; for predictive performance call get_model; for missingness call get_quality. Call the relevant tools before answering and use their returned evidence for all numerical claims. State source and dataset mode; never infer causality or claim Intel production usage. No external actions. If a tool errors, report the actual error; do not invent evidence.')
