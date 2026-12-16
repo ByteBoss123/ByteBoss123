@@ -26,7 +26,7 @@ class Agent:
         return {'status':'ok','execution':'deterministic_tool_router','results':[self.tool(n) for n in matches],'limitations':self.metrics['limitations']}
 
 def live_agent(root):
-    from langchain_openai import ChatOpenAI
+    from langchain_openai import ChatOpenAI, AzureChatOpenAI
     from langchain_core.tools import tool
     from langgraph.prebuilt import create_react_agent
     a=Agent(root)
@@ -35,5 +35,16 @@ def live_agent(root):
         """Read analytics evidence: yield, quality, statistics, model, dashboard, report. limit 1-20."""
         return json.dumps(a.tool(name,limit))
     import os
-    model=ChatOpenAI(model=os.environ.get('OPENAI_MODEL','gpt-4.1-mini'),temperature=0)
+    if os.environ.get('AZURE_OPENAI_ENDPOINT'):
+        model=AzureChatOpenAI(
+            azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+            azure_deployment=os.environ['AZURE_OPENAI_DEPLOYMENT'],
+            api_version=os.environ.get('AZURE_OPENAI_API_VERSION','2024-10-21'),
+            api_key=os.environ['AZURE_OPENAI_API_KEY'],
+            temperature=0,
+            timeout=60,
+            max_retries=2,
+        )
+    else:
+        model=ChatOpenAI(model=os.environ.get('OPENAI_MODEL','gpt-4.1-mini'),temperature=0)
     return create_react_agent(model,[analytics_skill],prompt='Use the evidence tool for all numerical claims. Always state source and dataset mode; never infer causality or claim Intel production usage. No external actions. If unsupported, say so.')
