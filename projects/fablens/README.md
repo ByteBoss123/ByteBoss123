@@ -54,6 +54,18 @@ python -m fab.research
 
 The published benchmark is exploratory and cannot establish independent generalization. The historical holdout was already inspected before this exploration; prospective independent labeled data are needed to verify improvements. Sensor availability before inspection is unknown; rankings are retrospective; risk scores are uncalibrated. No operational or Intel production impact is claimed.
 
+## Analytics platform performance and productivity
+
+On the historical real SECOM evidence, two warm-cache SQLite benchmarks on an Intel Xeon Platinum 8573C virtual host compared original queries with three indexes on a separate database copy. Across 6,000 paired executions, median query latency fell 80.1% and 79.3% respectively, with exact result parity and unchanged original evidence hashes. The database size increased from 69,632 to 110,592 bytes. See [measured benchmark summary](evidence/platform_benchmark_summary.json). These are SQL-layer measurements, not Azure end-to-end latency or performance of Intel proprietary platforms.
+
+```bash
+python benchmark_platform.py --out results/real --repeats 200 --report evidence/platform_benchmark_local.json --optimized-out results/optimized
+python benchmark_productivity.py --out results/optimized --report evidence/agent_latency.json
+python benchmark_productivity.py --out results/optimized --manual --report evidence/productivity_benchmark.json
+```
+
+The optimized output directory must be new; omit `--optimized-out` to time only. The productivity script measures six live agent cases and, optionally, six timed operator responses without AI. It reports comparative time savings only if all selected correctness checks pass and the evidence is unchanged. The human baseline and live Azure timings remain unmeasured here; no productivity saving is claimed. Single-session timing is exploratory, not production evidence. Never enter or commit credentials in answers or reports.
+
 ## Secret handling
 
 Keep API keys out of source, logs, reports and repository commits. Rotate any exposed key through the Azure resource's Keys and Endpoint page, and update affected local applications. Key rotation is an Azure account operation, not a repository task.
