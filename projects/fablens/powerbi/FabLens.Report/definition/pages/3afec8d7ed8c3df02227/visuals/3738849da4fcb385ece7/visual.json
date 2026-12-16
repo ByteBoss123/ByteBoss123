@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3738849da4fcb385ece7",
+  "position": {
+    "x": 16,
+    "y": 142,
+    "width": 610,
+    "height": 562,
+    "z": 9000,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Missingness Top 15"
+                    }
+                  },
+                  "Property": "Sensor"
+                }
+              },
+              "queryRef": "Missingness Top 15.Sensor",
+              "nativeQueryRef": "Sensor",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Missingness Top 15"
+                    }
+                  },
+                  "Property": "Missingness"
+                }
+              },
+              "queryRef": "Missingness Top 15.Missingness",
+              "nativeQueryRef": "Missingness"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'15 highest sensor missingness rates'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": false
+  }
+}

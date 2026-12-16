@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "87879cfe33faa889e471",
+  "position": {
+    "x": 16,
+    "y": 406,
+    "width": 1248,
+    "height": 298,
+    "z": 19000,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Evaluation"
+                }
+              },
+              "queryRef": "Model Evaluation.Evaluation",
+              "nativeQueryRef": "Evaluation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "ROC AUC"
+                }
+              },
+              "queryRef": "Model Evaluation.ROC AUC",
+              "nativeQueryRef": "ROC AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Average Precision"
+                }
+              },
+              "queryRef": "Model Evaluation.Average Precision",
+              "nativeQueryRef": "Average Precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Brier Score"
+                }
+              },
+              "queryRef": "Model Evaluation.Brier Score",
+              "nativeQueryRef": "Brier Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Review Recall"
+                }
+              },
+              "queryRef": "Model Evaluation.Review Recall",
+              "nativeQueryRef": "Review Recall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Failures Captured"
+                }
+              },
+              "queryRef": "Model Evaluation.Failures Captured",
+              "nativeQueryRef": "Failures Captured"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Evaluation"
+                    }
+                  },
+                  "Property": "Reviewed"
+                }
+              },
+              "queryRef": "Model Evaluation.Reviewed",
+              "nativeQueryRef": "Reviewed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model results — no production readiness claim'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": false
+  }
+}

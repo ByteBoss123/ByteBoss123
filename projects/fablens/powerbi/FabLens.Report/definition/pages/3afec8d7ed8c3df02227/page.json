@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "3afec8d7ed8c3df02227",
+  "displayName": "02 | Sensor data quality",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "b8bc6b5fc103529f35a8",
+  "position": {
+    "x": 642,
+    "y": 142,
+    "width": 622,
+    "height": 562,
+    "z": 14000,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "Sensor"
+                }
+              },
+              "queryRef": "Significant Associations.Sensor",
+              "nativeQueryRef": "Sensor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "P Value"
+                }
+              },
+              "queryRef": "Significant Associations.P Value",
+              "nativeQueryRef": "P Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "FDR Q Value"
+                }
+              },
+              "queryRef": "Significant Associations.FDR Q Value",
+              "nativeQueryRef": "FDR Q Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "Rank Biserial"
+                }
+              },
+              "queryRef": "Significant Associations.Rank Biserial",
+              "nativeQueryRef": "Rank Biserial"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FDR q-values and effects (association, not causation)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": false
+  }
+}

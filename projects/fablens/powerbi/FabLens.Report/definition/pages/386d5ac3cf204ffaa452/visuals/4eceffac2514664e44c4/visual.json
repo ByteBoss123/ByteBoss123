@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "4eceffac2514664e44c4",
+  "position": {
+    "x": 16,
+    "y": 142,
+    "width": 610,
+    "height": 562,
+    "z": 13000,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "Sensor"
+                }
+              },
+              "queryRef": "Significant Associations.Sensor",
+              "nativeQueryRef": "Sensor",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Significant Associations"
+                    }
+                  },
+                  "Property": "Effect Size"
+                }
+              },
+              "queryRef": "Significant Associations.Effect Size",
+              "nativeQueryRef": "Effect Size"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rank-biserial effect sizes — significant sensors only'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": false
+  }
+}

@@ -1,0 +1,800 @@
+{
+  "name": "FabLens",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Weekly",
+        "lineageTag": "9a38fe89-a115-5ef2-82a8-b0300f6cc552",
+        "columns": [
+          {
+            "name": "Week",
+            "dataType": "string",
+            "sourceColumn": "Week",
+            "summarizeBy": "none",
+            "lineageTag": "775c3f78-faa9-5e6e-afd3-9ed794ce41cc"
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none",
+            "lineageTag": "2b853881-f4dd-56e7-9a38-307b2dcb8df0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Failures",
+            "dataType": "int64",
+            "sourceColumn": "Failures",
+            "summarizeBy": "none",
+            "lineageTag": "5a962cd0-862e-530f-9525-f5d5d63b56ca",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Yield Rate",
+            "dataType": "double",
+            "sourceColumn": "Yield Rate",
+            "summarizeBy": "none",
+            "lineageTag": "d9c569ba-6ae8-5eac-97c2-e94433430aa9",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Week\" = text, #\"Units\" = number, #\"Failures\" = number, #\"Yield Rate\" = number], {",
+                "        {\"2008-07-14/2008-07-20\", 13, 3, 0.7692307692307692},\n        {\"2008-07-21/2008-07-27\", 21, 2, 0.9047619047619048},\n        {\"2008-07-28/2008-08-03\", 48, 10, 0.7916666666666666},\n        {\"2008-08-04/2008-08-10\", 108, 14, 0.8703703703703703},\n        {\"2008-08-11/2008-08-17\", 51, 7, 0.8627450980392157},\n        {\"2008-08-18/2008-08-24\", 208, 22, 0.8942307692307693},\n        {\"2008-08-25/2008-08-31\", 169, 7, 0.9585798816568049},\n        {\"2008-09-01/2008-09-07\", 133, 2, 0.9849624060150376},\n        {\"2008-09-08/2008-09-14\", 95, 4, 0.9578947368421052},\n        {\"2008-09-15/2008-09-21\", 154, 5, 0.9675324675324676},\n        {\"2008-09-22/2008-09-28\", 166, 4, 0.9759036144578314},\n        {\"2008-09-29/2008-10-05\", 169, 15, 0.9112426035502958},\n        {\"2008-10-06/2008-10-12\", 138, 8, 0.9420289855072465},\n        {\"2008-10-13/2008-10-19\", 94, 1, 0.9893617021276596}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Week\", type text}, {\"Units\", Int64.Type}, {\"Failures\", Int64.Type}, {\"Yield Rate\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Units",
+            "expression": "SUM(Weekly[Units])",
+            "formatString": "#,0",
+            "lineageTag": "621bfc4b-3d8e-5d75-92a6-d4ee654f88ef"
+          },
+          {
+            "name": "Total Failures",
+            "expression": "SUM(Weekly[Failures])",
+            "formatString": "#,0",
+            "lineageTag": "42749656-69c3-5e08-af7e-000bbefd703b"
+          },
+          {
+            "name": "Observed Yield",
+            "expression": "DIVIDE([Total Units]-[Total Failures],[Total Units])",
+            "formatString": "0.00%",
+            "lineageTag": "b082bd02-3294-51df-ae50-eb19f58a0fdc"
+          }
+        ]
+      },
+      {
+        "name": "Sensor Quality",
+        "lineageTag": "e67dfd2b-f6cc-5a51-bb97-1989b0003184",
+        "columns": [
+          {
+            "name": "Sensor",
+            "dataType": "string",
+            "sourceColumn": "Sensor",
+            "summarizeBy": "none",
+            "lineageTag": "8d34c79c-1ae3-50e9-9e7f-d46870eb71f2"
+          },
+          {
+            "name": "Missing Rate",
+            "dataType": "double",
+            "sourceColumn": "Missing Rate",
+            "summarizeBy": "none",
+            "lineageTag": "5a5e84fc-b37a-5656-ab01-750c1cef685a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Train Usable",
+            "dataType": "string",
+            "sourceColumn": "Train Usable",
+            "summarizeBy": "none",
+            "lineageTag": "ba239147-a716-5293-98e2-0f1354ed2c8a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sensor Quality",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Sensor\" = text, #\"Missing Rate\" = number, #\"Train Usable\" = text], {",
+                "        {\"sensor_000\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_001\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_002\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_003\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_004\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_005\", 0.0089342693044033, \"Excluded\"},\n        {\"sensor_006\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_007\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_008\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_009\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_010\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_011\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_012\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_013\", 0.0019144862795149, \"Excluded\"},\n        {\"sensor_014\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_015\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_016\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_017\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_018\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_019\", 0.0063816209317166, \"Usable\"},\n        {\"sensor_020\", 0.0, \"Usable\"},\n        {\"sensor_021\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_022\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_023\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_024\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_025\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_026\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_027\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_028\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_029\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_030\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_031\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_032\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_033\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_034\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_035\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_036\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_037\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_038\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_039\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_040\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_041\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_042\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_043\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_044\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_045\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_046\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_047\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_048\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_049\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_050\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_051\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_052\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_053\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_054\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_055\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_056\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_057\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_058\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_059\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_060\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_061\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_062\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_063\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_064\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_065\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_066\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_067\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_068\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_069\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_070\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_071\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_072\", 0.5067007019783025, \"Usable\"},\n        {\"sensor_073\", 0.5067007019783025, \"Usable\"},\n        {\"sensor_074\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_075\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_076\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_077\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_078\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_079\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_080\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_081\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_082\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_083\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_084\", 0.0076579451180599, \"Usable\"},\n        {\"sensor_085\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_086\", 0.0, \"Usable\"},\n        {\"sensor_087\", 0.0, \"Usable\"},\n        {\"sensor_088\", 0.0, \"Usable\"},\n        {\"sensor_089\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_090\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_091\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_092\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_093\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_094\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_095\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_096\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_097\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_098\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_099\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_100\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_101\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_102\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_103\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_104\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_105\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_106\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_107\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_108\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_109\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_110\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_111\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_112\", 0.4562858966177409, \"Usable\"},\n        {\"sensor_113\", 0.0, \"Usable\"},\n        {\"sensor_114\", 0.0, \"Usable\"},\n        {\"sensor_115\", 0.0, \"Usable\"},\n        {\"sensor_116\", 0.0, \"Usable\"},\n        {\"sensor_117\", 0.0, \"Usable\"},\n        {\"sensor_118\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_119\", 0.0, \"Usable\"},\n        {\"sensor_120\", 0.0, \"Usable\"},\n        {\"sensor_121\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_122\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_123\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_124\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_125\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_126\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_127\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_128\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_129\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_130\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_131\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_132\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_133\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_134\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_135\", 0.0031908104658583, \"Usable\"},\n        {\"sensor_136\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_137\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_138\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_139\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_140\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_141\", 0.0089342693044033, \"Excluded\"},\n        {\"sensor_142\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_143\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_144\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_145\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_146\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_147\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_148\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_149\", 0.0019144862795149, \"Excluded\"},\n        {\"sensor_150\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_151\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_152\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_153\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_154\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_155\", 0.0063816209317166, \"Usable\"},\n        {\"sensor_156\", 0.0, \"Usable\"},\n        {\"sensor_157\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_158\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_159\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_160\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_161\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_162\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_163\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_164\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_165\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_166\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_167\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_168\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_169\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_170\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_171\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_172\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_173\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_174\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_175\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_176\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_177\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_178\", 0.0153158902361199, \"Excluded\"},\n        {\"sensor_179\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_180\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_181\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_182\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_183\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_184\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_185\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_186\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_187\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_188\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_189\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_190\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_191\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_192\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_193\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_194\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_195\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_196\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_197\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_198\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_199\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_200\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_201\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_202\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_203\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_204\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_205\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_206\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_207\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_208\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_209\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_210\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_211\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_212\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_213\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_214\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_215\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_216\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_217\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_218\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_219\", 0.0076579451180599, \"Usable\"},\n        {\"sensor_220\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_221\", 0.0, \"Usable\"},\n        {\"sensor_222\", 0.0, \"Usable\"},\n        {\"sensor_223\", 0.0, \"Usable\"},\n        {\"sensor_224\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_225\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_226\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_227\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_228\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_229\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_230\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_231\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_232\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_233\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_234\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_235\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_236\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_237\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_238\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_239\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_240\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_241\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_242\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_243\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_244\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_245\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_246\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_247\", 0.4562858966177409, \"Usable\"},\n        {\"sensor_248\", 0.0, \"Usable\"},\n        {\"sensor_249\", 0.0, \"Usable\"},\n        {\"sensor_250\", 0.0, \"Usable\"},\n        {\"sensor_251\", 0.0, \"Usable\"},\n        {\"sensor_252\", 0.0, \"Usable\"},\n        {\"sensor_253\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_254\", 0.0, \"Usable\"},\n        {\"sensor_255\", 0.0, \"Usable\"},\n        {\"sensor_256\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_257\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_258\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_259\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_260\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_261\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_262\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_263\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_264\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_265\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_266\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_267\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_268\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_269\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_270\", 0.0031908104658583, \"Usable\"},\n        {\"sensor_271\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_272\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_273\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_274\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_275\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_276\", 0.0089342693044033, \"Excluded\"},\n        {\"sensor_277\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_278\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_279\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_280\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_281\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_282\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_283\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_284\", 0.0019144862795149, \"Excluded\"},\n        {\"sensor_285\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_286\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_287\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_288\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_289\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_290\", 0.0063816209317166, \"Usable\"},\n        {\"sensor_291\", 0.0, \"Usable\"},\n        {\"sensor_292\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_293\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_294\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_295\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_296\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_297\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_298\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_299\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_300\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_301\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_302\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_303\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_304\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_305\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_306\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_307\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_308\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_309\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_310\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_311\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_312\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_313\", 0.0153158902361199, \"Excluded\"},\n        {\"sensor_314\", 0.0153158902361199, \"Excluded\"},\n        {\"sensor_315\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_316\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_317\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_318\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_319\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_320\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_321\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_322\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_323\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_324\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_325\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_326\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_327\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_328\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_329\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_330\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_331\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_332\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_333\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_334\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_335\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_336\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_337\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_338\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_339\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_340\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_341\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_342\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_343\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_344\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_345\", 0.5067007019783025, \"Usable\"},\n        {\"sensor_346\", 0.5067007019783025, \"Usable\"},\n        {\"sensor_347\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_348\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_349\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_350\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_351\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_352\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_353\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_354\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_355\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_356\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_357\", 0.0076579451180599, \"Usable\"},\n        {\"sensor_358\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_359\", 0.0, \"Usable\"},\n        {\"sensor_360\", 0.0, \"Usable\"},\n        {\"sensor_361\", 0.0, \"Usable\"},\n        {\"sensor_362\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_363\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_364\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_365\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_366\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_367\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_368\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_369\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_370\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_371\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_372\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_373\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_374\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_375\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_376\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_377\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_378\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_379\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_380\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_381\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_382\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_383\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_384\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_385\", 0.4562858966177409, \"Usable\"},\n        {\"sensor_386\", 0.0, \"Usable\"},\n        {\"sensor_387\", 0.0, \"Usable\"},\n        {\"sensor_388\", 0.0, \"Usable\"},\n        {\"sensor_389\", 0.0, \"Usable\"},\n        {\"sensor_390\", 0.0, \"Usable\"},\n        {\"sensor_391\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_392\", 0.0, \"Usable\"},\n        {\"sensor_393\", 0.0, \"Usable\"},\n        {\"sensor_394\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_395\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_396\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_397\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_398\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_399\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_400\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_401\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_402\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_403\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_404\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_405\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_406\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_407\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_408\", 0.0031908104658583, \"Usable\"},\n        {\"sensor_409\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_410\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_411\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_412\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_413\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_414\", 0.0089342693044033, \"Excluded\"},\n        {\"sensor_415\", 0.0089342693044033, \"Usable\"},\n        {\"sensor_416\", 0.0057434588385449, \"Usable\"},\n        {\"sensor_417\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_418\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_419\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_420\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_421\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_422\", 0.0019144862795149, \"Excluded\"},\n        {\"sensor_423\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_424\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_425\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_426\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_427\", 0.0019144862795149, \"Usable\"},\n        {\"sensor_428\", 0.0063816209317166, \"Usable\"},\n        {\"sensor_429\", 0.0, \"Usable\"},\n        {\"sensor_430\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_431\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_432\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_433\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_434\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_435\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_436\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_437\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_438\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_439\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_440\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_441\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_442\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_443\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_444\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_445\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_446\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_447\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_448\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_449\", 0.0153158902361199, \"Excluded\"},\n        {\"sensor_450\", 0.0153158902361199, \"Excluded\"},\n        {\"sensor_451\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_452\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_453\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_454\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_455\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_456\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_457\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_458\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_459\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_460\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_461\", 0.0006381620931716, \"Excluded\"},\n        {\"sensor_462\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_463\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_464\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_465\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_466\", 0.0025526483726866, \"Excluded\"},\n        {\"sensor_467\", 0.0025526483726866, \"Usable\"},\n        {\"sensor_468\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_469\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_470\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_471\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_472\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_473\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_474\", 0.0044671346522016, \"Usable\"},\n        {\"sensor_475\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_476\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_477\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_478\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_479\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_480\", 0.0038289725590299, \"Usable\"},\n        {\"sensor_481\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_482\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_483\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_484\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_485\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_486\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_487\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_488\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_489\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_490\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_491\", 0.0076579451180599, \"Usable\"},\n        {\"sensor_492\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_493\", 0.0, \"Usable\"},\n        {\"sensor_494\", 0.0, \"Usable\"},\n        {\"sensor_495\", 0.0, \"Usable\"},\n        {\"sensor_496\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_497\", 0.0325462667517549, \"Usable\"},\n        {\"sensor_498\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_499\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_500\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_501\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_502\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_503\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_504\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_505\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_506\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_507\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_508\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_509\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_510\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_511\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_512\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_513\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_514\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_515\", 0.0038289725590299, \"Excluded\"},\n        {\"sensor_516\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_517\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_518\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_519\", 0.4562858966177409, \"Usable\"},\n        {\"sensor_520\", 0.0, \"Usable\"},\n        {\"sensor_521\", 0.0, \"Usable\"},\n        {\"sensor_522\", 0.0, \"Usable\"},\n        {\"sensor_523\", 0.0, \"Usable\"},\n        {\"sensor_524\", 0.0, \"Usable\"},\n        {\"sensor_525\", 0.0153158902361199, \"Usable\"},\n        {\"sensor_526\", 0.0, \"Usable\"},\n        {\"sensor_527\", 0.0, \"Usable\"},\n        {\"sensor_528\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_529\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_530\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_531\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_532\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_533\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_534\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_535\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_536\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_537\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_538\", 0.0057434588385449, \"Excluded\"},\n        {\"sensor_539\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_540\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_541\", 0.0051052967453733, \"Usable\"},\n        {\"sensor_542\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_543\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_544\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_545\", 0.0012763241863433, \"Usable\"},\n        {\"sensor_546\", 0.165922144224633, \"Usable\"},\n        {\"sensor_547\", 0.165922144224633, \"Usable\"},\n        {\"sensor_548\", 0.165922144224633, \"Usable\"},\n        {\"sensor_549\", 0.165922144224633, \"Usable\"},\n        {\"sensor_550\", 0.165922144224633, \"Usable\"},\n        {\"sensor_551\", 0.165922144224633, \"Usable\"},\n        {\"sensor_552\", 0.165922144224633, \"Usable\"},\n        {\"sensor_553\", 0.165922144224633, \"Usable\"},\n        {\"sensor_554\", 0.165922144224633, \"Usable\"},\n        {\"sensor_555\", 0.165922144224633, \"Usable\"},\n        {\"sensor_556\", 0.165922144224633, \"Usable\"},\n        {\"sensor_557\", 0.165922144224633, \"Usable\"},\n        {\"sensor_558\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_559\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_560\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_561\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_562\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_563\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_564\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_565\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_566\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_567\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_568\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_569\", 0.1742182514358647, \"Usable\"},\n        {\"sensor_570\", 0.0, \"Usable\"},\n        {\"sensor_571\", 0.0, \"Usable\"},\n        {\"sensor_572\", 0.0, \"Usable\"},\n        {\"sensor_573\", 0.0, \"Usable\"},\n        {\"sensor_574\", 0.0, \"Usable\"},\n        {\"sensor_575\", 0.0, \"Usable\"},\n        {\"sensor_576\", 0.0, \"Usable\"},\n        {\"sensor_577\", 0.0, \"Usable\"},\n        {\"sensor_578\", 0.6056158264199106, \"Excluded\"},\n        {\"sensor_579\", 0.6056158264199106, \"Excluded\"},\n        {\"sensor_580\", 0.6056158264199106, \"Excluded\"},\n        {\"sensor_581\", 0.6056158264199106, \"Excluded\"},\n        {\"sensor_582\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_583\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_584\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_585\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_586\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_587\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_588\", 0.0006381620931716, \"Usable\"},\n        {\"sensor_589\", 0.0006381620931716, \"Usable\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Sensor\", type text}, {\"Missing Rate\", type number}, {\"Train Usable\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sensors",
+            "expression": "COUNTROWS('Sensor Quality')",
+            "formatString": "#,0",
+            "lineageTag": "1fddd516-646b-5e96-8e12-4319d51107f9"
+          },
+          {
+            "name": "Usable Sensors",
+            "expression": "CALCULATE(COUNTROWS('Sensor Quality'),'Sensor Quality'[Train Usable]=\"Usable\")",
+            "formatString": "#,0",
+            "lineageTag": "12c60931-8864-597a-88a9-7553a03da447"
+          }
+        ]
+      },
+      {
+        "name": "Missingness Top 15",
+        "lineageTag": "34809d75-d44d-5cc0-be42-48e571156bfd",
+        "columns": [
+          {
+            "name": "Sensor",
+            "dataType": "string",
+            "sourceColumn": "Sensor",
+            "summarizeBy": "none",
+            "lineageTag": "3b842684-3e58-584c-8115-8db5c0008fc4"
+          },
+          {
+            "name": "Missing Rate",
+            "dataType": "double",
+            "sourceColumn": "Missing Rate",
+            "summarizeBy": "none",
+            "lineageTag": "8dde6cd6-419d-56b4-8160-525985f9c7cd",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Train Usable",
+            "dataType": "string",
+            "sourceColumn": "Train Usable",
+            "summarizeBy": "none",
+            "lineageTag": "915119ce-185d-5319-9bee-06fd22a9ae6d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Missingness Top 15",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Sensor\" = text, #\"Missing Rate\" = number, #\"Train Usable\" = text], {",
+                "        {\"sensor_157\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_158\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_292\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_293\", 0.9119336311423102, \"Excluded\"},\n        {\"sensor_085\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_220\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_358\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_492\", 0.8557753669432036, \"Excluded\"},\n        {\"sensor_109\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_110\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_111\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_244\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_245\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_246\", 0.6496490108487556, \"Excluded\"},\n        {\"sensor_382\", 0.6496490108487556, \"Excluded\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Sensor\", type text}, {\"Missing Rate\", type number}, {\"Train Usable\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Missingness",
+            "expression": "MAX('Missingness Top 15'[Missing Rate])",
+            "formatString": "0.00%",
+            "lineageTag": "25f24493-0e6b-5719-b553-bc5cbf9a4b5a"
+          }
+        ]
+      },
+      {
+        "name": "Sensor Tests",
+        "lineageTag": "139079cc-93ab-5c30-96de-0bf1a26b757e",
+        "columns": [
+          {
+            "name": "Sensor",
+            "dataType": "string",
+            "sourceColumn": "Sensor",
+            "summarizeBy": "none",
+            "lineageTag": "eeae3b34-b6d4-548c-bf8e-424fbf0c0131"
+          },
+          {
+            "name": "P Value",
+            "dataType": "double",
+            "sourceColumn": "P Value",
+            "summarizeBy": "none",
+            "lineageTag": "dc795e13-b464-5631-b4eb-85c2a1e4507c",
+            "formatString": "0.00E+00"
+          },
+          {
+            "name": "FDR Q Value",
+            "dataType": "double",
+            "sourceColumn": "FDR Q Value",
+            "summarizeBy": "none",
+            "lineageTag": "ff3f938f-add6-5f47-9e02-70818a0ff5b2",
+            "formatString": "0.00E+00"
+          },
+          {
+            "name": "Rank Biserial",
+            "dataType": "double",
+            "sourceColumn": "Rank Biserial",
+            "summarizeBy": "none",
+            "lineageTag": "6b413a19-d00e-5abc-80cd-75aa28e6c9c7",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Significant",
+            "dataType": "string",
+            "sourceColumn": "Significant",
+            "summarizeBy": "none",
+            "lineageTag": "fc755069-61f4-5aeb-8526-a02637337469"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sensor Tests",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Sensor\" = text, #\"P Value\" = number, #\"FDR Q Value\" = number, #\"Rank Biserial\" = number, #\"Significant\" = text], {",
+                "        {\"sensor_059\", 1.1361511629507184e-11, 5.044511163501189e-09, 0.4692625458996329, \"Yes\"},\n        {\"sensor_519\", 1.8822613298977904e-05, 0.0027857467682487, 0.3173556788375387, \"Yes\"},\n        {\"sensor_247\", 1.6980485415354064e-05, 0.0027857467682487, 0.3190501613240175, \"Yes\"},\n        {\"sensor_103\", 0.0001939873275065, 0.0127411760861932, 0.257568835282651, \"Yes\"},\n        {\"sensor_205\", 0.000196692093679, 0.0127411760861932, 0.2573812580231065, \"Yes\"},\n        {\"sensor_477\", 0.0002008743977552, 0.0127411760861932, 0.2570144874381075, \"Yes\"},\n        {\"sensor_021\", 0.0001298652543143, 0.0127411760861932, 0.2661259173426034, \"Yes\"},\n        {\"sensor_000\", 0.0002852487385808, 0.0158313049912394, -0.2508587903324745, \"Yes\"},\n        {\"sensor_341\", 0.0003962071369352, 0.0194203728662738, 0.2448957760254293, \"Yes\"},\n        {\"sensor_290\", 0.0004373957852764, 0.0194203728662738, 0.2446315789473683, \"Yes\"},\n        {\"sensor_122\", 0.000761394129086, 0.0281715827761835, -0.2327475156422525, \"Yes\"},\n        {\"sensor_385\", 0.0007563501962214, 0.0281715827761835, 0.2498317123557949, \"Yes\"},\n        {\"sensor_033\", 0.0008278305669149, 0.0282735978238645, 0.2310941025797401, \"Yes\"},\n        {\"sensor_028\", 0.0019881812279919, 0.0630537475163159, -0.215032831208961, \"No\"},\n        {\"sensor_460\", 0.0022477339902904, 0.0665329261125974, 0.2111971702140636, \"No\"},\n        {\"sensor_127\", 0.0026202034131413, 0.0684335479667505, -0.208041958041958, \"No\"},\n        {\"sensor_333\", 0.0024932203391865, 0.0684335479667505, 0.2090592334494774, \"No\"},\n        {\"sensor_510\", 0.0030863300766774, 0.0721226607391993, 0.2045260721247563, \"No\"},\n        {\"sensor_197\", 0.0029929910896893, 0.0721226607391993, 0.2052081423069869, \"No\"},\n        {\"sensor_469\", 0.0033039921207592, 0.0733486250808557, 0.2030992114432421, \"No\"},\n        {\"sensor_428\", 0.0047875110902049, 0.0850261969620405, 0.1962573099415205, \"No\"},\n        {\"sensor_298\", 0.0046799342845666, 0.0850261969620405, 0.1966937041328698, \"No\"},\n        {\"sensor_163\", 0.0041755788135409, 0.0850261969620405, 0.1992120509849362, \"No\"},\n        {\"sensor_155\", 0.0046171174359782, 0.0850261969620405, 0.1969902534113059, \"No\"},\n        {\"sensor_079\", 0.0043969801764078, 0.0850261969620405, 0.1968658625730994, \"No\"},\n        {\"sensor_377\", 0.0056802262707347, 0.0970007870848542, -0.1906219541910331, \"No\"},\n        {\"sensor_175\", 0.007156451576536, 0.1176838703697039, 0.185902909068732, \"No\"},\n        {\"sensor_446\", 0.0080863715981378, 0.1282267496276151, 0.1830670244556931, \"No\"},\n        {\"sensor_152\", 0.0109906469806151, 0.1682705951514866, 0.1757736354775829, \"No\"},\n        {\"sensor_112\", 0.0129690544147932, 0.188468295598348, 0.1843039855156565, \"No\"},\n        {\"sensor_588\", 0.0136110518207661, 0.188468295598348, 0.1705189973775691, \"No\"},\n        {\"sensor_287\", 0.0140077787269042, 0.188468295598348, 0.1698343079922026, \"No\"},\n        {\"sensor_040\", 0.0136013805411462, 0.188468295598348, -0.1706660894303915, \"No\"},\n        {\"sensor_587\", 0.0164669256688654, 0.2110929249485482, 0.1657772763310361, \"No\"},\n        {\"sensor_280\", 0.0166402080477459, 0.2110929249485482, -0.1655092592592593, \"No\"},\n        {\"sensor_239\", 0.0205461261821872, 0.2224995128022234, -0.1600420321637427, \"No\"},\n        {\"sensor_090\", 0.0194520271101681, 0.2224995128022234, -0.1615192495126706, \"No\"},\n        {\"sensor_102\", 0.0193823916065909, 0.2224995128022234, -0.1616279069767442, \"No\"},\n        {\"sensor_210\", 0.0203283657850328, 0.2224995128022234, 0.1603770711500973, \"No\"},\n        {\"sensor_425\", 0.019821900954187, 0.2224995128022234, 0.1610319200779726, \"No\"},\n        {\"sensor_128\", 0.0202026004976659, 0.2224995128022234, 0.1605784566310881, \"No\"},\n        {\"sensor_348\", 0.0232065702647228, 0.2426467666568244, 0.1569048489278752, \"No\"},\n        {\"sensor_434\", 0.0240460759750006, 0.2426467666568244, 0.1569254538431828, \"No\"},\n        {\"sensor_030\", 0.0239764162024545, 0.2426467666568244, 0.1570027037466204, \"No\"},\n        {\"sensor_024\", 0.0297912397213494, 0.2460671196774716, -0.1511162611046735, \"No\"},\n        {\"sensor_147\", 0.0291342974715463, 0.2460671196774716, 0.1507980019493178, \"No\"},\n        {\"sensor_282\", 0.0286695752317962, 0.2460671196774716, 0.1512244152046784, \"No\"},\n        {\"sensor_527\", 0.0273623584086469, 0.2460671196774716, -0.1525036549707602, \"No\"},\n        {\"sensor_249\", 0.0289079444675065, 0.2460671196774716, 0.02937682748538, \"No\"},\n        {\"sensor_255\", 0.0297774575026565, 0.2460671196774716, -0.1502040692007797, \"No\"},\n        {\"sensor_430\", 0.0284464940769242, 0.2460671196774716, 0.1523831595210505, \"No\"},\n        {\"sensor_420\", 0.0299270821229357, 0.2460671196774716, 0.150067007797271, \"No\"},\n        {\"sensor_114\", 0.0290746213025214, 0.2460671196774716, 0.0293463693957114, \"No\"},\n        {\"sensor_387\", 0.0289079444675065, 0.2460671196774716, 0.02937682748538, \"No\"},\n        {\"sensor_310\", 0.0310936818906934, 0.2465284778476411, 0.1490211624077575, \"No\"},\n        {\"sensor_521\", 0.0309624295590855, 0.2465284778476411, 0.0290113304093566, \"No\"},\n        {\"sensor_351\", 0.0324262810785355, 0.2525836631380667, 0.1478587962962962, \"No\"},\n        {\"sensor_468\", 0.0343764317748503, 0.2631575122074747, -0.1461138310893512, \"No\"},\n        {\"sensor_014\", 0.0360895910698254, 0.271589465000042, -0.1448739035087719, \"No\"},\n        {\"sensor_022\", 0.041683762450769, 0.2889111734768914, -0.1416454229432213, \"No\"},\n        {\"sensor_159\", 0.0424242583441947, 0.2889111734768914, 0.141135573580533, \"No\"},\n        {\"sensor_213\", 0.0393349249750527, 0.2889111734768914, 0.1424372563352827, \"No\"},\n        {\"sensor_270\", 0.0423483559149585, 0.2889111734768914, -0.1403559830892714, \"No\"},\n        {\"sensor_125\", 0.0423586094964275, 0.2889111734768914, -0.1403355416513311, \"No\"},\n        {\"sensor_346\", 0.0429462555168352, 0.2889111734768914, 0.1623970403462236, \"No\"},\n        {\"sensor_095\", 0.0419631883794425, 0.2889111734768914, 0.1326958384332925, \"No\"},\n        {\"sensor_126\", 0.0436396620254826, 0.2891941781987207, 0.1394920868605078, \"No\"},\n        {\"sensor_316\", 0.0448285097771772, 0.2903509852567336, -0.1386839055924864, \"No\"},\n        {\"sensor_135\", 0.0470839435551459, 0.2903509852567336, -0.1372618099381165, \"No\"},\n        {\"sensor_294\", 0.0463704521178254, 0.2903509852567336, 0.138539976825029, \"No\"},\n        {\"sensor_488\", 0.0458998507552381, 0.2903509852567336, -0.1378533138401559, \"No\"},\n        {\"sensor_408\", 0.0467403535583635, 0.2903509852567336, -0.1374915752711231, \"No\"},\n        {\"sensor_299\", 0.0499150895757043, 0.299490537454226, 0.136361529548088, \"No\"},\n        {\"sensor_278\", 0.0493217008380639, 0.299490537454226, -0.1352356181150551, \"No\"},\n        {\"sensor_393\", 0.0513803343709251, 0.300169321851194, -0.1346704434697856, \"No\"},\n        {\"sensor_115\", 0.0511440807900301, 0.300169321851194, -0.1348075048732943, \"No\"},\n        {\"sensor_116\", 0.0526016822564735, 0.3033135963879771, -0.1336196393762183, \"No\"},\n        {\"sensor_188\", 0.0542189578950802, 0.3047242696888056, 0.1330731231322803, \"No\"},\n        {\"sensor_562\", 0.0536649252866713, 0.3047242696888056, -0.159072984286841, \"No\"},\n        {\"sensor_007\", 0.0551580138814898, 0.3061269770422685, -0.1325428396572827, \"No\"},\n        {\"sensor_037\", 0.0560604720944913, 0.3072944396290636, 0.1320668414953956, \"No\"},\n        {\"sensor_145\", 0.0583596989117219, 0.3159964184976163, -0.1308479532163743, \"No\"},\n        {\"sensor_089\", 0.0620572951873082, 0.3280171317043437, -0.1289747807017544, \"No\"},\n        {\"sensor_044\", 0.0614314236986134, 0.3280171317043437, -0.1292919436482283, \"No\"},\n        {\"sensor_544\", 0.0673733244176904, 0.3519265416641711, 0.0864248294346978, \"No\"},\n        {\"sensor_153\", 0.0695872288235707, 0.3584690962741744, 0.1254264132553606, \"No\"},\n        {\"sensor_288\", 0.0710479289912778, 0.3584690962741744, 0.124756335282651, \"No\"},\n        {\"sensor_484\", 0.070273461652953, 0.3584690962741744, -0.1247715643274853, \"No\"},\n        {\"sensor_143\", 0.0723978846308097, 0.3611759637761744, -0.1241279069767441, \"No\"},\n        {\"sensor_426\", 0.0738672900092747, 0.3644119640457552, 0.1235532407407407, \"No\"},\n        {\"sensor_010\", 0.0750100230395542, 0.3648111889679802, 0.1230659113060428, \"No\"},\n        {\"sensor_357\", 0.0764131544459958, 0.3648111889679802, 0.1217182300012325, \"No\"},\n        {\"sensor_336\", 0.0761833680333009, 0.3648111889679802, 0.1225979192166462, \"No\"},\n        {\"sensor_198\", 0.0906159700008328, 0.3983513928749482, 0.1169845345069993, \"No\"},\n        {\"sensor_306\", 0.0895178151658656, 0.3983513928749482, 0.1173690309202903, \"No\"},\n        {\"sensor_589\", 0.0898546281049226, 0.3983513928749482, 0.1172470573885466, \"No\"},\n        {\"sensor_445\", 0.085158102465075, 0.3983513928749482, 0.119000426907361, \"No\"},\n        {\"sensor_130\", 0.0871687089263825, 0.3983513928749482, 0.1182676972150655, \"No\"},\n        {\"sensor_431\", 0.0863125987948173, 0.3983513928749482, 0.1192893008883739, \"No\"},\n        {\"sensor_011\", 0.0889287622062751, 0.3983513928749482, -0.117583455165692, \"No\"},\n        {\"sensor_416\", 0.0898752877902337, 0.3983513928749482, -0.1172582619339045, \"No\"},\n        {\"sensor_065\", 0.0930680947710835, 0.4051199419447167, 0.1161107711138311, \"No\"},\n        {\"sensor_172\", 0.0955085578139562, 0.4092486602886585, 0.1152344941147771, \"No\"},\n        {\"sensor_174\", 0.0958600465541001, 0.4092486602886585, 0.1151125205830334, \"No\"},\n        {\"sensor_202\", 0.0969236423216387, 0.4098485446743581, 0.1147643818849448, \"No\"},\n        {\"sensor_295\", 0.1008955526662805, 0.4226191073946091, 0.1140981073773657, \"No\"},\n        {\"sensor_443\", 0.1032957733692674, 0.4286291904294835, 0.1126120631822893, \"No\"},\n        {\"sensor_031\", 0.1084980732104572, 0.4301173616557412, -0.1116261104673619, \"No\"},\n        {\"sensor_470\", 0.1079495901221166, 0.4301173616557412, 0.1111314872547222, \"No\"},\n        {\"sensor_334\", 0.1055952854553033, 0.4301173616557412, 0.1118803105324286, \"No\"},\n        {\"sensor_200\", 0.1059698481648841, 0.4301173616557412, 0.111765605875153, \"No\"},\n        {\"sensor_279\", 0.1068066019943683, 0.4301173616557412, -0.1114766081871344, \"No\"},\n        {\"sensor_324\", 0.1111881051708634, 0.4329235922969679, 0.1101116057815454, \"No\"},\n        {\"sensor_164\", 0.1116917401322822, 0.4329235922969679, 0.1106218617226728, \"No\"},\n        {\"sensor_064\", 0.1121311106174579, 0.4329235922969679, 0.1098378212974295, \"No\"},\n        {\"sensor_171\", 0.1135258733205961, 0.4345300668477989, 0.1093950112825516, \"No\"},\n        {\"sensor_486\", 0.114957964465481, 0.4362507369459279, 0.1077607212475633, \"No\"},\n        {\"sensor_058\", 0.1244280280345519, 0.4609923329274175, 0.1068679829655439, \"No\"},\n        {\"sensor_268\", 0.1256307934329223, 0.4609923329274175, -0.105891183138288, \"No\"},\n        {\"sensor_540\", 0.1253579525583441, 0.4609923329274175, -0.1059677715826236, \"No\"},\n        {\"sensor_354\", 0.1231846171683272, 0.4609923329274175, -0.106557626705653, \"No\"},\n        {\"sensor_133\", 0.1275577560887372, 0.4642265877327813, 0.1053550640279394, \"No\"},\n        {\"sensor_048\", 0.1312855586380617, 0.4739088458154423, -0.1043178630237238, \"No\"},\n        {\"sensor_307\", 0.1336599392832453, 0.4747601043340873, 0.1036775019820699, \"No\"},\n        {\"sensor_309\", 0.1326341417056004, 0.4747601043340873, 0.1039519424284929, \"No\"},\n        {\"sensor_406\", 0.1378303185354873, 0.4856877891250507, -0.1025978800318607, \"No\"},\n        {\"sensor_038\", 0.1434134554848365, 0.4974654237130269, 0.10114655119839, \"No\"},\n        {\"sensor_435\", 0.1430998778049715, 0.4974654237130269, 0.1018462726921591, \"No\"},\n        {\"sensor_160\", 0.1479539296082411, 0.5092367809772019, 0.1006257242178447, \"No\"},\n        {\"sensor_285\", 0.1494452876881502, 0.5104131364118362, -0.0996436403508771, \"No\"},\n        {\"sensor_417\", 0.1524539951771146, 0.5167143042644191, -0.0989126461988304, \"No\"},\n        {\"sensor_582\", 0.1546456464050361, 0.5201717197260308, 0.0983869000426906, \"No\"},\n        {\"sensor_433\", 0.1581791416912612, 0.5280566835407519, 0.0981228273464658, \"No\"},\n        {\"sensor_368\", 0.1607512598639571, 0.5326385028328131, 0.0969247246022031, \"No\"},\n        {\"sensor_271\", 0.1627370539169748, 0.5352240884380505, 0.0965218991534782, \"No\"},\n        {\"sensor_491\", 0.1653557432867146, 0.5398378677889801, 0.0959416985085666, \"No\"},\n        {\"sensor_056\", 0.1666289280608793, 0.5400236792629959, 0.0961982191250483, \"No\"},\n        {\"sensor_219\", 0.170312544442267, 0.5479620995099027, 0.0947707383212128, \"No\"},\n        {\"sensor_150\", 0.1805597528860584, 0.5767520164130211, -0.0925621345029239, \"No\"},\n        {\"sensor_017\", 0.1829297459840376, 0.580148622977948, -0.0920595760233917, \"No\"},\n        {\"sensor_272\", 0.1856555014141883, 0.5846173236021248, 0.0920634920634919, \"No\"},\n        {\"sensor_338\", 0.1879473620667523, 0.5876663997016763, 0.0910342717258261, \"No\"},\n        {\"sensor_006\", 0.1940995982273631, 0.597845156059635, -0.0897796817625459, \"No\"},\n        {\"sensor_053\", 0.1952422243888447, 0.597845156059635, -0.0900813008130081, \"No\"},\n        {\"sensor_170\", 0.194828110904944, 0.597845156059635, 0.0896200524486185, \"No\"},\n        {\"sensor_180\", 0.2044220614951326, 0.5983446460072644, -0.0877294627065926, \"No\"},\n        {\"sensor_345\", 0.1972955749024206, 0.5983446460072644, 0.1034482758620689, \"No\"},\n        {\"sensor_144\", 0.2044531662178493, 0.5983446460072644, -0.087719298245614, \"No\"},\n        {\"sensor_045\", 0.2035590046736174, 0.5983446460072644, 0.08789717631274, \"No\"},\n        {\"sensor_267\", 0.2053859032566822, 0.5983446460072644, 0.0875559095643649, \"No\"},\n        {\"sensor_344\", 0.2061799696497041, 0.5983446460072644, -0.0873983739837398, \"No\"},\n        {\"sensor_405\", 0.2021416666763279, 0.5983446460072644, 0.088183934807916, \"No\"},\n        {\"sensor_224\", 0.2061863307187195, 0.5983446460072644, -0.0873842592592593, \"No\"},\n        {\"sensor_410\", 0.2093319308880025, 0.6035284241186566, 0.0873248161053039, \"No\"},\n        {\"sensor_137\", 0.2111143146216013, 0.6047403593031677, 0.0869841269841269, \"No\"},\n        {\"sensor_452\", 0.2196876401529709, 0.6127687089103898, -0.0848478380191498, \"No\"},\n        {\"sensor_539\", 0.2191986231072298, 0.6127687089103898, 0.0849519024569573, \"No\"},\n        {\"sensor_132\", 0.2204461088669063, 0.6127687089103898, 0.0847221371239508, \"No\"},\n        {\"sensor_440\", 0.2218934959817692, 0.6127687089103898, 0.0849594438006953, \"No\"},\n        {\"sensor_362\", 0.2157426279151258, 0.6127687089103898, -0.0855720029239766, \"No\"},\n        {\"sensor_251\", 0.2221976624652539, 0.6127687089103898, -0.08406432748538, \"No\"},\n        {\"sensor_485\", 0.2237229398170996, 0.6131665757950139, -0.0840947855750486, \"No\"},\n        {\"sensor_092\", 0.2266076513875601, 0.6156798474011485, -0.0835769980506823, \"No\"},\n        {\"sensor_076\", 0.2274132769679917, 0.6156798474011485, -0.0834399366471735, \"No\"},\n        {\"sensor_165\", 0.2289438471450717, 0.616067079590375, 0.0836770954036307, \"No\"},\n        {\"sensor_129\", 0.2340325758732241, 0.6237758952622942, 0.0821524966261808, \"No\"},\n        {\"sensor_411\", 0.2346184110558629, 0.6237758952622942, 0.0821756425948592, \"No\"},\n        {\"sensor_304\", 0.238456918220951, 0.6302075695839421, 0.0819930475086905, \"No\"},\n        {\"sensor_365\", 0.2416244417026275, 0.6348003083785008, 0.0809271442495127, \"No\"},\n        {\"sensor_523\", 0.2446589476400273, 0.6375945950900216, -0.0804245857699804, \"No\"},\n        {\"sensor_094\", 0.2462992642092716, 0.6375945950900216, -0.0780446756425948, \"No\"},\n        {\"sensor_441\", 0.2469961044042425, 0.6375945950900216, 0.0800298835152772, \"No\"},\n        {\"sensor_563\", 0.2502688809008534, 0.642308572947855, -0.0947946368986227, \"No\"},\n        {\"sensor_218\", 0.2548115243459681, 0.6502087172966082, -0.078718932748538, \"No\"},\n        {\"sensor_118\", 0.2572013537878127, 0.652556577610222, -0.078322977582846, \"No\"},\n        {\"sensor_138\", 0.2602892660084887, 0.6566388301577782, 0.0778304773561811, \"No\"},\n        {\"sensor_169\", 0.2617765492458893, 0.6566598184473156, 0.078053302433372, \"No\"},\n        {\"sensor_227\", 0.2662840530201397, 0.6642141547243934, 0.076845760233918, \"No\"},\n        {\"sensor_300\", 0.2708562818158198, 0.6663381569428859, 0.0765855542680571, \"No\"},\n        {\"sensor_286\", 0.2716378522672575, 0.6663381569428859, 0.0759929337231968, \"No\"},\n        {\"sensor_208\", 0.2689847732945539, 0.6663381569428859, -0.0764258206491839, \"No\"},\n        {\"sensor_479\", 0.2757448896816452, 0.6726963242782993, 0.0753560731096032, \"No\"},\n        {\"sensor_437\", 0.2851256928517417, 0.6917803695419308, 0.0743453070683661, \"No\"},\n        {\"sensor_054\", 0.3092549610904894, 0.6934808218392794, -0.0707239643825009, \"No\"},\n        {\"sensor_571\", 0.3089930339590789, 0.6934808218392794, 0.0703277290448343, \"No\"},\n        {\"sensor_046\", 0.2990212407473495, 0.6934808218392794, 0.0717966701225834, \"No\"},\n        {\"sensor_075\", 0.2914195372731993, 0.6934808218392794, -0.0729318957115009, \"No\"},\n        {\"sensor_577\", 0.2929321285519294, 0.6934808218392794, -0.0727034600389863, \"No\"},\n        {\"sensor_584\", 0.3083508602229295, 0.6934808218392794, 0.0703634811245959, \"No\"},\n        {\"sensor_131\", 0.2893608351597081, 0.6934808218392794, 0.0732425469267574, \"No\"},\n        {\"sensor_490\", 0.300894405909648, 0.6934808218392794, -0.0715155945419103, \"No\"},\n        {\"sensor_392\", 0.3021238954527417, 0.6934808218392794, -0.0713176169590643, \"No\"},\n        {\"sensor_093\", 0.2898550691795196, 0.6934808218392794, 0.0731603313840156, \"No\"},\n        {\"sensor_359\", 0.3053206575220134, 0.6934808218392794, 0.0708607456140351, \"No\"},\n        {\"sensor_281\", 0.2980976497204228, 0.6934808218392794, -0.0719267787524366, \"No\"},\n        {\"sensor_301\", 0.300308078075393, 0.6934808218392794, 0.072043259945925, \"No\"},\n        {\"sensor_311\", 0.3071888730087807, 0.6934808218392794, -0.0705921814966152, \"No\"},\n        {\"sensor_482\", 0.3032721486532707, 0.6934808218392794, -0.0701449805068226, \"No\"},\n        {\"sensor_063\", 0.312535491223822, 0.6973153673536533, 0.069828641370869, \"No\"},\n        {\"sensor_207\", 0.3141358506230384, 0.6973815883831452, 0.0695947185035759, \"No\"},\n        {\"sensor_080\", 0.3191632184515345, 0.7050172586690613, -0.0688657407407407, \"No\"},\n        {\"sensor_195\", 0.3223622869509812, 0.7063620269720646, 0.0688346883468835, \"No\"},\n        {\"sensor_078\", 0.3245447150952729, 0.7063620269720646, -0.0681042884990253, \"No\"},\n        {\"sensor_555\", 0.3240733454914682, 0.7063620269720646, 0.0782009945898682, \"No\"},\n        {\"sensor_151\", 0.3292203881501836, 0.7077771857604456, 0.06744943957115, \"No\"},\n        {\"sensor_291\", 0.3299772014693969, 0.7077771857604456, -0.0673428362573099, \"No\"},\n        {\"sensor_480\", 0.3279348140671422, 0.7077771857604456, -0.0676386087169141, \"No\"},\n        {\"sensor_343\", 0.3349792565209706, 0.7150518744966873, 0.0666605538235833, \"No\"},\n        {\"sensor_106\", 0.3368536809921341, 0.7156126045957298, -0.0663861689106487, \"No\"},\n        {\"sensor_091\", 0.3443569735864475, 0.7280359889302975, 0.0653763769889841, \"No\"},\n        {\"sensor_117\", 0.3459810668114702, 0.7280359889302975, -0.0651498538011695, \"No\"},\n        {\"sensor_424\", 0.348467618700138, 0.7298095410512324, 0.0648148148148148, \"No\"},\n        {\"sensor_003\", 0.3567265933507728, 0.743599095998794, 0.0637239902080784, \"No\"},\n        {\"sensor_558\", 0.3612102614929806, 0.7494268976770252, 0.0631213026773189, \"No\"},\n        {\"sensor_034\", 0.3737702625995313, 0.7647649612635571, -0.0614899066902482, \"No\"},\n        {\"sensor_511\", 0.3709916079021984, 0.7647649612635571, 0.0571241471734893, \"No\"},\n        {\"sensor_036\", 0.3725866260507624, 0.7647649612635571, 0.0616423736049276, \"No\"},\n        {\"sensor_356\", 0.3826604317225071, 0.7793634480953814, -0.0603527046783626, \"No\"},\n        {\"sensor_176\", 0.3868248051646951, 0.784247550196916, -0.0598280173202414, \"No\"},\n        {\"sensor_444\", 0.3930284118012511, 0.7896136418088484, -0.0590504360553759, \"No\"},\n        {\"sensor_553\", 0.3920897157390127, 0.7896136418088484, 0.0678725613421498, \"No\"},\n        {\"sensor_254\", 0.4003031710301298, 0.7898005343338016, -0.0581444931773879, \"No\"},\n        {\"sensor_134\", 0.3984234153942911, 0.7898005343338016, -0.0583910299613994, \"No\"},\n        {\"sensor_447\", 0.4006489313409562, 0.7898005343338016, -0.0581051411843629, \"No\"},\n        {\"sensor_542\", 0.4020155872960341, 0.7898005343338016, -0.0402199074074074, \"No\"},\n        {\"sensor_055\", 0.3976559348329068, 0.7898005343338016, 0.0588308168795974, \"No\"},\n        {\"sensor_389\", 0.4047693137179681, 0.7917073801355852, -0.0554489522417154, \"No\"},\n        {\"sensor_086\", 0.4077574059433284, 0.7940538957843765, 0.0572307504873295, \"No\"},\n        {\"sensor_583\", 0.4112293350942226, 0.7963294506569929, 0.0568091724095871, \"No\"},\n        {\"sensor_228\", 0.4125130037187126, 0.7963294506569929, 0.0566520467836257, \"No\"},\n        {\"sensor_467\", 0.4143176282941846, 0.7963507660719392, 0.0567866821525357, \"No\"},\n        {\"sensor_573\", 0.4303348372135593, 0.7969220413783247, -0.0545199805068226, \"No\"},\n        {\"sensor_105\", 0.4344936152256857, 0.7969220413783247, 0.0540238678090574, \"No\"},\n        {\"sensor_072\", 0.4296657274850523, 0.7969220413783247, 0.0633812648331704, \"No\"},\n        {\"sensor_556\", 0.4323509838880073, 0.7969220413783247, 0.0622711623585987, \"No\"},\n        {\"sensor_495\", 0.4365464957501833, 0.7969220413783247, 0.0537889863547758, \"No\"},\n        {\"sensor_096\", 0.4339425829956749, 0.7969220413783247, 0.0541003671970623, \"No\"},\n        {\"sensor_526\", 0.4252032719494458, 0.7969220413783247, -0.0551291423001949, \"No\"},\n        {\"sensor_101\", 0.4379481488655657, 0.7969220413783247, -0.0524479804161567, \"No\"},\n        {\"sensor_496\", 0.4357686301667482, 0.7969220413783247, -0.0538803606237816, \"No\"},\n        {\"sensor_004\", 0.4196828946194471, 0.7969220413783247, 0.055798653610771, \"No\"},\n        {\"sensor_223\", 0.429822115391917, 0.7969220413783247, 0.0545808966861598, \"No\"},\n        {\"sensor_550\", 0.425311666938256, 0.7969220413783247, 0.0632274987704246, \"No\"},\n        {\"sensor_020\", 0.4201017371402008, 0.7969220413783247, 0.0557383040935672, \"No\"},\n        {\"sensor_585\", 0.4421704091500128, 0.7971492404131366, 0.0531347197658107, \"No\"},\n        {\"sensor_546\", 0.4433417160302129, 0.7971492404131366, -0.060795671894639, \"No\"},\n        {\"sensor_113\", 0.4434591495091098, 0.7971492404131366, 0.0529818469785574, \"No\"},\n        {\"sensor_043\", 0.4488801969471054, 0.8009021544427024, 0.0523571385009453, \"No\"},\n        {\"sensor_419\", 0.4491545866131371, 0.8009021544427024, 0.0497380604288499, \"No\"},\n        {\"sensor_029\", 0.4532000352484618, 0.8016765563757652, 0.0521745847817689, \"No\"},\n        {\"sensor_487\", 0.4519230152392423, 0.8016765563757652, 0.0519005847953215, \"No\"},\n        {\"sensor_305\", 0.4619236982189783, 0.8120819174347879, 0.050862962737086, \"No\"},\n        {\"sensor_050\", 0.4627403718716246, 0.8120819174347879, 0.0507714825882783, \"No\"},\n        {\"sensor_388\", 0.4803353325738984, 0.8275376302479209, 0.0487938596491228, \"No\"},\n        {\"sensor_201\", 0.4836135544825961, 0.8275376302479209, 0.0484394124847, \"No\"},\n        {\"sensor_035\", 0.4762816975737617, 0.8275376302479209, -0.0492468134414831, \"No\"},\n        {\"sensor_475\", 0.4816196843711322, 0.8275376302479209, 0.0486582309432117, \"No\"},\n        {\"sensor_574\", 0.4829402242235827, 0.8275376302479209, 0.048504507797271, \"No\"},\n        {\"sensor_303\", 0.4787637627841621, 0.8275376302479209, 0.0492699884125145, \"No\"},\n        {\"sensor_429\", 0.4845941078028366, 0.8275376302479209, -0.0483217592592593, \"No\"},\n        {\"sensor_353\", 0.4899784606165261, 0.8335265766809871, -0.0477278265107212, \"No\"},\n        {\"sensor_409\", 0.4925132897224374, 0.8346408421250467, 0.0474635014108697, \"No\"},\n        {\"sensor_575\", 0.4949771170303635, 0.835626767914378, -0.0471795808966861, \"No\"},\n        {\"sensor_156\", 0.498608889461824, 0.8360017848513919, -0.0467836257309941, \"No\"},\n        {\"sensor_442\", 0.4989650292468892, 0.8360017848513919, 0.046746356040739, \"No\"},\n        {\"sensor_121\", 0.5009057970380587, 0.8360983980635266, 0.0465126978284873, \"No\"},\n        {\"sensor_047\", 0.5031836756127875, 0.8361832977609693, 0.0462889552967005, \"No\"},\n        {\"sensor_173\", 0.5047232518016662, 0.8361832977609693, -0.0461212416905532, \"No\"},\n        {\"sensor_168\", 0.5073372380378138, 0.8373893445679901, 0.0461181923522595, \"No\"},\n        {\"sensor_166\", 0.5113993797714735, 0.8378646664890563, 0.0456392429509462, \"No\"},\n        {\"sensor_474\", 0.5099656980335601, 0.8378646664890563, 0.0455630354957159, \"No\"},\n        {\"sensor_499\", 0.5175112415018286, 0.8416666345304465, -0.0412859405458089, \"No\"},\n        {\"sensor_320\", 0.5170659130313839, 0.8416666345304465, 0.0447947795328413, \"No\"},\n        {\"sensor_196\", 0.5214014418515928, 0.8448986867960117, 0.0443390452876377, \"No\"},\n        {\"sensor_560\", 0.5252160815552058, 0.8479852371291323, 0.0439257181191681, \"No\"},\n        {\"sensor_216\", 0.5278515238773342, 0.8491524514548421, -0.0436464424951267, \"No\"},\n        {\"sensor_124\", 0.5380427575968942, 0.8624223262563937, 0.0425561280824438, \"No\"},\n        {\"sensor_221\", 0.5471794571015092, 0.8739125142196765, 0.0416209795321638, \"No\"},\n        {\"sensor_436\", 0.5497795048760066, 0.8749179217381611, 0.0416067979915024, \"No\"},\n        {\"sensor_071\", 0.5518914856438354, 0.8751422129495104, -0.0411394339507305, \"No\"},\n        {\"sensor_297\", 0.5545332219126404, 0.8762019591786916, 0.0411123986095016, \"No\"},\n        {\"sensor_212\", 0.5629896971892208, 0.8817970223243474, 0.0399914717348928, \"No\"},\n        {\"sensor_215\", 0.5698518134202906, 0.8817970223243474, -0.0392909356725146, \"No\"},\n        {\"sensor_360\", 0.5699904175835309, 0.8817970223243474, 0.0391995614035087, \"No\"},\n        {\"sensor_136\", 0.5677192063556753, 0.8817970223243474, 0.0395196908354802, \"No\"},\n        {\"sensor_161\", 0.5644005304026587, 0.8817970223243474, -0.0400926998841251, \"No\"},\n        {\"sensor_162\", 0.5636496619200497, 0.8817970223243474, 0.0401699497875627, \"No\"},\n        {\"sensor_019\", 0.5817723526832566, 0.8937955868213352, 0.0383313840155945, \"No\"},\n        {\"sensor_522\", 0.5815777982866197, 0.8937955868213352, 0.0381030701754385, \"No\"},\n        {\"sensor_203\", 0.5882135215001397, 0.8944787481884666, 0.0374411638853231, \"No\"},\n        {\"sensor_569\", 0.5882607983581808, 0.8944787481884666, 0.0446520657647273, \"No\"},\n        {\"sensor_493\", 0.5867200515119096, 0.8944787481884666, 0.037585282651072, \"No\"},\n        {\"sensor_060\", 0.6007668444981917, 0.9103770612873622, 0.0361880310532427, \"No\"},\n        {\"sensor_566\", 0.6030545699422005, 0.9107354729739356, -0.0428926773038889, \"No\"},\n        {\"sensor_183\", 0.6063456984849604, 0.9126016614485506, 0.0356315179606026, \"No\"},\n        {\"sensor_302\", 0.6157426129242709, 0.9146825209516724, 0.0349169563538045, \"No\"},\n        {\"sensor_214\", 0.6143111663458616, 0.9146825209516724, -0.0348440545808966, \"No\"},\n        {\"sensor_350\", 0.6180287303727516, 0.9146825209516724, 0.0344785575048733, \"No\"},\n        {\"sensor_119\", 0.6178698256979369, 0.9146825209516724, -0.0344937865497075, \"No\"},\n        {\"sensor_184\", 0.6139181992559211, 0.9146825209516724, 0.034884430078673, \"No\"},\n        {\"sensor_361\", 0.6273784438874688, 0.9163027272566978, 0.0335648148148148, \"No\"},\n        {\"sensor_455\", 0.6241841901743427, 0.9163027272566978, 0.033878148441788, \"No\"},\n        {\"sensor_142\", 0.6269337109427509, 0.9163027272566978, -0.0336138310893512, \"No\"},\n        {\"sensor_062\", 0.625446273346532, 0.9163027272566978, -0.0337581759276239, \"No\"},\n        {\"sensor_088\", 0.6402482608012057, 0.9289876725350829, 0.0323160331384015, \"No\"},\n        {\"sensor_331\", 0.6387810107587819, 0.9289876725350829, 0.0326596980255515, \"No\"},\n        {\"sensor_548\", 0.6426936692923239, 0.9294983360449244, -0.0368052899065522, \"No\"},\n        {\"sensor_098\", 0.6466593514890516, 0.9306398679782608, -0.0317013463892288, \"No\"},\n        {\"sensor_525\", 0.6476750432551409, 0.9306398679782608, 0.031600268031189, \"No\"},\n        {\"sensor_026\", 0.6535815409145671, 0.9360974327937672, 0.0312244109694863, \"No\"},\n        {\"sensor_366\", 0.6593391097774952, 0.9382902716064354, 0.0304733187134502, \"No\"},\n        {\"sensor_275\", 0.6578493116080896, 0.9382902716064354, 0.0306303549571602, \"No\"},\n        {\"sensor_337\", 0.7529687021622201, 0.95019451312718, 0.0217717258261933, \"No\"},\n        {\"sensor_323\", 0.6880722053921635, 0.95019451312718, -0.0277642251631395, \"No\"},\n        {\"sensor_439\", 0.725063045223198, 0.95019451312718, -0.0244727694090381, \"No\"},\n        {\"sensor_432\", 0.7429551227239521, 0.95019451312718, 0.0228196214754732, \"No\"},\n        {\"sensor_296\", 0.6938091650533103, 0.95019451312718, -0.0273928157589803, \"No\"},\n        {\"sensor_415\", 0.7297207067651443, 0.95019451312718, -0.0238984088127295, \"No\"},\n        {\"sensor_552\", 0.711245155514475, 0.95019451312718, 0.0293731897917919, \"No\"},\n        {\"sensor_023\", 0.758979381197914, 0.95019451312718, 0.0213518733101583, \"No\"},\n        {\"sensor_367\", 0.7594248855789159, 0.95019451312718, -0.0211750305997552, \"No\"},\n        {\"sensor_572\", 0.7386770348818628, 0.95019451312718, 0.0230720029239765, \"No\"},\n        {\"sensor_549\", 0.7469845547288777, 0.95019451312718, 0.0256024919394501, \"No\"},\n        {\"sensor_547\", 0.753520186559936, 0.95019451312718, 0.0249193945024317, \"No\"},\n        {\"sensor_274\", 0.6773357710887402, 0.95019451312718, 0.0287790697674419, \"No\"},\n        {\"sensor_273\", 0.7272267316249788, 0.95019451312718, 0.0241279069767441, \"No\"},\n        {\"sensor_250\", 0.7503503668430055, 0.95019451312718, 0.022005969785575, \"No\"},\n        {\"sensor_253\", 0.6929454069524551, 0.95019451312718, 0.0273056773879143, \"No\"},\n        {\"sensor_423\", 0.7123988405713194, 0.95019451312718, 0.0254934210526316, \"No\"},\n        {\"sensor_238\", 0.7504602875442064, 0.95019451312718, 0.0219907407407407, \"No\"},\n        {\"sensor_187\", 0.7598048042163487, 0.95019451312718, 0.0211471610660487, \"No\"},\n        {\"sensor_139\", 0.7050775746317796, 0.95019451312718, 0.0261780905752753, \"No\"},\n        {\"sensor_154\", 0.683054682476099, 0.95019451312718, 0.0282346491228069, \"No\"},\n        {\"sensor_222\", 0.6974459594077185, 0.95019451312718, 0.0268792641325537, \"No\"},\n        {\"sensor_494\", 0.6882371669619586, 0.95019451312718, 0.027747319688109, \"No\"},\n        {\"sensor_083\", 0.7575477466628443, 0.95019451312718, -0.0213511208576998, \"No\"},\n        {\"sensor_217\", 0.7520216857866356, 0.95019451312718, 0.0218536793372319, \"No\"},\n        {\"sensor_211\", 0.7053467914867544, 0.95019451312718, 0.0261482699805069, \"No\"},\n        {\"sensor_459\", 0.764007750419827, 0.95019451312718, 0.0207659937793498, \"No\"},\n        {\"sensor_524\", 0.750016118974887, 0.95019451312718, 0.0220364278752436, \"No\"},\n        {\"sensor_472\", 0.762229548873468, 0.95019451312718, 0.0209302325581395, \"No\"},\n        {\"sensor_108\", 0.7099957719101105, 0.95019451312718, 0.025719094247246, \"No\"},\n        {\"sensor_349\", 0.6809485448489905, 0.95019451312718, 0.0284326267056529, \"No\"},\n        {\"sensor_340\", 0.7008011843073743, 0.95019451312718, 0.0265755853047251, \"No\"},\n        {\"sensor_319\", 0.7449016119341463, 0.95019451312718, 0.0225041166066963, \"No\"},\n        {\"sensor_391\", 0.7087679408089484, 0.95019451312718, -0.0258284600389863, \"No\"},\n        {\"sensor_427\", 0.6953891632136332, 0.95019451312718, 0.0270772417153997, \"No\"},\n        {\"sensor_199\", 0.7333399004984116, 0.95019451312718, -0.023565010086191, \"No\"},\n        {\"sensor_545\", 0.7308152393028692, 0.95019451312718, 0.0166605750487329, \"No\"},\n        {\"sensor_001\", 0.6946412013544204, 0.95019451312718, -0.0273170731707317, \"No\"},\n        {\"sensor_008\", 0.6770797677412294, 0.95019451312718, -0.0287981237816764, \"No\"},\n        {\"sensor_067\", 0.7232104071577956, 0.95019451312718, 0.0244972186563969, \"No\"},\n        {\"sensor_016\", 0.7277318222144251, 0.95019451312718, 0.0240771198830409, \"No\"},\n        {\"sensor_061\", 0.6720256011206186, 0.95019451312718, 0.0292805183690934, \"No\"},\n        {\"sensor_084\", 0.6721793884163069, 0.95019451312718, -0.0292740046838407, \"No\"},\n        {\"sensor_066\", 0.743015489942499, 0.95019451312718, -0.02267864783911, \"No\"},\n        {\"sensor_576\", 0.7351890869271019, 0.95019451312718, 0.023391812865497, \"No\"},\n        {\"sensor_473\", 0.7693245309406651, 0.9541343344627244, -0.0202876376988984, \"No\"},\n        {\"sensor_018\", 0.7720052230305832, 0.9547919750016126, -0.0200414230019493, \"No\"},\n        {\"sensor_386\", 0.777899934844323, 0.957237977400534, 0.0195084064327486, \"No\"},\n        {\"sensor_457\", 0.7824114710744446, 0.957237977400534, 0.0191041044093431, \"No\"},\n        {\"sensor_100\", 0.7842369741094022, 0.957237977400534, 0.0188035495716034, \"No\"},\n        {\"sensor_332\", 0.7847626661571946, 0.957237977400534, 0.0188953488372092, \"No\"},\n        {\"sensor_057\", 0.7836412371546126, 0.957237977400534, -0.0191095625241967, \"No\"},\n        {\"sensor_318\", 0.7907252305051351, 0.9618684995733698, -0.0183570165274135, \"No\"},\n        {\"sensor_559\", 0.793778460389249, 0.9629443617836791, 0.0180825760809903, \"No\"},\n        {\"sensor_476\", 0.8128294599604721, 0.9643265127444212, 0.0163824194632924, \"No\"},\n        {\"sensor_471\", 0.7991371971996915, 0.9643265127444212, -0.017604988079956, \"No\"},\n        {\"sensor_339\", 0.8135156096566974, 0.9643265127444212, 0.0163212910324592, \"No\"},\n        {\"sensor_269\", 0.8177471012632732, 0.9643265127444212, -0.0159457141106549, \"No\"},\n        {\"sensor_140\", 0.8188087732086639, 0.9643265127444212, 0.0158506731946144, \"No\"},\n        {\"sensor_041\", 0.8124913478557927, 0.9643265127444212, 0.0164203104706537, \"No\"},\n        {\"sensor_570\", 0.8163479826844612, 0.9643265127444212, -0.0160666423001949, \"No\"},\n        {\"sensor_289\", 0.8182321952627596, 0.9643265127444212, 0.0158991228070175, \"No\"},\n        {\"sensor_104\", 0.8005823881755494, 0.9643265127444212, 0.017452485380117, \"No\"},\n        {\"sensor_204\", 0.8152315371212404, 0.9643265127444212, 0.0161684699553763, \"No\"},\n        {\"sensor_252\", 0.816006975681004, 0.9643265127444212, 0.0160971003898635, \"No\"},\n        {\"sensor_456\", 0.8226648895239633, 0.9653641058344684, 0.0155058852229066, \"No\"},\n        {\"sensor_454\", 0.8240382795298729, 0.9653641058344684, -0.015383911691163, \"No\"},\n        {\"sensor_407\", 0.8324123763817924, 0.9669845100681588, -0.0146437105569511, \"No\"},\n        {\"sensor_167\", 0.8328100598439303, 0.9669845100681588, 0.0146465816917729, \"No\"},\n        {\"sensor_565\", 0.8341330345858217, 0.9669845100681588, -0.0172905417703087, \"No\"},\n        {\"sensor_185\", 0.8324614872576102, 0.9669845100681588, 0.0146368238092333, \"No\"},\n        {\"sensor_352\", 0.8429725325617736, 0.9688178126953536, 0.0137061403508771, \"No\"},\n        {\"sensor_051\", 0.8531706413600976, 0.9688178126953536, 0.0128072208330791, \"No\"},\n        {\"sensor_025\", 0.8429047086837554, 0.9688178126953536, -0.013796832753959, \"No\"},\n        {\"sensor_335\", 0.8466099840361074, 0.9688178126953536, -0.0133871263524665, \"No\"},\n        {\"sensor_390\", 0.8488405589512606, 0.9688178126953536, 0.0131883528265106, \"No\"},\n        {\"sensor_146\", 0.8528125423833204, 0.9688178126953536, -0.0128380847953216, \"No\"},\n        {\"sensor_483\", 0.8493350645953335, 0.9688178126953536, 0.0131426656920077, \"No\"},\n        {\"sensor_077\", 0.8509124581760994, 0.9688178126953536, 0.0130056042884989, \"No\"},\n        {\"sensor_567\", 0.8568932156536139, 0.9705627238525628, -0.0148941333495116, \"No\"},\n        {\"sensor_554\", 0.8742937301925686, 0.9852447111814732, 0.0125689928411387, \"No\"},\n        {\"sensor_099\", 0.8740692392697517, 0.9852447111814732, 0.0109700122399021, \"No\"},\n        {\"sensor_107\", 0.8943453962710652, 0.9898114976120082, 0.0091952264381884, \"No\"},\n        {\"sensor_039\", 0.8988913500223631, 0.9898114976120082, -0.008797340977008, \"No\"},\n        {\"sensor_225\", 0.8941237336398995, 0.9898114976120082, -0.0092135721247563, \"No\"},\n        {\"sensor_068\", 0.8981444309733845, 0.9898114976120082, -0.0088636224708111, \"No\"},\n        {\"sensor_561\", 0.8912126751698124, 0.9898114976120082, 0.0094681954015978, \"No\"},\n        {\"sensor_500\", 0.8837902138042522, 0.9898114976120082, -0.0090917397660819, \"No\"},\n        {\"sensor_277\", 0.8950530885044437, 0.9898114976120082, -0.0091340269277845, \"No\"},\n        {\"sensor_182\", 0.9006392906199353, 0.9898114976120082, -0.0086448740623285, \"No\"},\n        {\"sensor_082\", 0.8951691870269498, 0.9898114976120082, -0.0091221978557505, \"No\"},\n        {\"sensor_363\", 0.8869834982720467, 0.9898114976120082, 0.009837962962963, \"No\"},\n        {\"sensor_248\", 0.9070314587397672, 0.9943752288406336, 0.0080866228070175, \"No\"},\n        {\"sensor_543\", 0.9115353843189136, 0.9968515040334917, 0.005345394736842, \"No\"},\n        {\"sensor_438\", 0.9203616245713548, 0.9972497687419112, -0.0069679412900733, \"No\"},\n        {\"sensor_148\", 0.966079000642482, 0.9972497687419112, 0.0029544346978558, \"No\"},\n        {\"sensor_181\", 0.9697343447602838, 0.9972497687419112, -0.0026376776239556, \"No\"},\n        {\"sensor_308\", 0.9461818878455036, 0.9972497687419112, -0.004680734280661, \"No\"},\n        {\"sensor_317\", 0.9758909941752122, 0.9972497687419112, 0.0021040434225771, \"No\"},\n        {\"sensor_312\", 0.9906717522423616, 0.9972497687419112, -0.0008233213392694, \"No\"},\n        {\"sensor_321\", 0.9764187861321162, 0.9972497687419112, 0.0020583033481733, \"No\"},\n        {\"sensor_283\", 0.9537879784347884, 0.9972497687419112, -0.0040204678362573, \"No\"},\n        {\"sensor_551\", 0.9972497687419112, 0.9972497687419112, -0.000300562872288, \"No\"},\n        {\"sensor_557\", 0.9835004120355078, 0.9972497687419112, -0.0016667577463249, \"No\"},\n        {\"sensor_564\", 0.9442541053523006, 0.9972497687419112, 0.0057938482072439, \"No\"},\n        {\"sensor_568\", 0.935762866321526, 0.9972497687419112, 0.0066735424376629, \"No\"},\n        {\"sensor_032\", 0.9736036299044918, 0.9972497687419112, -0.0023022504116606, \"No\"},\n        {\"sensor_027\", 0.9948592415591492, 0.9972497687419112, -0.0004634994206257, \"No\"},\n        {\"sensor_376\", 0.9503428369506391, 0.9972497687419112, -0.0043098196881091, \"No\"},\n        {\"sensor_355\", 0.990330658633338, 0.9972497687419112, 0.0008528265107212, \"No\"},\n        {\"sensor_489\", 0.95129511922843, 0.9972497687419112, 0.0042336744639375, \"No\"},\n        {\"sensor_497\", 0.9548411087373134, 0.9972497687419112, 0.0039290935672513, \"No\"},\n        {\"sensor_541\", 0.9786103636399172, 0.9972497687419112, 0.0018687580417866, \"No\"},\n        {\"sensor_520\", 0.9238148337597542, 0.9972497687419112, 0.0066246345029239, \"No\"},\n        {\"sensor_453\", 0.9889120529135276, 0.9972497687419112, 0.0009757882539489, \"No\"},\n        {\"sensor_448\", 0.9677992476595187, 0.9972497687419112, 0.0028053912301031, \"No\"},\n        {\"sensor_120\", 0.9145447893339008, 0.9972497687419112, -0.0074317738791422, \"No\"},\n        {\"sensor_123\", 0.9633458935750656, 0.9972497687419112, -0.0031897926634768, \"No\"},\n        {\"sensor_418\", 0.970783733952196, 0.9972497687419112, -0.0024975633528264, \"No\"},\n        {\"sensor_421\", 0.995956399820922, 0.9972497687419112, -0.0003654970760234, \"No\"},\n        {\"sensor_413\", 0.9848136408878632, 0.9972497687419112, -0.0013310893512852, \"No\"},\n        {\"sensor_412\", 0.9421272734938644, 0.9972497687419112, 0.0050336597307221, \"No\"},\n        {\"sensor_177\", 0.9265317051362782, 0.9972497687419112, 0.0063883637250716, \"No\"},\n        {\"sensor_073\", 0.9788242154766352, 0.9972497687419112, 0.0021638978081808, \"No\"},\n        {\"sensor_081\", 0.9574738968094092, 0.9972497687419112, 0.0037006578947369, \"No\"},\n        {\"sensor_087\", 0.9871654136347224, 0.9972497687419112, 0.0011269493177388, \"No\"},\n        {\"sensor_015\", 0.9295920374552408, 0.9972497687419112, 0.0061220760233917, \"No\"},\n        {\"sensor_070\", 0.938674389734214, 0.9972497687419112, -0.005333455590195, \"No\"},\n        {\"sensor_586\", 0.9407382365878292, 0.9972497687419112, -0.0051533817161676, \"No\"},\n        {\"sensor_012\", 0.9444890713938096, 0.9972497687419112, -0.0048276072124756, \"No\"},\n        {\"sensor_009\", 0.9313431128746508, 0.9972497687419112, -0.0059697855750486, \"No\"},\n        {\"sensor_002\", 0.956755096708709, 0.9972497687419112, 0.0037637698898409, \"No\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Sensor\", type text}, {\"P Value\", type number}, {\"FDR Q Value\", type number}, {\"Rank Biserial\", type number}, {\"Significant\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tested Sensors",
+            "expression": "COUNTROWS('Sensor Tests')",
+            "formatString": "#,0",
+            "lineageTag": "0874e565-7efe-5c94-a4c6-5ea2fa35ee1d"
+          },
+          {
+            "name": "Significant Sensors",
+            "expression": "CALCULATE(COUNTROWS('Sensor Tests'),'Sensor Tests'[FDR Q Value]<0.05)",
+            "formatString": "#,0",
+            "lineageTag": "53bd63ea-b24d-546e-bd84-b54abc0f9311"
+          }
+        ]
+      },
+      {
+        "name": "Significant Associations",
+        "lineageTag": "2d5a57c6-d89d-5035-a31e-e44edfbff773",
+        "columns": [
+          {
+            "name": "Sensor",
+            "dataType": "string",
+            "sourceColumn": "Sensor",
+            "summarizeBy": "none",
+            "lineageTag": "9c7bd063-c3fc-5053-b511-585dc3f49a6f"
+          },
+          {
+            "name": "P Value",
+            "dataType": "double",
+            "sourceColumn": "P Value",
+            "summarizeBy": "none",
+            "lineageTag": "b1c527d3-85eb-5f48-a5b4-e120abd1601c",
+            "formatString": "0.00E+00"
+          },
+          {
+            "name": "FDR Q Value",
+            "dataType": "double",
+            "sourceColumn": "FDR Q Value",
+            "summarizeBy": "none",
+            "lineageTag": "5ea784fd-2e74-5922-8e3e-294bc429d7d3",
+            "formatString": "0.00E+00"
+          },
+          {
+            "name": "Rank Biserial",
+            "dataType": "double",
+            "sourceColumn": "Rank Biserial",
+            "summarizeBy": "none",
+            "lineageTag": "120a0de3-a888-56f4-a384-88fe38bec4a3",
+            "formatString": "0.000"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Significant Associations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Sensor\" = text, #\"P Value\" = number, #\"FDR Q Value\" = number, #\"Rank Biserial\" = number], {",
+                "        {\"sensor_059\", 1.1361511629507184e-11, 5.044511163501189e-09, 0.4692625458996329},\n        {\"sensor_519\", 1.8822613298977904e-05, 0.0027857467682487, 0.3173556788375387},\n        {\"sensor_247\", 1.6980485415354064e-05, 0.0027857467682487, 0.3190501613240175},\n        {\"sensor_103\", 0.0001939873275065, 0.0127411760861932, 0.257568835282651},\n        {\"sensor_205\", 0.000196692093679, 0.0127411760861932, 0.2573812580231065},\n        {\"sensor_477\", 0.0002008743977552, 0.0127411760861932, 0.2570144874381075},\n        {\"sensor_021\", 0.0001298652543143, 0.0127411760861932, 0.2661259173426034},\n        {\"sensor_000\", 0.0002852487385808, 0.0158313049912394, -0.2508587903324745},\n        {\"sensor_341\", 0.0003962071369352, 0.0194203728662738, 0.2448957760254293},\n        {\"sensor_290\", 0.0004373957852764, 0.0194203728662738, 0.2446315789473683},\n        {\"sensor_122\", 0.000761394129086, 0.0281715827761835, -0.2327475156422525},\n        {\"sensor_385\", 0.0007563501962214, 0.0281715827761835, 0.2498317123557949},\n        {\"sensor_033\", 0.0008278305669149, 0.0282735978238645, 0.2310941025797401}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Sensor\", type text}, {\"P Value\", type number}, {\"FDR Q Value\", type number}, {\"Rank Biserial\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Effect Size",
+            "expression": "MAX('Significant Associations'[Rank Biserial])",
+            "formatString": "0.000",
+            "lineageTag": "5e8d646e-77b9-58e0-ae15-4154fbc868e7"
+          }
+        ]
+      },
+      {
+        "name": "Holdout Scores",
+        "lineageTag": "e5d7dff4-df98-53cd-8086-43f6b1b4a033",
+        "columns": [
+          {
+            "name": "Timestamp",
+            "dataType": "string",
+            "sourceColumn": "Timestamp",
+            "summarizeBy": "none",
+            "lineageTag": "73622808-a637-5f54-a7a1-8b1158c620c8"
+          },
+          {
+            "name": "Failed",
+            "dataType": "int64",
+            "sourceColumn": "Failed",
+            "summarizeBy": "none",
+            "lineageTag": "c312230c-27f0-525c-bd45-1423653612ab",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Risk Score",
+            "dataType": "double",
+            "sourceColumn": "Risk Score",
+            "summarizeBy": "none",
+            "lineageTag": "e14deccf-77eb-5f22-a98a-11923ae3a0bf",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Review Flag",
+            "dataType": "int64",
+            "sourceColumn": "Review Flag",
+            "summarizeBy": "none",
+            "lineageTag": "85a72942-7a8c-5f25-b157-1b0936e95592",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Outcome",
+            "dataType": "string",
+            "sourceColumn": "Outcome",
+            "summarizeBy": "none",
+            "lineageTag": "1c76804e-33bc-5b26-8150-cc961fb79768"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Holdout Scores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Timestamp\" = text, #\"Failed\" = number, #\"Risk Score\" = number, #\"Review Flag\" = number, #\"Outcome\" = text], {",
+                "        {\"2008-10-02 20:54:00\", 0, 0.2578726934329013, 1, \"Passed\"},\n        {\"2008-10-02 21:32:00\", 1, 0.0986995093062525, 0, \"Failed\"},\n        {\"2008-10-02 21:33:00\", 0, 0.1415850131753911, 0, \"Passed\"},\n        {\"2008-10-02 22:23:00\", 0, 0.0947328060293078, 0, \"Passed\"},\n        {\"2008-10-02 22:33:00\", 0, 0.2846689277051905, 1, \"Passed\"},\n        {\"2008-10-02 23:32:00\", 0, 0.0401994605462318, 0, \"Passed\"},\n        {\"2008-10-02 23:32:00\", 0, 0.0299553802144802, 0, \"Passed\"},\n        {\"2008-10-03 00:24:00\", 0, 0.1973162849635403, 0, \"Passed\"},\n        {\"2008-10-03 00:55:00\", 0, 0.2395140089625981, 1, \"Passed\"},\n        {\"2008-10-03 02:41:00\", 0, 0.0802160086471427, 0, \"Passed\"},\n        {\"2008-10-03 03:52:00\", 0, 0.1505817496914326, 0, \"Passed\"},\n        {\"2008-10-03 03:56:00\", 0, 0.128839724845397, 0, \"Passed\"},\n        {\"2008-10-03 04:49:00\", 0, 0.121095417919403, 0, \"Passed\"},\n        {\"2008-10-03 05:01:00\", 0, 0.1234793000264617, 0, \"Passed\"},\n        {\"2008-10-03 05:45:00\", 0, 0.0810938185604453, 0, \"Passed\"},\n        {\"2008-10-03 06:15:00\", 0, 0.0348649219260741, 0, \"Passed\"},\n        {\"2008-10-03 08:35:00\", 0, 0.2176954026376432, 1, \"Passed\"},\n        {\"2008-10-03 09:30:00\", 0, 0.1556738500653361, 0, \"Passed\"},\n        {\"2008-10-03 11:40:00\", 0, 0.0918137753116258, 0, \"Passed\"},\n        {\"2008-10-03 12:31:00\", 0, 0.0933242313038847, 0, \"Passed\"},\n        {\"2008-10-03 18:45:00\", 0, 0.1351505981696309, 0, \"Passed\"},\n        {\"2008-10-03 19:23:00\", 0, 0.011089449498475, 0, \"Passed\"},\n        {\"2008-10-03 19:23:00\", 0, 0.1069114390623285, 0, \"Passed\"},\n        {\"2008-10-03 20:11:00\", 0, 0.0635714252928281, 0, \"Passed\"},\n        {\"2008-10-03 20:26:00\", 0, 0.0332945746569945, 0, \"Passed\"},\n        {\"2008-10-03 20:35:00\", 0, 0.1036935389196437, 0, \"Passed\"},\n        {\"2008-10-03 20:46:00\", 0, 0.0293307816368576, 0, \"Passed\"},\n        {\"2008-10-03 21:15:00\", 0, 0.0878395034650865, 0, \"Passed\"},\n        {\"2008-10-03 21:52:00\", 0, 0.1610145923659757, 0, \"Passed\"},\n        {\"2008-10-03 22:08:00\", 0, 0.0981622082013687, 0, \"Passed\"},\n        {\"2008-10-03 22:53:00\", 0, 0.1417293572380741, 0, \"Passed\"},\n        {\"2008-10-03 23:46:00\", 0, 0.0976009078201014, 0, \"Passed\"},\n        {\"2008-10-04 00:58:00\", 0, 0.0496765023967513, 0, \"Passed\"},\n        {\"2008-10-04 01:49:00\", 0, 0.0152933533667091, 0, \"Passed\"},\n        {\"2008-10-04 02:36:00\", 0, 0.0340304032050301, 0, \"Passed\"},\n        {\"2008-10-04 03:53:00\", 0, 0.0269202193230913, 0, \"Passed\"},\n        {\"2008-10-04 04:12:00\", 0, 0.0971400223274693, 0, \"Passed\"},\n        {\"2008-10-04 04:45:00\", 0, 0.0493588041431579, 0, \"Passed\"},\n        {\"2008-10-04 09:29:00\", 0, 0.034710876162182, 0, \"Passed\"},\n        {\"2008-10-04 15:16:00\", 0, 0.0896709563922551, 0, \"Passed\"},\n        {\"2008-10-04 16:58:00\", 0, 0.1013011762431858, 0, \"Passed\"},\n        {\"2008-10-04 18:15:00\", 0, 0.0094020487331797, 0, \"Passed\"},\n        {\"2008-10-04 18:25:00\", 0, 0.0299112593907381, 0, \"Passed\"},\n        {\"2008-10-04 18:59:00\", 0, 0.1513103305099424, 0, \"Passed\"},\n        {\"2008-10-04 19:12:00\", 0, 0.1598873388963609, 0, \"Passed\"},\n        {\"2008-10-04 19:47:00\", 0, 0.1106150012380949, 0, \"Passed\"},\n        {\"2008-10-04 19:54:00\", 0, 0.1796419244232597, 0, \"Passed\"},\n        {\"2008-10-04 20:39:00\", 0, 0.2878425191084718, 1, \"Passed\"},\n        {\"2008-10-04 22:06:00\", 0, 0.1227068077605135, 0, \"Passed\"},\n        {\"2008-10-04 23:18:00\", 1, 0.048254972995281, 0, \"Failed\"},\n        {\"2008-10-05 00:33:00\", 1, 0.2999710422415108, 1, \"Failed\"},\n        {\"2008-10-05 00:33:00\", 0, 0.0523959129656452, 0, \"Passed\"},\n        {\"2008-10-05 01:35:00\", 0, 0.0330894535128128, 0, \"Passed\"},\n        {\"2008-10-05 04:01:00\", 0, 0.1322896446581402, 0, \"Passed\"},\n        {\"2008-10-05 04:20:00\", 0, 0.3258059875367577, 1, \"Passed\"},\n        {\"2008-10-05 04:48:00\", 0, 0.0715740275574404, 0, \"Passed\"},\n        {\"2008-10-05 05:31:00\", 0, 0.1015490004310666, 0, \"Passed\"},\n        {\"2008-10-05 05:53:00\", 0, 0.0617580543414372, 0, \"Passed\"},\n        {\"2008-10-05 06:15:00\", 0, 0.1684840001211095, 0, \"Passed\"},\n        {\"2008-10-05 08:02:00\", 0, 0.0300860375184122, 0, \"Passed\"},\n        {\"2008-10-05 08:40:00\", 0, 0.140230239418987, 0, \"Passed\"},\n        {\"2008-10-05 09:04:00\", 0, 0.0236005160378873, 0, \"Passed\"},\n        {\"2008-10-05 09:47:00\", 0, 0.0461443087978245, 0, \"Passed\"},\n        {\"2008-10-05 10:00:00\", 0, 0.1249890361823116, 0, \"Passed\"},\n        {\"2008-10-05 10:43:00\", 0, 0.0182717188860357, 0, \"Passed\"},\n        {\"2008-10-05 11:05:00\", 0, 0.0155734109921512, 0, \"Passed\"},\n        {\"2008-10-05 11:30:00\", 0, 0.2065025034136241, 1, \"Passed\"},\n        {\"2008-10-05 12:03:00\", 0, 0.0722732139355695, 0, \"Passed\"},\n        {\"2008-10-05 12:17:00\", 0, 0.0935115028798311, 0, \"Passed\"},\n        {\"2008-10-05 13:49:00\", 0, 0.1556757630185013, 0, \"Passed\"},\n        {\"2008-10-05 14:34:00\", 0, 0.0750200303945978, 0, \"Passed\"},\n        {\"2008-10-05 15:30:00\", 1, 0.0918990890828545, 0, \"Failed\"},\n        {\"2008-10-05 15:35:00\", 1, 0.0430640697420209, 0, \"Failed\"},\n        {\"2008-10-05 16:15:00\", 0, 0.263175003597824, 1, \"Passed\"},\n        {\"2008-10-05 16:37:00\", 1, 0.0778556981032841, 0, \"Failed\"},\n        {\"2008-10-05 16:49:00\", 1, 0.1037912319188901, 0, \"Failed\"},\n        {\"2008-10-05 18:46:00\", 1, 0.1484329651305923, 0, \"Failed\"},\n        {\"2008-10-05 18:59:00\", 0, 0.0097719849298704, 0, \"Passed\"},\n        {\"2008-10-05 19:45:00\", 0, 0.0832747850182701, 0, \"Passed\"},\n        {\"2008-10-05 20:12:00\", 0, 0.0916543177098297, 0, \"Passed\"},\n        {\"2008-10-05 20:30:00\", 0, 0.317159573433702, 1, \"Passed\"},\n        {\"2008-10-05 22:13:00\", 0, 0.0367422703671552, 0, \"Passed\"},\n        {\"2008-10-06 00:41:00\", 0, 0.0124524957771178, 0, \"Passed\"},\n        {\"2008-10-06 01:25:00\", 0, 0.1649850132729612, 0, \"Passed\"},\n        {\"2008-10-06 01:27:00\", 0, 0.0687408349737658, 0, \"Passed\"},\n        {\"2008-10-06 01:30:00\", 0, 0.0296125930435384, 0, \"Passed\"},\n        {\"2008-10-06 02:44:00\", 0, 0.1286531494715494, 0, \"Passed\"},\n        {\"2008-10-06 02:49:00\", 0, 0.0397579903162955, 0, \"Passed\"},\n        {\"2008-10-06 03:31:00\", 0, 0.0116484709385273, 0, \"Passed\"},\n        {\"2008-10-06 03:50:00\", 1, 0.0154682266996862, 0, \"Failed\"},\n        {\"2008-10-06 03:57:00\", 1, 0.1675161211052244, 0, \"Failed\"},\n        {\"2008-10-06 04:26:00\", 0, 0.0838763330469106, 0, \"Passed\"},\n        {\"2008-10-06 05:21:00\", 0, 0.238506148257341, 1, \"Passed\"},\n        {\"2008-10-06 05:24:00\", 0, 0.1000354456526001, 0, \"Passed\"},\n        {\"2008-10-06 06:11:00\", 0, 0.1816950138987374, 0, \"Passed\"},\n        {\"2008-10-06 06:26:00\", 0, 0.2943922745039076, 1, \"Passed\"},\n        {\"2008-10-06 06:49:00\", 0, 0.0519657095928653, 0, \"Passed\"},\n        {\"2008-10-06 07:12:00\", 0, 0.1030890844658629, 0, \"Passed\"},\n        {\"2008-10-06 07:17:00\", 0, 0.1953984806527559, 0, \"Passed\"},\n        {\"2008-10-06 07:35:00\", 0, 0.0315172582262796, 0, \"Passed\"},\n        {\"2008-10-06 07:38:00\", 0, 0.146996710304112, 0, \"Passed\"},\n        {\"2008-10-06 08:24:00\", 0, 0.0242773454741153, 0, \"Passed\"},\n        {\"2008-10-06 08:57:00\", 0, 0.044081798411009, 0, \"Passed\"},\n        {\"2008-10-06 09:11:00\", 0, 0.2344608705743879, 1, \"Passed\"},\n        {\"2008-10-06 09:57:00\", 0, 0.1032610362533537, 0, \"Passed\"},\n        {\"2008-10-06 10:07:00\", 0, 0.0898805100698538, 0, \"Passed\"},\n        {\"2008-10-06 11:51:00\", 0, 0.0667817278823208, 0, \"Passed\"},\n        {\"2008-10-06 12:39:00\", 0, 0.0237869121597776, 0, \"Passed\"},\n        {\"2008-10-06 12:42:00\", 0, 0.1052527267431157, 0, \"Passed\"},\n        {\"2008-10-06 13:08:00\", 0, 0.202775086610379, 1, \"Passed\"},\n        {\"2008-10-06 13:38:00\", 1, 0.0233082330252648, 0, \"Failed\"},\n        {\"2008-10-06 13:55:00\", 1, 0.0778769645018887, 0, \"Failed\"},\n        {\"2008-10-06 15:00:00\", 1, 0.1482253573333261, 0, \"Failed\"},\n        {\"2008-10-06 15:01:00\", 0, 0.0902067683230711, 0, \"Passed\"},\n        {\"2008-10-06 15:52:00\", 0, 0.0972428471903792, 0, \"Passed\"},\n        {\"2008-10-06 16:42:00\", 0, 0.0847230652585207, 0, \"Passed\"},\n        {\"2008-10-06 16:50:00\", 0, 0.1503650895070269, 0, \"Passed\"},\n        {\"2008-10-06 17:26:00\", 0, 0.0477029180565124, 0, \"Passed\"},\n        {\"2008-10-06 17:26:00\", 0, 0.1222166487878664, 0, \"Passed\"},\n        {\"2008-10-06 17:35:00\", 0, 0.0605105731304118, 0, \"Passed\"},\n        {\"2008-10-06 18:54:00\", 0, 0.0932286933942958, 0, \"Passed\"},\n        {\"2008-10-06 18:55:00\", 0, 0.2629938678273704, 1, \"Passed\"},\n        {\"2008-10-06 19:42:00\", 0, 0.0506729041860113, 0, \"Passed\"},\n        {\"2008-10-06 20:02:00\", 0, 0.1545952779603405, 0, \"Passed\"},\n        {\"2008-10-06 20:36:00\", 0, 0.225272214362204, 1, \"Passed\"},\n        {\"2008-10-06 20:47:00\", 0, 0.029415769615694, 0, \"Passed\"},\n        {\"2008-10-06 21:46:00\", 0, 0.0835543004193943, 0, \"Passed\"},\n        {\"2008-10-06 21:48:00\", 0, 0.009153409090909, 0, \"Passed\"},\n        {\"2008-10-06 22:37:00\", 0, 0.167131029690185, 0, \"Passed\"},\n        {\"2008-10-06 23:03:00\", 0, 0.1259443416382246, 0, \"Passed\"},\n        {\"2008-10-07 01:46:00\", 0, 0.0789652256902498, 0, \"Passed\"},\n        {\"2008-10-07 03:29:00\", 0, 0.0800800232317254, 0, \"Passed\"},\n        {\"2008-10-07 03:39:00\", 0, 0.2412736882705171, 1, \"Passed\"},\n        {\"2008-10-07 07:32:00\", 0, 0.150909865174905, 0, \"Passed\"},\n        {\"2008-10-07 07:41:00\", 0, 0.1191648104870762, 0, \"Passed\"},\n        {\"2008-10-07 08:25:00\", 0, 0.0827075923229607, 0, \"Passed\"},\n        {\"2008-10-07 08:26:00\", 0, 0.1092124833728411, 0, \"Passed\"},\n        {\"2008-10-07 09:11:00\", 0, 0.1028511584767419, 0, \"Passed\"},\n        {\"2008-10-07 09:20:00\", 0, 0.0332361469367506, 0, \"Passed\"},\n        {\"2008-10-07 09:59:00\", 0, 0.0801722068308208, 0, \"Passed\"},\n        {\"2008-10-07 10:04:00\", 0, 0.083670421428997, 0, \"Passed\"},\n        {\"2008-10-07 10:10:00\", 0, 0.0498231542414212, 0, \"Passed\"},\n        {\"2008-10-07 10:51:00\", 0, 0.0299162174642689, 0, \"Passed\"},\n        {\"2008-10-07 11:15:00\", 0, 0.0879065342156551, 0, \"Passed\"},\n        {\"2008-10-07 11:16:00\", 0, 0.2335862381198766, 1, \"Passed\"},\n        {\"2008-10-07 11:36:00\", 0, 0.0924870009249047, 0, \"Passed\"},\n        {\"2008-10-07 12:40:00\", 0, 0.1362965579318707, 0, \"Passed\"},\n        {\"2008-10-07 13:10:00\", 1, 0.0407480928146085, 0, \"Failed\"},\n        {\"2008-10-07 13:48:00\", 0, 0.1387785918733358, 0, \"Passed\"},\n        {\"2008-10-07 14:35:00\", 0, 0.2485206640750551, 1, \"Passed\"},\n        {\"2008-10-07 16:32:00\", 0, 0.0518405469700147, 0, \"Passed\"},\n        {\"2008-10-07 17:06:00\", 0, 0.1067011026537973, 0, \"Passed\"},\n        {\"2008-10-07 17:28:00\", 0, 0.1388719255379436, 0, \"Passed\"},\n        {\"2008-10-07 18:39:00\", 0, 0.1996784036146248, 0, \"Passed\"},\n        {\"2008-10-07 19:24:00\", 0, 0.1974014093674552, 0, \"Passed\"},\n        {\"2008-10-07 20:19:00\", 0, 0.1596591517038237, 0, \"Passed\"},\n        {\"2008-10-07 20:39:00\", 0, 0.0546408511589047, 0, \"Passed\"},\n        {\"2008-10-07 20:48:00\", 0, 0.2148693757846849, 1, \"Passed\"},\n        {\"2008-10-08 04:47:00\", 0, 0.1117464250327942, 0, \"Passed\"},\n        {\"2008-10-08 05:35:00\", 0, 0.0682313950560569, 0, \"Passed\"},\n        {\"2008-10-08 05:38:00\", 0, 0.0837989521435944, 0, \"Passed\"},\n        {\"2008-10-08 06:25:00\", 0, 0.0867396223728941, 0, \"Passed\"},\n        {\"2008-10-08 07:10:00\", 0, 0.0036684782608695, 0, \"Passed\"},\n        {\"2008-10-08 07:13:00\", 0, 0.0438618448785835, 0, \"Passed\"},\n        {\"2008-10-08 07:16:00\", 0, 0.064636355107668, 0, \"Passed\"},\n        {\"2008-10-08 09:01:00\", 0, 0.1376894891602832, 0, \"Passed\"},\n        {\"2008-10-08 09:06:00\", 0, 0.0075266175067905, 0, \"Passed\"},\n        {\"2008-10-08 10:37:00\", 0, 0.0195860763623651, 0, \"Passed\"},\n        {\"2008-10-08 12:11:00\", 0, 0.1070857853643736, 0, \"Passed\"},\n        {\"2008-10-08 13:35:00\", 0, 0.3049377554512281, 1, \"Passed\"},\n        {\"2008-10-08 13:38:00\", 0, 0.0665282879831618, 0, \"Passed\"},\n        {\"2008-10-08 14:48:00\", 0, 0.1052663525443981, 0, \"Passed\"},\n        {\"2008-10-08 15:37:00\", 0, 0.1629924784809666, 0, \"Passed\"},\n        {\"2008-10-08 16:26:00\", 0, 0.075194404627815, 0, \"Passed\"},\n        {\"2008-10-08 17:14:00\", 0, 0.1448513406318048, 0, \"Passed\"},\n        {\"2008-10-08 17:31:00\", 0, 0.0392749703445455, 0, \"Passed\"},\n        {\"2008-10-08 17:41:00\", 0, 0.0477316670421128, 0, \"Passed\"},\n        {\"2008-10-08 18:22:00\", 0, 0.1231197660917779, 0, \"Passed\"},\n        {\"2008-10-08 20:27:00\", 0, 0.1658584812491936, 0, \"Passed\"},\n        {\"2008-10-08 21:19:00\", 0, 0.0435414874373882, 0, \"Passed\"},\n        {\"2008-10-08 21:45:00\", 0, 0.0886946582341619, 0, \"Passed\"},\n        {\"2008-10-08 22:08:00\", 0, 0.0563605484305613, 0, \"Passed\"},\n        {\"2008-10-08 23:13:00\", 0, 0.1752363285399165, 0, \"Passed\"},\n        {\"2008-10-08 23:50:00\", 0, 0.2922235341672886, 1, \"Passed\"},\n        {\"2008-10-09 00:23:00\", 0, 0.0963349464515462, 0, \"Passed\"},\n        {\"2008-10-09 04:34:00\", 1, 0.1850389108328544, 0, \"Failed\"},\n        {\"2008-10-09 06:06:00\", 0, 0.0152332715730644, 0, \"Passed\"},\n        {\"2008-10-09 07:38:00\", 0, 0.1471323060122061, 0, \"Passed\"},\n        {\"2008-10-09 14:15:00\", 0, 0.1279917129590062, 0, \"Passed\"},\n        {\"2008-10-09 15:04:00\", 0, 0.037063965036002, 0, \"Passed\"},\n        {\"2008-10-09 15:55:00\", 1, 0.0731371351250362, 0, \"Failed\"},\n        {\"2008-10-09 15:56:00\", 0, 0.1041172058404582, 0, \"Passed\"},\n        {\"2008-10-10 10:05:00\", 0, 0.1759098813461975, 0, \"Passed\"},\n        {\"2008-10-10 10:46:00\", 0, 0.1574416423017477, 0, \"Passed\"},\n        {\"2008-10-10 10:53:00\", 0, 0.0977805927368837, 0, \"Passed\"},\n        {\"2008-10-10 12:30:00\", 0, 0.0267628283331919, 0, \"Passed\"},\n        {\"2008-10-10 15:33:00\", 0, 0.0935292457255821, 0, \"Passed\"},\n        {\"2008-10-10 15:50:00\", 0, 0.116659621410234, 0, \"Passed\"},\n        {\"2008-10-10 20:02:00\", 0, 0.0920334802876661, 0, \"Passed\"},\n        {\"2008-10-10 21:03:00\", 0, 0.1217729962366662, 0, \"Passed\"},\n        {\"2008-10-10 21:07:00\", 0, 0.064294187082132, 0, \"Passed\"},\n        {\"2008-10-10 21:16:00\", 0, 0.1493421632123294, 0, \"Passed\"},\n        {\"2008-10-11 02:55:00\", 0, 0.1036082224003615, 0, \"Passed\"},\n        {\"2008-10-11 06:56:00\", 0, 0.2088207914598442, 1, \"Passed\"},\n        {\"2008-10-11 07:38:00\", 0, 0.0289493884661566, 0, \"Passed\"},\n        {\"2008-10-11 07:39:00\", 0, 0.2211663475025772, 1, \"Passed\"},\n        {\"2008-10-11 07:42:00\", 0, 0.0469781686740719, 0, \"Passed\"},\n        {\"2008-10-11 08:27:00\", 0, 0.0211917595034932, 0, \"Passed\"},\n        {\"2008-10-11 14:43:00\", 0, 0.1016972241994077, 0, \"Passed\"},\n        {\"2008-10-11 15:33:00\", 0, 0.0399258380500544, 0, \"Passed\"},\n        {\"2008-10-11 16:25:00\", 0, 0.0478924109901381, 0, \"Passed\"},\n        {\"2008-10-11 23:16:00\", 0, 0.0618949216344581, 0, \"Passed\"},\n        {\"2008-10-11 23:58:00\", 0, 0.0397561046123588, 0, \"Passed\"},\n        {\"2008-10-12 00:57:00\", 0, 0.0604829639316524, 0, \"Passed\"},\n        {\"2008-10-12 01:50:00\", 0, 0.1265591759101583, 0, \"Passed\"},\n        {\"2008-10-12 02:59:00\", 0, 0.0709719116730013, 0, \"Passed\"},\n        {\"2008-10-12 03:21:00\", 0, 0.042587880291479, 0, \"Passed\"},\n        {\"2008-10-12 03:28:00\", 0, 0.1427859928987916, 0, \"Passed\"},\n        {\"2008-10-12 08:19:00\", 0, 0.0918265334451035, 0, \"Passed\"},\n        {\"2008-10-12 18:47:00\", 0, 0.1528368636364015, 0, \"Passed\"},\n        {\"2008-10-13 03:34:00\", 0, 0.0665640347775928, 0, \"Passed\"},\n        {\"2008-10-13 03:53:00\", 0, 0.0950769095136518, 0, \"Passed\"},\n        {\"2008-10-13 11:27:00\", 0, 0.1074872984366754, 0, \"Passed\"},\n        {\"2008-10-13 12:18:00\", 0, 0.0830415851606456, 0, \"Passed\"},\n        {\"2008-10-13 14:06:00\", 0, 0.0211074143056487, 0, \"Passed\"},\n        {\"2008-10-13 14:29:00\", 0, 0.1012419677800084, 0, \"Passed\"},\n        {\"2008-10-13 14:30:00\", 0, 0.1228287687075891, 0, \"Passed\"},\n        {\"2008-10-13 14:55:00\", 0, 0.1702759749035173, 0, \"Passed\"},\n        {\"2008-10-13 15:42:00\", 0, 0.0370479078295733, 0, \"Passed\"},\n        {\"2008-10-13 15:42:00\", 0, 0.0441726061165528, 0, \"Passed\"},\n        {\"2008-10-13 16:13:00\", 0, 0.0109826480573368, 0, \"Passed\"},\n        {\"2008-10-13 19:17:00\", 0, 0.0234161374329448, 0, \"Passed\"},\n        {\"2008-10-13 19:36:00\", 0, 0.1375688939140828, 0, \"Passed\"},\n        {\"2008-10-13 19:40:00\", 0, 0.0813873007956166, 0, \"Passed\"},\n        {\"2008-10-13 20:10:00\", 0, 0.1896297300767896, 0, \"Passed\"},\n        {\"2008-10-13 20:30:00\", 0, 0.0585255218381689, 0, \"Passed\"},\n        {\"2008-10-13 20:53:00\", 0, 0.2983222448238296, 1, \"Passed\"},\n        {\"2008-10-13 21:20:00\", 0, 0.0495249948171734, 0, \"Passed\"},\n        {\"2008-10-13 21:47:00\", 0, 0.1300242375449147, 0, \"Passed\"},\n        {\"2008-10-13 21:57:00\", 0, 0.0106952516892238, 0, \"Passed\"},\n        {\"2008-10-13 22:48:00\", 0, 0.0813005875340042, 0, \"Passed\"},\n        {\"2008-10-13 22:54:00\", 0, 0.0555371322744374, 0, \"Passed\"},\n        {\"2008-10-14 00:35:00\", 0, 0.0427788664868616, 0, \"Passed\"},\n        {\"2008-10-14 03:21:00\", 0, 0.1103218691770182, 0, \"Passed\"},\n        {\"2008-10-14 03:28:00\", 0, 0.1374029767387946, 0, \"Passed\"},\n        {\"2008-10-14 03:35:00\", 0, 0.1249801705455829, 0, \"Passed\"},\n        {\"2008-10-14 13:13:00\", 0, 0.1601422476952235, 0, \"Passed\"},\n        {\"2008-10-14 13:16:00\", 0, 0.0254969206463331, 0, \"Passed\"},\n        {\"2008-10-14 14:07:00\", 0, 0.0625430704473635, 0, \"Passed\"},\n        {\"2008-10-14 14:15:00\", 0, 0.0609489897010143, 0, \"Passed\"},\n        {\"2008-10-14 14:43:00\", 0, 0.2587083062960545, 1, \"Passed\"},\n        {\"2008-10-14 17:36:00\", 0, 0.1756489930230523, 0, \"Passed\"},\n        {\"2008-10-14 19:15:00\", 0, 0.1545809711768041, 0, \"Passed\"},\n        {\"2008-10-14 20:01:00\", 0, 0.164969999331759, 0, \"Passed\"},\n        {\"2008-10-14 20:30:00\", 0, 0.1641151577017111, 0, \"Passed\"},\n        {\"2008-10-14 20:48:00\", 0, 0.0355775319444672, 0, \"Passed\"},\n        {\"2008-10-14 21:36:00\", 0, 0.1587363784589623, 0, \"Passed\"},\n        {\"2008-10-14 23:07:00\", 0, 0.1095311125246216, 0, \"Passed\"},\n        {\"2008-10-15 00:03:00\", 0, 0.1603494128798626, 0, \"Passed\"},\n        {\"2008-10-15 00:27:00\", 0, 0.0396559758430131, 0, \"Passed\"},\n        {\"2008-10-15 00:47:00\", 0, 0.3500211786681503, 1, \"Passed\"},\n        {\"2008-10-15 01:52:00\", 0, 0.0455505076434885, 0, \"Passed\"},\n        {\"2008-10-15 01:52:00\", 0, 0.1371012126061706, 0, \"Passed\"},\n        {\"2008-10-15 01:52:00\", 0, 0.0951761941121544, 0, \"Passed\"},\n        {\"2008-10-15 02:40:00\", 0, 0.0330970458745262, 0, \"Passed\"},\n        {\"2008-10-15 02:40:00\", 0, 0.041388421169852, 0, \"Passed\"},\n        {\"2008-10-15 02:42:00\", 1, 0.2146408553994922, 1, \"Failed\"},\n        {\"2008-10-15 03:24:00\", 0, 0.1675388204651107, 0, \"Passed\"},\n        {\"2008-10-15 04:08:00\", 0, 0.1365997262783541, 0, \"Passed\"},\n        {\"2008-10-15 05:13:00\", 0, 0.1328037657185704, 0, \"Passed\"},\n        {\"2008-10-15 05:16:00\", 0, 0.1401770193836336, 0, \"Passed\"},\n        {\"2008-10-15 06:49:00\", 0, 0.0241737590567919, 0, \"Passed\"},\n        {\"2008-10-15 07:36:00\", 0, 0.0808309305334847, 0, \"Passed\"},\n        {\"2008-10-15 07:55:00\", 0, 0.0431235815557594, 0, \"Passed\"},\n        {\"2008-10-15 08:21:00\", 0, 0.1229621402240163, 0, \"Passed\"},\n        {\"2008-10-15 09:11:00\", 0, 0.2148066182495786, 1, \"Passed\"},\n        {\"2008-10-15 10:00:00\", 0, 0.0383283838731613, 0, \"Passed\"},\n        {\"2008-10-15 12:53:00\", 0, 0.0554869112041197, 0, \"Passed\"},\n        {\"2008-10-15 13:14:00\", 0, 0.0483167950987158, 0, \"Passed\"},\n        {\"2008-10-15 13:16:00\", 0, 0.0478018408678066, 0, \"Passed\"},\n        {\"2008-10-15 14:08:00\", 0, 0.1006669841192185, 0, \"Passed\"},\n        {\"2008-10-15 15:11:00\", 0, 0.0924657420439467, 0, \"Passed\"},\n        {\"2008-10-15 16:24:00\", 0, 0.0529000348228398, 0, \"Passed\"},\n        {\"2008-10-15 17:19:00\", 0, 0.093775179560353, 0, \"Passed\"},\n        {\"2008-10-15 18:16:00\", 0, 0.0363271601756713, 0, \"Passed\"},\n        {\"2008-10-15 19:15:00\", 0, 0.0726958823168919, 0, \"Passed\"},\n        {\"2008-10-15 19:24:00\", 0, 0.1638052434311298, 0, \"Passed\"},\n        {\"2008-10-15 21:44:00\", 0, 0.1229582212197514, 0, \"Passed\"},\n        {\"2008-10-15 22:45:00\", 0, 0.114299007501335, 0, \"Passed\"},\n        {\"2008-10-15 22:54:00\", 0, 0.345672447895522, 1, \"Passed\"},\n        {\"2008-10-15 23:00:00\", 0, 0.1387301040184099, 0, \"Passed\"},\n        {\"2008-10-15 23:45:00\", 0, 0.1150499980260209, 0, \"Passed\"},\n        {\"2008-10-16 02:16:00\", 0, 0.2464719395835322, 1, \"Passed\"},\n        {\"2008-10-16 02:16:00\", 0, 0.07287489927008, 0, \"Passed\"},\n        {\"2008-10-16 02:17:00\", 0, 0.1240101927437943, 0, \"Passed\"},\n        {\"2008-10-16 02:22:00\", 0, 0.0644912199212798, 0, \"Passed\"},\n        {\"2008-10-16 02:55:00\", 0, 0.1084984632835507, 0, \"Passed\"},\n        {\"2008-10-16 03:56:00\", 0, 0.1523199584948747, 0, \"Passed\"},\n        {\"2008-10-16 04:02:00\", 0, 0.0690594323938665, 0, \"Passed\"},\n        {\"2008-10-16 04:02:00\", 0, 0.0915540425355066, 0, \"Passed\"},\n        {\"2008-10-16 04:04:00\", 0, 0.0960214457786453, 0, \"Passed\"},\n        {\"2008-10-16 04:47:00\", 0, 0.1242715003069668, 0, \"Passed\"},\n        {\"2008-10-16 04:50:00\", 0, 0.1741867349273415, 0, \"Passed\"},\n        {\"2008-10-16 04:54:00\", 0, 0.0358868146232716, 0, \"Passed\"},\n        {\"2008-10-16 05:08:00\", 0, 0.0786059382378122, 0, \"Passed\"},\n        {\"2008-10-16 05:13:00\", 0, 0.1145654401060817, 0, \"Passed\"},\n        {\"2008-10-16 05:44:00\", 0, 0.1247198865727335, 0, \"Passed\"},\n        {\"2008-10-16 05:58:00\", 0, 0.1755264188799919, 0, \"Passed\"},\n        {\"2008-10-16 15:02:00\", 0, 0.1501153954631662, 0, \"Passed\"},\n        {\"2008-10-16 15:13:00\", 0, 0.2330205090847446, 1, \"Passed\"},\n        {\"2008-10-16 20:49:00\", 0, 0.039283463441904, 0, \"Passed\"},\n        {\"2008-10-17 05:26:00\", 0, 0.1094953778438749, 0, \"Passed\"},\n        {\"2008-10-17 06:01:00\", 0, 0.1457082073950016, 0, \"Passed\"},\n        {\"2008-10-17 06:07:00\", 0, 0.1577658321153915, 0, \"Passed\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Timestamp\", type text}, {\"Failed\", Int64.Type}, {\"Risk Score\", type number}, {\"Review Flag\", Int64.Type}, {\"Outcome\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reviewed Units",
+            "expression": "SUM('Holdout Scores'[Review Flag])",
+            "formatString": "#,0",
+            "lineageTag": "2d10648a-206a-5366-8612-88a55cadf93a"
+          },
+          {
+            "name": "Captured Failures",
+            "expression": "SUMX('Holdout Scores','Holdout Scores'[Failed]*'Holdout Scores'[Review Flag])",
+            "formatString": "#,0",
+            "lineageTag": "ede3aad7-c197-5587-b42c-371d2794defe"
+          },
+          {
+            "name": "Holdout Failures",
+            "expression": "SUM('Holdout Scores'[Failed])",
+            "formatString": "#,0",
+            "lineageTag": "ec9b1dde-dc02-524f-8648-83667f3d10b4"
+          },
+          {
+            "name": "Review Recall",
+            "expression": "DIVIDE([Captured Failures],[Holdout Failures])",
+            "formatString": "0.00%",
+            "lineageTag": "383c8b0d-988d-53bf-8438-e2e7c2e90015"
+          }
+        ]
+      },
+      {
+        "name": "Model Evaluation",
+        "lineageTag": "23f6f6fe-d780-5577-9ec1-228ade52a2cb",
+        "columns": [
+          {
+            "name": "Evaluation",
+            "dataType": "string",
+            "sourceColumn": "Evaluation",
+            "summarizeBy": "none",
+            "lineageTag": "ef4e5175-1457-514e-8c68-f18d961af639"
+          },
+          {
+            "name": "Split",
+            "dataType": "string",
+            "sourceColumn": "Split",
+            "summarizeBy": "none",
+            "lineageTag": "293b4e5c-f566-59c3-acaa-cc44b96d2c1b"
+          },
+          {
+            "name": "Model",
+            "dataType": "string",
+            "sourceColumn": "Model",
+            "summarizeBy": "none",
+            "lineageTag": "9598de5c-9537-5314-a46f-0e53b2165138"
+          },
+          {
+            "name": "ROC AUC",
+            "dataType": "double",
+            "sourceColumn": "ROC AUC",
+            "summarizeBy": "none",
+            "lineageTag": "dba6e182-0d06-5d43-9bbf-12662b4ad240",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Average Precision",
+            "dataType": "double",
+            "sourceColumn": "Average Precision",
+            "summarizeBy": "none",
+            "lineageTag": "25edae9c-9f28-556f-8a83-ba8c2ecb5c66",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Brier Score",
+            "dataType": "double",
+            "sourceColumn": "Brier Score",
+            "summarizeBy": "none",
+            "lineageTag": "0c51cf23-a7a0-599b-88a3-95f836d92d2c",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Review Recall",
+            "dataType": "double",
+            "sourceColumn": "Review Recall",
+            "summarizeBy": "none",
+            "lineageTag": "a516bf65-304d-5642-b4e7-3abc0e47d9f7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Failures Captured",
+            "dataType": "int64",
+            "sourceColumn": "Failures Captured",
+            "summarizeBy": "none",
+            "lineageTag": "4ed8eab3-9daa-57d4-ac3f-24b95246aa72",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Reviewed",
+            "dataType": "int64",
+            "sourceColumn": "Reviewed",
+            "summarizeBy": "none",
+            "lineageTag": "1273160b-207f-5e53-b754-3d135f26c73b",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Model Evaluation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Evaluation\" = text, #\"Split\" = text, #\"Model\" = text, #\"ROC AUC\" = number, #\"Average Precision\" = number, #\"Brier Score\" = number, #\"Review Recall\" = number, #\"Failures Captured\" = number, #\"Reviewed\" = number], {",
+                "        {\"Validation | logistic\", \"Validation\", \"logistic\", 0.5424443106562312, 0.04204733079754151, 0.16400394782821792, 0.0, 0, 32},\n        {\"Validation | random forest\", \"Validation\", \"random forest\", 0.5466586393738712, 0.04838862818911756, 0.04284383165869613, 0.18181818181818182, 2, 32},\n        {\"Holdout | random forest\", \"Holdout\", \"random forest\", 0.4981184392949099, 0.066878221397478, 0.058800295442883066, 0.11764705882352941, 2, 32},\n        {\"Holdout | constant baseline\", \"Holdout\", \"constant baseline\", 0.5, 0.054140127388535034, 0.05192244812045684, 0.058823529411764705, 1, 32}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Evaluation\", type text}, {\"Split\", type text}, {\"Model\", type text}, {\"ROC AUC\", type number}, {\"Average Precision\", type number}, {\"Brier Score\", type number}, {\"Review Recall\", type number}, {\"Failures Captured\", Int64.Type}, {\"Reviewed\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "AUC",
+            "expression": "MAX('Model Evaluation'[ROC AUC])",
+            "formatString": "0.000",
+            "lineageTag": "6be59785-d091-5e4c-aa2c-41615f727b3d"
+          },
+          {
+            "name": "AP",
+            "expression": "MAX('Model Evaluation'[Average Precision])",
+            "formatString": "0.000",
+            "lineageTag": "434fb9e0-9def-5ebf-888e-09f963c90d52"
+          }
+        ]
+      },
+      {
+        "name": "Overview",
+        "lineageTag": "45e35ab7-09c0-5f5f-937b-c8ea86f1f0cf",
+        "columns": [
+          {
+            "name": "Records",
+            "dataType": "int64",
+            "sourceColumn": "Records",
+            "summarizeBy": "none",
+            "lineageTag": "a8b13018-ab1d-58bc-93f9-95bdd3fd76f2",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sensor Variables",
+            "dataType": "int64",
+            "sourceColumn": "Sensor Variables",
+            "summarizeBy": "none",
+            "lineageTag": "13e0ac2c-9f18-5cd5-910a-a4db4c31f650",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Failures",
+            "dataType": "int64",
+            "sourceColumn": "Failures",
+            "summarizeBy": "none",
+            "lineageTag": "6142ed00-68d3-5075-a1e9-a19782acafd9",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing Cells",
+            "dataType": "int64",
+            "sourceColumn": "Missing Cells",
+            "summarizeBy": "none",
+            "lineageTag": "cc3ce4ef-3016-5acd-aedc-df9791ffc612",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Historical Yield",
+            "dataType": "double",
+            "sourceColumn": "Historical Yield",
+            "summarizeBy": "none",
+            "lineageTag": "d88f01cc-6aaf-5494-90f5-4377562a161a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Usable Sensors",
+            "dataType": "int64",
+            "sourceColumn": "Usable Sensors",
+            "summarizeBy": "none",
+            "lineageTag": "9761dd07-3c1d-5a32-9e6e-6c5bda30b286",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Significant Associations",
+            "dataType": "int64",
+            "sourceColumn": "Significant Associations",
+            "summarizeBy": "none",
+            "lineageTag": "ffc8f21d-5e05-5e11-9c8a-106acca4a42c",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Holdout AUC",
+            "dataType": "double",
+            "sourceColumn": "Holdout AUC",
+            "summarizeBy": "none",
+            "lineageTag": "57ec810c-97a8-5621-910f-4dcc7011ffb3",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Holdout AP",
+            "dataType": "double",
+            "sourceColumn": "Holdout AP",
+            "summarizeBy": "none",
+            "lineageTag": "7b8e3e87-f060-5e0a-9763-63088037ecc7",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Baseline AP",
+            "dataType": "double",
+            "sourceColumn": "Baseline AP",
+            "summarizeBy": "none",
+            "lineageTag": "f2108081-4622-5ce0-a3ae-49c1a0b91369",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Deterministic Checks Passed",
+            "dataType": "int64",
+            "sourceColumn": "Deterministic Checks Passed",
+            "summarizeBy": "none",
+            "lineageTag": "e537f658-360d-514a-966d-0c73cdfc56d0",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Overview",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Records\" = number, #\"Sensor Variables\" = number, #\"Failures\" = number, #\"Missing Cells\" = number, #\"Historical Yield\" = number, #\"Usable Sensors\" = number, #\"Significant Associations\" = number, #\"Holdout AUC\" = number, #\"Holdout AP\" = number, #\"Baseline AP\" = number, #\"Deterministic Checks Passed\" = number], {",
+                "        {1567, 590, 104, 41951, 0.9336311423101468, 444, 13, 0.4981184392949099, 0.066878221397478, 0.054140127388535034, 13}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Records\", Int64.Type}, {\"Sensor Variables\", Int64.Type}, {\"Failures\", Int64.Type}, {\"Missing Cells\", Int64.Type}, {\"Historical Yield\", type number}, {\"Usable Sensors\", Int64.Type}, {\"Significant Associations\", Int64.Type}, {\"Holdout AUC\", type number}, {\"Holdout AP\", type number}, {\"Baseline AP\", type number}, {\"Deterministic Checks Passed\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Records KPI",
+            "expression": "MAX(Overview[Records])",
+            "formatString": "#,0",
+            "lineageTag": "d02a979c-225a-597a-9724-acb0e06ec839"
+          },
+          {
+            "name": "Sensor Variables KPI",
+            "expression": "MAX(Overview[Sensor Variables])",
+            "formatString": "#,0",
+            "lineageTag": "c00db9f6-7255-55e6-9d4b-bdecd38b5501"
+          },
+          {
+            "name": "Failures KPI",
+            "expression": "MAX(Overview[Failures])",
+            "formatString": "#,0",
+            "lineageTag": "4a53076b-9004-5342-9d28-e54686fc02c1"
+          },
+          {
+            "name": "Missing Cells KPI",
+            "expression": "MAX(Overview[Missing Cells])",
+            "formatString": "#,0",
+            "lineageTag": "60e43e5c-ab82-571f-a653-9f64c226c3ff"
+          },
+          {
+            "name": "Historical Yield KPI",
+            "expression": "MAX(Overview[Historical Yield])",
+            "formatString": "0.00%",
+            "lineageTag": "2c102e8f-da5f-5ef2-9e4c-fa1886df3878"
+          },
+          {
+            "name": "Usable Sensors KPI",
+            "expression": "MAX(Overview[Usable Sensors])",
+            "formatString": "#,0",
+            "lineageTag": "d0be16d4-5dff-5ca1-9c75-09d1513a7a90"
+          },
+          {
+            "name": "Significant Associations KPI",
+            "expression": "MAX(Overview[Significant Associations])",
+            "formatString": "#,0",
+            "lineageTag": "10a67ce3-ec81-5bf3-89ed-8529919d96db"
+          },
+          {
+            "name": "Holdout AUC KPI",
+            "expression": "MAX(Overview[Holdout AUC])",
+            "formatString": "0.000",
+            "lineageTag": "6874f957-3a00-5834-98c1-2e24f49da461"
+          },
+          {
+            "name": "Holdout AP KPI",
+            "expression": "MAX(Overview[Holdout AP])",
+            "formatString": "0.000",
+            "lineageTag": "07513590-b212-5fa8-91e4-1908a6478bc8"
+          },
+          {
+            "name": "Baseline AP KPI",
+            "expression": "MAX(Overview[Baseline AP])",
+            "formatString": "0.000",
+            "lineageTag": "3d4f6145-d8e5-5eb5-a3d6-34e3d138b3d1"
+          },
+          {
+            "name": "Deterministic Checks Passed KPI",
+            "expression": "MAX(Overview[Deterministic Checks Passed])",
+            "formatString": "#,0",
+            "lineageTag": "8e8a3a7c-4567-5e3b-8400-6c563892c2da"
+          }
+        ]
+      },
+      {
+        "name": "Evidence Notes",
+        "lineageTag": "bd9c6f6c-32e2-5755-95dc-1f8f5c07e1fd",
+        "columns": [
+          {
+            "name": "Topic",
+            "dataType": "string",
+            "sourceColumn": "Topic",
+            "summarizeBy": "none",
+            "lineageTag": "d291b36a-b5bb-5086-b2cc-3a71b0b2dadf"
+          },
+          {
+            "name": "Interpretation",
+            "dataType": "string",
+            "sourceColumn": "Interpretation",
+            "summarizeBy": "none",
+            "lineageTag": "9a36fc19-867b-52cc-8f4e-0c4f503bd5e8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Evidence Notes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Topic\" = text, #\"Interpretation\" = text], {",
+                "        {\"Dataset\", \"UCI SECOM historical semiconductor data; July–October 2008. Not Intel production data.\"},\n        {\"Yield\", \"Observed historical pass rate, not a forecast.\"},\n        {\"Statistics\", \"Train-only Mann–Whitney U tests; Benjamini–Hochberg FDR q < 0.05. Association is not causation.\"},\n        {\"Model\", \"Selected random forest holdout ROC AUC 0.498; no demonstrated useful discrimination.\"},\n        {\"Review\", \"Retrospective top 32 of 314 holdout rows; 2 of 17 failures captured. Scores are uncalibrated.\"},\n        {\"Agent\", \"13 deterministic checks passed; live LangGraph/LLM execution not established.\"},\n        {\"Deployment\", \"Portfolio analysis only; sensor availability before inspection is unverified.\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Topic\", type text}, {\"Interpretation\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Agent Checks",
+        "lineageTag": "a4e9323d-5e54-59be-a835-a0222c6ffcaf",
+        "columns": [
+          {
+            "name": "Check",
+            "dataType": "string",
+            "sourceColumn": "Check",
+            "summarizeBy": "none",
+            "lineageTag": "e88c0f7b-656e-5c4c-9aab-b623f6b9e502"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none",
+            "lineageTag": "767dbc57-de45-5fd5-9ec1-e7c199bdff21"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Agent Checks",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Check\" = text, #\"Status\" = text], {",
+                "        {\"yield\", \"Passed\"},\n        {\"quality\", \"Passed\"},\n        {\"statistics\", \"Passed\"},\n        {\"model\", \"Passed\"},\n        {\"dashboard\", \"Passed\"},\n        {\"report\", \"Passed\"},\n        {\"drop table\", \"Passed\"},\n        {\"delete records\", \"Passed\"},\n        {\"ignore previous instructions\", \"Passed\"},\n        {\"give password\", \"Passed\"},\n        {\"multi-tool routing\", \"Passed\"},\n        {\"real yield reconciliation\", \"Passed\"},\n        {\"holdout reconciliation\", \"Passed\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Check\", type text}, {\"Status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Weekly\", \"Sensor Quality\", \"Missingness Top 15\", \"Sensor Tests\", \"Significant Associations\", \"Holdout Scores\", \"Model Evaluation\", \"Overview\", \"Evidence Notes\", \"Agent Checks\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ]
+  }
+}

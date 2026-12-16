@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "6ac7855f8157a8575913",
+  "position": {
+    "x": 642,
+    "y": 142,
+    "width": 622,
+    "height": 562,
+    "z": 10000,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensor Quality"
+                    }
+                  },
+                  "Property": "Sensor"
+                }
+              },
+              "queryRef": "Sensor Quality.Sensor",
+              "nativeQueryRef": "Sensor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensor Quality"
+                    }
+                  },
+                  "Property": "Missing Rate"
+                }
+              },
+              "queryRef": "Sensor Quality.Missing Rate",
+              "nativeQueryRef": "Missing Rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sensor Quality"
+                    }
+                  },
+                  "Property": "Train Usable"
+                }
+              },
+              "queryRef": "Sensor Quality.Train Usable",
+              "nativeQueryRef": "Train Usable"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All sensor quality checks'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": false
+  }
+}
