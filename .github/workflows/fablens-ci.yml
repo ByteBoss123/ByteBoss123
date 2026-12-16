@@ -28,6 +28,7 @@ jobs:
       - run: python -m pytest -q
       - run: python run.py --download --out results/real
       - run: python run.py --out results/real --ask "weekly yield and model performance"
+      - run: python evaluate_live.py --out results/real --preflight
       - uses: actions/upload-artifact@v4
         with:
           name: fablens-evidence
