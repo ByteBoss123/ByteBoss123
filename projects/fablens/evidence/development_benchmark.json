@@ -1,0 +1,86 @@
+{
+  "status": "executed_locally",
+  "dataset": "real_uci_secom",
+  "development_rows": 1253,
+  "excluded_holdout_rows": 314,
+  "folds": [
+    {
+      "train": 501,
+      "validation": 188,
+      "failures": 7
+    },
+    {
+      "train": 689,
+      "validation": 188,
+      "failures": 6
+    },
+    {
+      "train": 877,
+      "validation": 188,
+      "failures": 6
+    },
+    {
+      "train": 1065,
+      "validation": 188,
+      "failures": 9
+    }
+  ],
+  "mean_validation_prevalence": 0.03723404255319149,
+  "selection_metric": "mean average precision across expanding chronological validation folds",
+  "models": [
+    {
+      "name": "original_rf",
+      "mean_ap": 0.150276,
+      "mean_roc_auc": 0.613697
+    },
+    {
+      "name": "original_logistic",
+      "mean_ap": 0.092914,
+      "mean_roc_auc": 0.56676
+    },
+    {
+      "name": "ridge_8",
+      "mean_ap": 0.09596,
+      "mean_roc_auc": 0.609743
+    },
+    {
+      "name": "ridge_40",
+      "mean_ap": 0.100058,
+      "mean_roc_auc": 0.570434
+    },
+    {
+      "name": "extra_trees_30",
+      "mean_ap": 0.093276,
+      "mean_roc_auc": 0.58952
+    },
+    {
+      "name": "hist_gradient_12",
+      "mean_ap": 0.139607,
+      "mean_roc_auc": 0.600759
+    },
+    {
+      "name": "rf_5",
+      "mean_ap": 0.148738,
+      "mean_roc_auc": 0.618321
+    },
+    {
+      "name": "rf_10",
+      "mean_ap": 0.140977,
+      "mean_roc_auc": 0.660886
+    },
+    {
+      "name": "rf_40",
+      "mean_ap": 0.10908,
+      "mean_roc_auc": 0.621694
+    }
+  ],
+  "selected": "original_rf",
+  "relative_ap_improvement": 0,
+  "holdout_rescored": false,
+  "limitations": "Exploratory candidate comparison; historical holdout was inspected before this comparison. Independent future data needed. No production deployment or improvement claim.",
+  "environment": {
+    "scikit_learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}
