@@ -1,6 +1,7 @@
 """Compare indexed and original read-only analytics on identical SECOM evidence."""
 import argparse, hashlib, json, platform, random, shutil, sqlite3, statistics, tempfile, time
 from pathlib import Path
+from contextlib import closing
 
 QUERIES = {
     'yield': 'SELECT * FROM weekly_yield ORDER BY week DESC LIMIT ?',
@@ -46,9 +47,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         optimized=Path(tmp)/'analytics.db'
         shutil.copy2(original, optimized)
-        with sqlite3.connect(optimized) as c:
-            for sql in INDEXES: c.execute(sql)
-        with connect(original) as base, connect(optimized) as fast:
+        with closing(sqlite3.connect(optimized)) as c:
+            with c:
+                for sql in INDEXES: c.execute(sql)
+        with closing(connect(original)) as base, closing(connect(optimized)) as fast:
             expected={ (n,l):base.execute(sql,(l,)).fetchall() for n,l,sql in tasks}
             assert all(fast.execute(sql,(l,)).fetchall()==expected[n,l] for n,l,sql in tasks)
             plans={n:{'baseline':[r[-1] for r in base.execute('EXPLAIN QUERY PLAN '+sql,(5,))], 'indexed':[r[-1] for r in fast.execute('EXPLAIN QUERY PLAN '+sql,(5,))]} for n,sql in QUERIES.items()}
