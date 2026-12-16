@@ -1,9 +1,59 @@
 # FabLens — Agentic Semiconductor Manufacturing Analytics
 
-Independent portfolio project, not Intel software or production data. UCI SECOM is the intended real dataset (https://archive.ics.uci.edu/dataset/179/secom). The initial local implementation passed 32 fixture tests; real-data and live model results must be verified separately.
+Independent portfolio project using historical [UCI SECOM](https://archive.ics.uci.edu/dataset/179/secom) measurements. Not Intel software, Intel data, or a production deployment.
 
-This public project provides a reproducible semiconductor analysis pipeline, a bounded read-only analytics assistant, and CI. The workflow regenerates evidence from the source files. No credentials, raw datasets, or synthetic results presented as actual manufacturing measurements are published.
+## Architecture
 
-Run `pip install -r requirements.txt` and `python fablens.py --fixture --out results/fixture` or `python fablens.py --download --out results/real`. Run `python -m pytest -q` after generating the fixture. Use `python fablens.py --out results/real --ask "weekly yield and model performance"` for deterministic tool routing. Add `--live` only with a configured OPENAI_API_KEY and installed LangGraph dependencies. See CI run logs and artifacts for actual verification status.
+SECOM → chronological Python analytics pipeline → CSV/JSON + read-only SQLite evidence → native Power BI project and LangGraph agent backed by Azure OpenAI GPT-4.1-mini.
 
-Historical process sensor availability at the time of prediction is unknown. Statistical associations do not establish causation; top-capacity review results are retrospective, and risk scores are uncalibrated. Native Power BI Desktop rendering requires a Windows environment and is not claimed.
+| Component | Evidence |
+|---|---|
+| Dataset | 1,567 records, 590 sensors, 104 failures; observed yield 93.36% |
+| Statistics | 13 train-only FDR-significant associations (q < 0.05); association does not imply causation |
+| BI | [Five-page Power BI project](powerbi/FabLens.pbip); native desktop rendering observed in user-provided screenshots; refresh and all interactions not exhaustively tested |
+| Agent | Six bounded read-only tools: yield, quality, statistics, model, dashboard, report |
+| Azure | [Sanitized live smoke-test evidence](evidence/live_smoke_test.json) includes observed get_report and get_model invocations from a user-supplied execution trace; not an independently rerun cloud test |
+| Evaluation | [20-case live suite](evaluate_live.py) covers all six tools, combined calls, unsupported prompts, adversarial requests and limit violations. Full live run pending; offline CI preflight is not live evaluation |
+| CI | [GitHub Actions](https://github.com/ByteBoss123/ByteBoss123/actions/workflows/fablens-ci.yml); check latest run status rather than assuming all revisions pass |
+
+## Reproduce the analytics
+
+From `projects/fablens`:
+
+```bash
+python -m pip install -r requirements.txt
+python run.py --download --out results/real
+python run.py --fixture --out results/fixture
+python -m pytest -q
+python run.py --out results/real --ask "weekly yield and model performance"
+```
+
+The fixture is synthetic and must never be represented as real manufacturing evidence. On Windows, the local agent can consume previously generated real evidence even where a security policy prevents importing native scikit-learn extensions. Do not disable application-control policy.
+
+## Live Azure agent and evaluation
+
+Install `requirements-agent.txt`. Configure these environment variables in the same local terminal: `AZURE_OPENAI_ENDPOINT` (Azure OpenAI resource endpoint), `AZURE_OPENAI_DEPLOYMENT` (exact deployment name), `AZURE_OPENAI_API_VERSION` (default 2024-10-21), and `AZURE_OPENAI_API_KEY` (private input, never commit). Use a valid tool-calling deployment. Azure model calls may incur charges.
+
+```bash
+python evaluate_live.py --out results/real --preflight
+python run.py --out results/real --live --ask "Use get_report and get_model to summarize yield and model performance."
+python evaluate_live.py --out results/real --report evidence/live_evaluation.json
+```
+
+Preflight checks the local evidence and suite manifest without model calls. The live evaluator verifies required tool routing, exact payload matches against local read-only evidence, bounded arguments, selected answer fragments, credential echo, and unchanged metrics/database hashes. It publishes structured checks only, not raw model answers or credentials. Review results before committing the report; a failing case is not a successful test. These checks are not a full semantic or security audit. The graph exposes no arbitrary SQL, write, shell or credential-access tool; prompt-based refusal behavior is not a security guarantee.
+
+## Model development and honest limitations
+
+The original random forest was evaluated on a historical chronological holdout (314 records, 17 failures): AP 0.0669 vs prevalence baseline 0.0541, ROC AUC 0.4981, 2 failures identified at 32-review capacity vs random expectation 1.73. Predictive discrimination is weak; not suitable as a validated production failure detector.
+
+A subsequent [development-only benchmark](evidence/development_benchmark.json) compared nine configurations using four expanding chronological folds on 1,253 development records; all 314 original holdout records were excluded from fitting and scoring. The original random forest remained best on mean validation AP (0.1503); a 10-feature forest had higher mean ROC AUC (0.6609 vs 0.6137) but lower AP (0.1410), so the existing model was retained. No improved holdout performance is claimed.
+
+```bash
+python -m fab.research
+```
+
+The published benchmark is exploratory and cannot establish independent generalization. The historical holdout was already inspected before this exploration; prospective independent labeled data are needed to verify improvements. Sensor availability before inspection is unknown; rankings are retrospective; risk scores are uncalibrated. No operational or Intel production impact is claimed.
+
+## Secret handling
+
+Keep API keys out of source, logs, reports and repository commits. Rotate any exposed key through the Azure resource's Keys and Endpoint page, and update affected local applications. Key rotation is an Azure account operation, not a repository task.
