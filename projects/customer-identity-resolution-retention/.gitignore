@@ -1,0 +1,6 @@
+data/raw/
+mlflow.db
+mlruns/
+__pycache__/
+.pytest_cache/
+outputs/pairwise_predictions.parquet

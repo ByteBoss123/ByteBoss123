@@ -1,0 +1,146 @@
+{
+  "data_audit": {
+    "raw_rows": 1067371,
+    "rows_with_customer_id": 824364,
+    "sale_rows": 805549,
+    "return_rows": 18744,
+    "customers": 5878
+  },
+  "snapshot_sizes": {
+    "train": 17010,
+    "valid": 4338,
+    "test": 4335
+  },
+  "lapse_rate": {
+    "train": 0.6567,
+    "valid": 0.6342,
+    "test": 0.505
+  },
+  "models": {
+    "rule_recency": {
+      "valid": {
+        "roc_auc": 0.7466,
+        "pr_auc": 0.8173,
+        "brier": 0.2793,
+        "top_decile_lift": 1.366
+      },
+      "test": {
+        "roc_auc": 0.7093,
+        "pr_auc": 0.6815,
+        "brier": 0.2508,
+        "top_decile_lift": 1.468
+      }
+    },
+    "logistic": {
+      "valid": {
+        "roc_auc": 0.8005,
+        "pr_auc": 0.8541,
+        "brier": 0.1708,
+        "top_decile_lift": 1.446
+      },
+      "test": {
+        "roc_auc": 0.769,
+        "pr_auc": 0.7464,
+        "brier": 0.2195,
+        "top_decile_lift": 1.633
+      }
+    },
+    "xgboost": {
+      "selected": {
+        "max_depth": 3,
+        "learning_rate": 0.03
+      },
+      "valid": {
+        "roc_auc": 0.807,
+        "pr_auc": 0.8565,
+        "brier": 0.168,
+        "top_decile_lift": 1.438
+      },
+      "test": {
+        "roc_auc": 0.7671,
+        "pr_auc": 0.7419,
+        "brier": 0.2213,
+        "top_decile_lift": 1.624
+      }
+    }
+  },
+  "seasonal_recalibration": {
+    "train_lapse_rate": 0.6567,
+    "same_season_last_year_lapse_rate": 0.4192,
+    "test_actual_lapse_rate": 0.505,
+    "mean_predicted_before": 0.6631,
+    "mean_predicted_after": 0.4843,
+    "brier_before": 0.2213,
+    "brier_after": 0.1943
+  },
+  "xgb_top_features_by_gain": {
+    "orders_365d": 210.7,
+    "orders_total": 145.39,
+    "orders_180d": 37.07,
+    "revenue_180d": 31.36,
+    "revenue_total": 23.62,
+    "revenue_365d": 20.78
+  },
+  "psi_train_vs_test": {
+    "recency_days": 0.224,
+    "orders_365d": 0.004,
+    "revenue_365d": 0.007,
+    "avg_order_value": 0.003
+  },
+  "segmentation": {
+    "k": 4,
+    "silhouette_by_k": {
+      "3": 0.3634,
+      "4": 0.3682,
+      "5": 0.3293,
+      "6": 0.3146
+    },
+    "profiles": [
+      {
+        "segment": 0,
+        "segment_name": "Occasional",
+        "customers": 644,
+        "median_recency": 22.0,
+        "median_orders_365d": 2.0,
+        "median_revenue_365d": 606.13,
+        "predicted_lapse": 0.451,
+        "actual_lapse": 0.461
+      },
+      {
+        "segment": 1,
+        "segment_name": "Lapsing / one-off",
+        "customers": 1801,
+        "median_recency": 273.0,
+        "median_orders_365d": 1.0,
+        "median_revenue_365d": 298.74,
+        "predicted_lapse": 0.687,
+        "actual_lapse": 0.73
+      },
+      {
+        "segment": 2,
+        "segment_name": "Regular",
+        "customers": 1234,
+        "median_recency": 107.0,
+        "median_orders_365d": 3.0,
+        "median_revenue_365d": 1204.34,
+        "predicted_lapse": 0.41,
+        "actual_lapse": 0.417
+      },
+      {
+        "segment": 3,
+        "segment_name": "Core high-value",
+        "customers": 656,
+        "median_recency": 17.0,
+        "median_orders_365d": 10.0,
+        "median_revenue_365d": 4057.335,
+        "predicted_lapse": 0.1,
+        "actual_lapse": 0.096
+      }
+    ]
+  },
+  "outreach_list": {
+    "customers": 433,
+    "actual_lapse_rate": 0.5797,
+    "revenue_365d_at_risk": 795668.73
+  }
+}

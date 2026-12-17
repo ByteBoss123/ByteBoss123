@@ -1,0 +1,5 @@
+segment_name,customers,median_recency,median_orders_365d,median_revenue_365d
+Occasional,644,22.0,2.0,606.13
+Lapsing / one-off,1801,273.0,1.0,298.74
+Regular,1234,107.0,3.0,1204.34
+Core high-value,656,17.0,10.0,4057.335

@@ -1,0 +1,7 @@
+method,metric,value
+Exact first + last name + birth year,Precision,0.9745
+Exact first + last name + birth year,Recall,0.9526
+Exact first + last name + birth year,F1,0.9634
+Probabilistic + household guard,Precision,0.9813
+Probabilistic + household guard,Recall,0.9796
+Probabilistic + household guard,F1,0.9805

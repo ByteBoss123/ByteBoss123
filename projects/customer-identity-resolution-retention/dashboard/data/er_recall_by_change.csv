@@ -1,0 +1,5 @@
+change_type,method,recall
+Name changed,Exact rule,0.0
+Name changed,Probabilistic,0.6864
+Address changed,Exact rule,0.9033
+Address changed,Probabilistic,0.9308

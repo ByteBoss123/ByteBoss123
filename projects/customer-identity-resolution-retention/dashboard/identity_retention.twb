@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2023.1.0 (20231.23.0310.1045)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='er_methods' inline='true' name='federated.er_methods' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='er_methods' name='textscan.er_methods'>
+            <connection class='textscan' directory='Data/data' filename='er_methods.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.er_methods' name='er_methods.csv' table='[er_methods#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='method' ordinal='0' /><column datatype='string' name='metric' ordinal='1' /><column datatype='real' name='value' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[method]' role='dimension' type='nominal' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column datatype='real' name='[value]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='er_threshold_sweep' inline='true' name='federated.er_threshold_sweep' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='er_threshold_sweep' name='textscan.er_threshold_sweep'>
+            <connection class='textscan' directory='Data/data' filename='er_threshold_sweep.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.er_threshold_sweep' name='er_threshold_sweep.csv' table='[er_threshold_sweep#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='real' name='threshold' ordinal='0' /><column datatype='string' name='metric' ordinal='1' /><column datatype='real' name='value' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='real' name='[threshold]' role='measure' type='quantitative' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column datatype='real' name='[value]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='er_recall_by_change' inline='true' name='federated.er_recall_by_change' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='er_recall_by_change' name='textscan.er_recall_by_change'>
+            <connection class='textscan' directory='Data/data' filename='er_recall_by_change.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.er_recall_by_change' name='er_recall_by_change.csv' table='[er_recall_by_change#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='change_type' ordinal='0' /><column datatype='string' name='method' ordinal='1' /><column datatype='real' name='recall' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[change_type]' role='dimension' type='nominal' /><column datatype='string' name='[method]' role='dimension' type='nominal' /><column datatype='real' name='[recall]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='model_comparison' inline='true' name='federated.model_comparison' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='model_comparison' name='textscan.model_comparison'>
+            <connection class='textscan' directory='Data/data' filename='model_comparison.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.model_comparison' name='model_comparison.csv' table='[model_comparison#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='model' ordinal='0' /><column datatype='string' name='metric' ordinal='1' /><column datatype='real' name='value' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[model]' role='dimension' type='nominal' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column datatype='real' name='[value]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='segments' inline='true' name='federated.segments' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='segments' name='textscan.segments'>
+            <connection class='textscan' directory='Data/data' filename='segments.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.segments' name='segments.csv' table='[segments#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='segment_name' ordinal='0' /><column datatype='integer' name='customers' ordinal='1' /><column datatype='real' name='median_recency' ordinal='2' /><column datatype='real' name='median_orders_365d' ordinal='3' /><column datatype='real' name='median_revenue_365d' ordinal='4' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[segment_name]' role='dimension' type='nominal' /><column datatype='integer' name='[customers]' role='measure' type='quantitative' /><column datatype='real' name='[median_recency]' role='measure' type='quantitative' /><column datatype='real' name='[median_orders_365d]' role='measure' type='quantitative' /><column datatype='real' name='[median_revenue_365d]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='segment_lapse' inline='true' name='federated.segment_lapse' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='segment_lapse' name='textscan.segment_lapse'>
+            <connection class='textscan' directory='Data/data' filename='segment_lapse.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.segment_lapse' name='segment_lapse.csv' table='[segment_lapse#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='segment_name' ordinal='0' /><column datatype='string' name='series' ordinal='1' /><column datatype='real' name='lapse_rate' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[segment_name]' role='dimension' type='nominal' /><column datatype='string' name='[series]' role='dimension' type='nominal' /><column datatype='real' name='[lapse_rate]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='calibration' inline='true' name='federated.calibration' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='calibration' name='textscan.calibration'>
+            <connection class='textscan' directory='Data/data' filename='calibration.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.calibration' name='calibration.csv' table='[calibration#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='risk_decile' ordinal='0' /><column datatype='string' name='series' ordinal='1' /><column datatype='real' name='lapse_rate' ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='integer' name='[risk_decile]' role='measure' type='quantitative' /><column datatype='string' name='[series]' role='dimension' type='nominal' /><column datatype='real' name='[lapse_rate]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption='customer_scores' inline='true' name='federated.customer_scores' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='customer_scores' name='textscan.customer_scores'>
+            <connection class='textscan' directory='Data/data' filename='customer_scores.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.customer_scores' name='customer_scores.csv' table='[customer_scores#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='customer_id' ordinal='0' /><column datatype='string' name='segment_name' ordinal='1' /><column datatype='integer' name='recency_days' ordinal='2' /><column datatype='integer' name='orders_365d' ordinal='3' /><column datatype='real' name='revenue_365d' ordinal='4' /><column datatype='real' name='lapse_risk' ordinal='5' /><column datatype='integer' name='lapsed' ordinal='6' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='integer' name='[customer_id]' role='measure' type='quantitative' /><column datatype='string' name='[segment_name]' role='dimension' type='nominal' /><column datatype='integer' name='[recency_days]' role='measure' type='quantitative' /><column datatype='integer' name='[orders_365d]' role='measure' type='quantitative' /><column datatype='real' name='[revenue_365d]' role='measure' type='quantitative' /><column datatype='real' name='[lapse_risk]' role='measure' type='quantitative' /><column datatype='integer' name='[lapsed]' role='measure' type='quantitative' />
+    </datasource></datasources>
+  <worksheets>
+    <worksheet name="Voter Identity Resolution: Rule vs Probabilistic">
+      <layout-options><title><formatted-text><run>Voter Identity Resolution: Rule vs Probabilistic</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='er_methods' name='federated.er_methods' /></datasources>
+          <datasource-dependencies datasource='federated.er_methods'>
+            <column datatype='string' name='[method]' role='dimension' type='nominal' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column datatype='real' name='[value]' role='measure' type='quantitative' /><column-instance column='[method]' derivation='None' name='[none:method:nk]' pivot='key' type='nominal' /><column-instance column='[metric]' derivation='None' name='[none:metric:nk]' pivot='key' type='nominal' /><column-instance column='[value]' derivation='Avg' name='[avg:value:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Bar' /><encodings><color column='[federated.er_methods].[none:metric:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.er_methods].[none:method:nk]</rows>
+        <cols>([federated.er_methods].[none:metric:nk] / [federated.er_methods].[avg:value:qk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Match Threshold Sweep (calibration set)">
+      <layout-options><title><formatted-text><run>Match Threshold Sweep (calibration set)</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='er_threshold_sweep' name='federated.er_threshold_sweep' /></datasources>
+          <datasource-dependencies datasource='federated.er_threshold_sweep'>
+            <column datatype='real' name='[value]' role='measure' type='quantitative' /><column datatype='real' name='[threshold]' role='dimension' type='quantitative' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column-instance column='[value]' derivation='Avg' name='[avg:value:qk]' pivot='key' type='quantitative' /><column-instance column='[threshold]' derivation='None' name='[none:threshold:qk]' pivot='key' type='quantitative' /><column-instance column='[metric]' derivation='None' name='[none:metric:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Line' /><encodings><color column='[federated.er_threshold_sweep].[none:metric:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.er_threshold_sweep].[avg:value:qk]</rows>
+        <cols>[federated.er_threshold_sweep].[none:threshold:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Recall When a Person's Record Changed">
+      <layout-options><title><formatted-text><run>Recall When a Person's Record Changed</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='er_recall_by_change' name='federated.er_recall_by_change' /></datasources>
+          <datasource-dependencies datasource='federated.er_recall_by_change'>
+            <column datatype='string' name='[change_type]' role='dimension' type='nominal' /><column datatype='string' name='[method]' role='dimension' type='nominal' /><column datatype='real' name='[recall]' role='measure' type='quantitative' /><column-instance column='[change_type]' derivation='None' name='[none:change_type:nk]' pivot='key' type='nominal' /><column-instance column='[method]' derivation='None' name='[none:method:nk]' pivot='key' type='nominal' /><column-instance column='[recall]' derivation='Avg' name='[avg:recall:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Bar' /><encodings><color column='[federated.er_recall_by_change].[none:method:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.er_recall_by_change].[none:change_type:nk]</rows>
+        <cols>([federated.er_recall_by_change].[none:method:nk] / [federated.er_recall_by_change].[avg:recall:qk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Lapse Model Comparison (test)">
+      <layout-options><title><formatted-text><run>Lapse Model Comparison (test)</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='model_comparison' name='federated.model_comparison' /></datasources>
+          <datasource-dependencies datasource='federated.model_comparison'>
+            <column datatype='string' name='[model]' role='dimension' type='nominal' /><column datatype='string' name='[metric]' role='dimension' type='nominal' /><column datatype='real' name='[value]' role='measure' type='quantitative' /><column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' /><column-instance column='[metric]' derivation='None' name='[none:metric:nk]' pivot='key' type='nominal' /><column-instance column='[value]' derivation='Avg' name='[avg:value:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Bar' /><encodings><color column='[federated.model_comparison].[none:metric:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.model_comparison].[none:model:nk]</rows>
+        <cols>([federated.model_comparison].[none:metric:nk] / [federated.model_comparison].[avg:value:qk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Segments: Customers">
+      <layout-options><title><formatted-text><run>Segments: Customers</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='segments' name='federated.segments' /></datasources>
+          <datasource-dependencies datasource='federated.segments'>
+            <column datatype='string' name='[segment_name]' role='dimension' type='nominal' /><column datatype='integer' name='[customers]' role='measure' type='quantitative' /><column-instance column='[segment_name]' derivation='None' name='[none:segment_name:nk]' pivot='key' type='nominal' /><column-instance column='[customers]' derivation='Avg' name='[avg:customers:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Bar' />
+        </pane></panes>
+        <rows>[federated.segments].[none:segment_name:nk]</rows>
+        <cols>[federated.segments].[avg:customers:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Segments: Predicted vs Actual Lapse">
+      <layout-options><title><formatted-text><run>Segments: Predicted vs Actual Lapse</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='segment_lapse' name='federated.segment_lapse' /></datasources>
+          <datasource-dependencies datasource='federated.segment_lapse'>
+            <column datatype='string' name='[segment_name]' role='dimension' type='nominal' /><column datatype='string' name='[series]' role='dimension' type='nominal' /><column datatype='real' name='[lapse_rate]' role='measure' type='quantitative' /><column-instance column='[segment_name]' derivation='None' name='[none:segment_name:nk]' pivot='key' type='nominal' /><column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' /><column-instance column='[lapse_rate]' derivation='Avg' name='[avg:lapse_rate:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Bar' /><encodings><color column='[federated.segment_lapse].[none:series:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.segment_lapse].[none:segment_name:nk]</rows>
+        <cols>([federated.segment_lapse].[none:series:nk] / [federated.segment_lapse].[avg:lapse_rate:qk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Calibration by Risk Decile (test)">
+      <layout-options><title><formatted-text><run>Calibration by Risk Decile (test)</run></formatted-text></title></layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='calibration' name='federated.calibration' /></datasources>
+          <datasource-dependencies datasource='federated.calibration'>
+            <column datatype='real' name='[lapse_rate]' role='measure' type='quantitative' /><column datatype='integer' name='[risk_decile]' role='dimension' type='quantitative' /><column datatype='string' name='[series]' role='dimension' type='nominal' /><column-instance column='[lapse_rate]' derivation='Avg' name='[avg:lapse_rate:qk]' pivot='key' type='quantitative' /><column-instance column='[risk_decile]' derivation='None' name='[none:risk_decile:qk]' pivot='key' type='quantitative' /><column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes><pane selection-relaxation-option='selection-relaxation-allow'>
+          <view><breakdown value='auto' /></view><mark class='Line' /><encodings><color column='[federated.calibration].[none:series:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.calibration].[avg:lapse_rate:qk]</rows>
+        <cols>[federated.calibration].[none:risk_decile:qk]</cols>
+      </table>
+    </worksheet></worksheets>
+  <dashboards>
+    <dashboard name='Fan Identity and Retention'>
+      <style />
+      <size maxheight='1000' maxwidth='1600' minheight='1000' minwidth='1600' />
+      <zones><zone h='100000' id='2' type-v2='layout-flow' w='100000' x='0' y='0' param='vert'>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'><zone h='50000' id='3' name="Voter Identity Resolution: Rule vs Probabilistic" w='33334' x='0' y='0' /><zone h='50000' id='4' name="Match Threshold Sweep (calibration set)" w='33334' x='33333' y='0' /><zone h='50000' id='5' name="Recall When a Person's Record Changed" w='33334' x='66666' y='0' /><zone h='50000' id='6' name="Lapse Model Comparison (test)" w='25000' x='0' y='50000' /><zone h='50000' id='7' name="Segments: Customers" w='25000' x='25000' y='50000' /><zone h='50000' id='8' name="Segments: Predicted vs Actual Lapse" w='25000' x='50000' y='50000' /><zone h='50000' id='9' name="Calibration by Risk Decile (test)" w='25000' x='75000' y='50000' /></zone>
+      </zone></zones>
+    </dashboard></dashboards>
+  <windows><window class='dashboard' maximized='true' name='Fan Identity and Retention' /><window class='worksheet' name="Voter Identity Resolution: Rule vs Probabilistic" /><window class='worksheet' name="Match Threshold Sweep (calibration set)" /><window class='worksheet' name="Recall When a Person's Record Changed" /><window class='worksheet' name="Lapse Model Comparison (test)" /><window class='worksheet' name="Segments: Customers" /><window class='worksheet' name="Segments: Predicted vs Actual Lapse" /><window class='worksheet' name="Calibration by Risk Decile (test)" /></windows>
+</workbook>

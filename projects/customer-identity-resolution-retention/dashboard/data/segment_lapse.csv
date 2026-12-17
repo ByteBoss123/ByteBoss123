@@ -1,0 +1,9 @@
+segment_name,series,lapse_rate
+Occasional,Predicted,0.451
+Lapsing / one-off,Predicted,0.687
+Regular,Predicted,0.41
+Core high-value,Predicted,0.1
+Occasional,Actual,0.461
+Lapsing / one-off,Actual,0.73
+Regular,Actual,0.417
+Core high-value,Actual,0.096

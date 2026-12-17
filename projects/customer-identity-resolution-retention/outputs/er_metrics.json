@@ -1,0 +1,150 @@
+{
+  "source": "NCSBE VR_Snapshot_20180101 and VR_Snapshot_20260101, Alamance County, active+inactive",
+  "records_A_2018": 99248,
+  "records_B_2026": 118519,
+  "true_links_total": 60718,
+  "A_people_with_no_B_record": 38530,
+  "candidate_pairs_scored": 133066,
+  "threshold_from_calibration": 0.95,
+  "eval_true_links": 48651,
+  "eval_share_name_changed": 0.0465,
+  "eval_share_address_changed": 0.29,
+  "deterministic_eval": {
+    "precision": 0.9745,
+    "recall": 0.9526,
+    "f1": 0.9634,
+    "true_links": 48651,
+    "predicted_links": 47555,
+    "correct_links": 46343
+  },
+  "probabilistic_eval_before_household_guard": {
+    "precision": 0.9737,
+    "recall": 0.9796,
+    "f1": 0.9767,
+    "true_links": 48651,
+    "predicted_links": 48943,
+    "correct_links": 47658
+  },
+  "household_guard": {
+    "chosen_on_calibration": {
+      "first_name_jw_below": 0.9,
+      "birth_year_gap_over": 1
+    },
+    "calibration_grid": [
+      {
+        "jw_below": 0.7,
+        "birth_year_gap_over": 1,
+        "flag_wrong": 74,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.7,
+        "birth_year_gap_over": 2,
+        "flag_wrong": 69,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.7,
+        "birth_year_gap_over": 3,
+        "flag_wrong": 65,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.8,
+        "birth_year_gap_over": 1,
+        "flag_wrong": 77,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.8,
+        "birth_year_gap_over": 2,
+        "flag_wrong": 72,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.8,
+        "birth_year_gap_over": 3,
+        "flag_wrong": 68,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.9,
+        "birth_year_gap_over": 1,
+        "flag_wrong": 79,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.9,
+        "birth_year_gap_over": 2,
+        "flag_wrong": 74,
+        "flag_right": 0
+      },
+      {
+        "jw_below": 0.9,
+        "birth_year_gap_over": 3,
+        "flag_wrong": 70,
+        "flag_right": 0
+      }
+    ],
+    "eval_links_sent_to_review": 379,
+    "of_which_wrong": 379
+  },
+  "probabilistic_eval": {
+    "precision": 0.9813,
+    "recall": 0.9796,
+    "f1": 0.9805,
+    "true_links": 48651,
+    "predicted_links": 48564,
+    "correct_links": 47658
+  },
+  "recall_on_changed_records": {
+    "people_with_name_or_address_change": 15017,
+    "deterministic": 0.8486,
+    "probabilistic": 0.9339
+  },
+  "recall_by_change_type_probabilistic": {
+    "name_changed": 0.6864,
+    "address_changed": 0.9308,
+    "nothing_changed": 1.0
+  },
+  "recall_by_change_type_deterministic": {
+    "name_changed": 0.0,
+    "address_changed": 0.9033
+  },
+  "eval_wrong_links": {
+    "count": 906,
+    "identical_full_name_birth_year_sex": 333,
+    "of_those_same_registration_date_or_number": 0,
+    "of_identical_2018_registration_no_longer_active_in_2026": 329
+  },
+  "probabilistic_eval_adjudicated_key": {
+    "precision": 0.9813,
+    "recall": 0.9796,
+    "f1": 0.9805,
+    "true_links": 48651,
+    "predicted_links": 48564,
+    "correct_links": 47658
+  },
+  "deterministic_eval_adjudicated_key": {
+    "precision": 0.9745,
+    "recall": 0.9526,
+    "f1": 0.9634,
+    "true_links": 48651,
+    "predicted_links": 47555,
+    "correct_links": 46343
+  },
+  "golden_record": {
+    "linked_people": 60576,
+    "A_records_missing_phone": 9591,
+    "phone_filled_from_B": 3416,
+    "address_updated_to_newer_value": 16929
+  },
+  "review_queue_pairs": 15781,
+  "name_change_review_queue": {
+    "name_changed_true_links_eval": 2261,
+    "auto_merged": 1552,
+    "missed_by_auto_merge": 709,
+    "found_in_review_queue": 194,
+    "recall_auto_plus_review": 0.7722
+  }
+}

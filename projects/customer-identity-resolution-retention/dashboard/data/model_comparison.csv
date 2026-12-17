@@ -1,0 +1,7 @@
+model,metric,value
+Recency rule,ROC-AUC,0.7093
+Recency rule,PR-AUC,0.6815
+Logistic regression,ROC-AUC,0.769
+Logistic regression,PR-AUC,0.7464
+XGBoost,ROC-AUC,0.7671
+XGBoost,PR-AUC,0.7419
