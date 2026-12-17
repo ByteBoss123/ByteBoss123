@@ -96,6 +96,10 @@ XGBoost was chosen by the rule fixed in advance (best validation PR-AUC). It doe
 
 `dashboard/identity_retention.twbx` is a packaged workbook with its data inside. It has 7 views: rule vs probabilistic matching, the threshold sweep, recall when a person's record changed, model comparison, segment sizes, predicted vs actual lapse by segment, and calibration by risk decile. The CSVs in `dashboard/data/` also include per-customer scores for further views.
 
+## Container (AWS ECR)
+
+`Dockerfile` builds a batch image that runs the unit tests at build time and the full pipeline at run time. Data is downloaded when the container runs and is never baked into the image. `buildspec.yml` lets AWS CodeBuild build the image and push it to Amazon ECR, tagged with the git commit and `latest`.
+
 ## Run
 
 ```bash

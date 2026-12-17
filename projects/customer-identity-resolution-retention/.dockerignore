@@ -1,0 +1,4 @@
+data/raw/*
+mlruns
+mlflow.db
+**/__pycache__

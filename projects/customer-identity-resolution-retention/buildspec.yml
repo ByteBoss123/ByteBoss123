@@ -1,0 +1,19 @@
+version: 0.2
+env:
+  variables:
+    REPO_NAME: customer-identity-resolution
+phases:
+  pre_build:
+    commands:
+      - ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+      - URI=$ACCOUNT.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPO_NAME
+      - aws ecr get-login-password | docker login --username AWS --password-stdin $ACCOUNT.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - cd projects/customer-identity-resolution-retention
+      - TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
+  build:
+    commands:
+      - docker build -t $URI:$TAG -t $URI:latest .
+  post_build:
+    commands:
+      - docker push $URI:$TAG
+      - docker push $URI:latest
