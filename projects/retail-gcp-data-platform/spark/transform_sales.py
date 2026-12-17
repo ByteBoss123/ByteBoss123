@@ -60,8 +60,9 @@ def main():
     raw = spark.read.parquet(a.input)
     n_in = raw.count()
     good, bad = clean(raw)
-    good = good.withColumn("run_id", F.lit(a.run_id)).cache()
-    bad = bad.withColumn("run_id", F.lit(a.run_id)).cache()
+    run = F.when(F.lit(True), F.lit(a.run_id))  # nullable column -> NULLABLE in BigQuery
+    good = good.withColumn("run_id", run).cache()
+    bad = bad.withColumn("run_id", run).cache()
     n_good, n_bad = good.count(), bad.count()
     assert n_good + n_bad == n_in, f"row accounting broken: {n_good}+{n_bad}!={n_in}"
     (good.write.format("bigquery").option("table", a.fact)
@@ -69,8 +70,9 @@ def main():
      .option("partitionField", "sale_date").option("partitionType", "DAY")
      .option("clusteredFields", "store_number,item_number")
      .mode("overwrite").save())
+    # quarantine is small: stream it with the Storage Write API (no load job)
     (bad.write.format("bigquery").option("table", a.quarantine)
-     .option("temporaryGcsBucket", a.temp_bucket).mode("append").save())
+     .option("writeMethod", "direct").mode("append").save())
     print(f"ROWS_IN={n_in} ROWS_LOADED={n_good} ROWS_QUARANTINED={n_bad}")
 
 
