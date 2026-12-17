@@ -19,7 +19,8 @@ locals {
   "cloudresourcemanager.googleapis.com", "serviceusage.googleapis.com"]
   sa_roles = ["roles/bigquery.dataEditor", "roles/bigquery.jobUser", "roles/dataproc.worker",
     "roles/composer.worker", "roles/eventarc.eventReceiver", "roles/run.invoker",
-  "roles/logging.logWriter", "roles/iam.serviceAccountUser", "roles/dataproc.editor"]
+    "roles/logging.logWriter", "roles/iam.serviceAccountUser", "roles/dataproc.editor",
+  "roles/cloudbuild.builds.builder", "roles/artifactregistry.writer", "roles/storage.objectViewer"]
 }
 
 resource "google_project_service" "apis" {
@@ -119,8 +120,9 @@ resource "google_cloudfunctions2_function" "validate" {
   name     = "validate-landing"
   location = var.region
   build_config {
-    runtime     = "python312"
-    entry_point = "validate"
+    runtime         = "python312"
+    entry_point     = "validate"
+    service_account = google_service_account.pipeline.id # build runs as the pipeline SA, not the default compute SA
     source {
       storage_source {
         bucket = google_storage_bucket.landing.name
