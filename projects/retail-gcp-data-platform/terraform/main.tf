@@ -11,13 +11,12 @@ provider "google" {
   region  = var.region
 }
 
-data "google_project" "this" {}
-
 locals {
   apis = ["bigquery.googleapis.com", "storage.googleapis.com", "cloudfunctions.googleapis.com",
     "run.googleapis.com", "cloudbuild.googleapis.com", "eventarc.googleapis.com", "pubsub.googleapis.com",
     "dataproc.googleapis.com", "composer.googleapis.com", "artifactregistry.googleapis.com",
-  "logging.googleapis.com", "monitoring.googleapis.com", "iam.googleapis.com"]
+    "logging.googleapis.com", "monitoring.googleapis.com", "iam.googleapis.com",
+  "cloudresourcemanager.googleapis.com", "serviceusage.googleapis.com"]
   sa_roles = ["roles/bigquery.dataEditor", "roles/bigquery.jobUser", "roles/dataproc.worker",
     "roles/composer.worker", "roles/eventarc.eventReceiver", "roles/run.invoker",
   "roles/logging.logWriter", "roles/iam.serviceAccountUser", "roles/dataproc.editor"]
