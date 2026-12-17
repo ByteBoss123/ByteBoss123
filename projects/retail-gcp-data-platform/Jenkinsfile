@@ -1,0 +1,23 @@
+// CI for the retail data platform: unit tests, Terraform checks, optional plan.
+pipeline {
+  agent any
+  options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
+  stages {
+    stage('Unit tests') {
+      steps { sh 'python3 -m pytest -q tests --junitxml=reports/junit.xml' }
+    }
+    stage('Lint Spark + DAG') {
+      steps { sh 'python3 -m py_compile spark/transform_sales.py dags/retail_sales_dag.py functions/validate_landing/main.py' }
+    }
+    stage('Terraform fmt + validate') {
+      steps {
+        dir('terraform') {
+          sh 'terraform fmt -check -recursive'
+          sh 'terraform init -backend=false -input=false'
+          sh 'terraform validate'
+        }
+      }
+    }
+  }
+  post { always { junit allowEmptyResults: true, testResults: 'reports/junit.xml' } }
+}
