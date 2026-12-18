@@ -47,7 +47,7 @@ curl -s -H "Authorization: Bearer $TOK" "$API" | python3 -c '
 import json,sys,subprocess
 for p in json.load(sys.stdin).get("alertPolicies",[]):
   if p["displayName"]=="Retail pipeline freshness SLO breach":
-    c=p["conditions"][0]["conditionThreshold"]; c["filter"]=c["filter"].split(" AND resource.type")[0]+" AND resource.type=one_of(\\"global\\",\\"cloud_composer_environment\\")"
+    c=p["conditions"][0]["conditionThreshold"]; c["filter"]=c["filter"].split(" AND resource.type")[0]+" AND resource.type=one_of(\x22global\x22,\x22cloud_composer_environment\x22)"
     print(p["name"]); open("/tmp/pol.json","w").write(json.dumps({"conditions":p["conditions"]}))' > /tmp/pol.name || true
 if [ -s /tmp/pol.name ]; then curl -s -X PATCH -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" \
   "https://monitoring.googleapis.com/v3/$(cat /tmp/pol.name)?updateMask=conditions" -d @/tmp/pol.json > /tmp/pol.out || true; python3 -c "import json;d=json.load(open('/tmp/pol.out'));print('ALERT_FILTER=',d.get('conditions',[{}])[0].get('conditionThreshold',{}).get('filter'),d.get('error',{}).get('message',''))" || head -c 300 /tmp/pol.out
