@@ -208,7 +208,7 @@ resource "google_monitoring_alert_policy" "freshness" {
   conditions {
     display_name = "FRESHNESS_SLO_BREACH logged"
     condition_threshold {
-      filter          = "metric.type=\"logging.googleapis.com/user/${google_logging_metric.freshness_breach.name}\" AND resource.type=\"cloud_composer_environment\""
+      filter          = "metric.type=\"logging.googleapis.com/user/${google_logging_metric.freshness_breach.name}\""
       comparison      = "COMPARISON_GT"
       threshold_value = 0
       duration        = "0s"
