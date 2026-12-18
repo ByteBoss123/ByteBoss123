@@ -68,3 +68,31 @@ bash scripts/deploy.sh <PROJECT_ID> -var create_composer=false  # remove Compose
 - **Scale:** about 16M rows (0.7 GB of Parquet), not petabytes. The design (partitioning, clustering, serverless Spark) is what scales, not this dataset.
 - **Composer run:** the DAG deployed and ran automatically, but its first run failed at the Spark step. A transient network error during the first `terraform apply` had skipped creating the `retail_ops` dataset; that has since been fixed. The verified numbers above come from `scripts/run_now.sh`, which runs the same code step by step.
 - **Daily data:** the public table is a snapshot, so the daily schedule re-processes it in full instead of loading only new rows.
+
+## Scale test and disaster-recovery drill (verified Dec 18, 2026)
+
+Run with `scripts/scale_test.sh 10` and `scripts/dr_drill.sh` in the deployed project.
+
+**Scale (real 2020+ sales replayed 10x, unique key per replica, same Spark job, separate table):**
+
+| | Baseline | 10x |
+|---|---|---|
+| Rows loaded | 16,270,932 | 162,709,320 (exactly 10x) |
+| Rows quarantined | 10,734 | 107,340 (exactly 10x) |
+| Dataproc Serverless wall time | 502 s | 838 s (max 9 executors, sized to regional quota) |
+| Landing parquet | 0.70 GB | 4.33 GB |
+
+10x the data took 1.7x the wall time. The 10x table has 1,880 daily partitions (33.9 GiB logical). Partition pruning: summing one month scans 35.0 MB vs 1.30 GB for the full table (2.7%). Adding a store filter did not reduce bytes further in this test, so clustering benefit is not claimed.
+
+**Disaster-recovery drill:**
+
+| Failure simulated | Recovery | Time | Check |
+|---|---|---|---|
+| Mart table dropped | Restore from BigQuery snapshot | 39 s (39-53 s across runs) | 465,470 rows and $2,699,870,409.48 match |
+| Day of rows deleted (on a zero-copy clone) | BigQuery time travel | 12.5 s | 13,625 rows match |
+| Raw landing file deleted | GCS object versioning (US multi-region bucket) | 2.1 s | MD5 match |
+| Freshness SLO breach (synthetic) | Log-based metric for the alert policy | metric point within ~30 s | 3 points recorded |
+
+Real freshness at drill time: 0 hours since the last valid file (SLO 26 h), read from the Cloud Function's `load_audit` table.
+
+Limits: snapshots and time travel protect against deletion and bad writes, not a regional BigQuery outage; only the landing bucket is multi-region. The alert incident itself was not confirmed in the console.
