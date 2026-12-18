@@ -34,7 +34,7 @@ q "DROP TABLE \`$C\`" >/dev/null
 
 echo "== 3. Deleted raw file: recover from GCS object versioning =="
 gsutil ls -L -b gs://$B | grep -E "Location (type|constraint)|Versioning"
-O=$(gsutil ls gs://$B/landing/iowa/**.parquet | head -1); echo "object=$O"
+set +o pipefail; O=$(gsutil ls -r gs://$B/landing/iowa/ 2>/dev/null | grep -m1 '\.parquet$'); set -o pipefail; echo "object=$O"
 M0=$(gsutil hash -h -m "$O" | awk '/md5/{print $NF}'); gsutil -q rm "$O"
 V=$(gsutil ls -a "$O" | tail -1); s=$(date +%s%3N); gsutil -q cp "$V" "$O"; e=$(date +%s%3N)
 M1=$(gsutil hash -h -m "$O" | awk '/md5/{print $NF}')
