@@ -50,7 +50,7 @@ for p in json.load(sys.stdin).get("alertPolicies",[]):
     c=p["conditions"][0]["conditionThreshold"]; c["filter"]=c["filter"].split(" AND resource.type")[0]
     print(p["name"]); open("/tmp/pol.json","w").write(json.dumps({"conditions":p["conditions"]}))' > /tmp/pol.name || true
 if [ -s /tmp/pol.name ]; then curl -s -X PATCH -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" \
-  "https://monitoring.googleapis.com/v3/$(cat /tmp/pol.name)?updateMask=conditions" -d @/tmp/pol.json | grep -o '"filter": "[^"]*' | head -1
+  "https://monitoring.googleapis.com/v3/$(cat /tmp/pol.name)?updateMask=conditions" -d @/tmp/pol.json > /tmp/pol.out || true; python3 -c "import json;d=json.load(open('/tmp/pol.out'));print('ALERT_FILTER=',d.get('conditions',[{}])[0].get('conditionThreshold',{}).get('filter'),d.get('error',{}).get('message',''))" || head -c 300 /tmp/pol.out
 else echo "WARN: alert policy not found"; fi
 H=$(q "SELECT IFNULL(CAST(TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(checked_at), HOUR) AS STRING),'none') FROM \`$P.retail_ops.load_audit\` WHERE ok")
 echo "hours_since_last_valid_file=$H slo_hours=26"
