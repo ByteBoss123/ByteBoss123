@@ -47,14 +47,15 @@ curl -s -H "Authorization: Bearer $TOK" "$API" | python3 -c '
 import json,sys,subprocess
 for p in json.load(sys.stdin).get("alertPolicies",[]):
   if p["displayName"]=="Retail pipeline freshness SLO breach":
-    c=p["conditions"][0]["conditionThreshold"]; c["filter"]=c["filter"].split(" AND resource.type")[0]
+    c=p["conditions"][0]["conditionThreshold"]; c["filter"]=c["filter"].split(" AND resource.type")[0]+" AND resource.type=one_of(\\"global\\",\\"cloud_composer_environment\\")"
     print(p["name"]); open("/tmp/pol.json","w").write(json.dumps({"conditions":p["conditions"]}))' > /tmp/pol.name || true
 if [ -s /tmp/pol.name ]; then curl -s -X PATCH -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" \
   "https://monitoring.googleapis.com/v3/$(cat /tmp/pol.name)?updateMask=conditions" -d @/tmp/pol.json > /tmp/pol.out || true; python3 -c "import json;d=json.load(open('/tmp/pol.out'));print('ALERT_FILTER=',d.get('conditions',[{}])[0].get('conditionThreshold',{}).get('filter'),d.get('error',{}).get('message',''))" || head -c 300 /tmp/pol.out
 else echo "WARN: alert policy not found"; fi
 H=$(q "SELECT IFNULL(CAST(TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(checked_at), HOUR) AS STRING),'none') FROM \`$P.retail_ops.load_audit\` WHERE ok")
 echo "hours_since_last_valid_file=$H slo_hours=26"
-if [ "$H" = none ] || [ "$H" -gt 26 ]; then
+echo "SLO_MET=$([ "$H" != none ] && [ "$H" -le 26 ] && echo TRUE || echo FALSE); injecting a synthetic breach to test the alert path"
+if true; then
   gcloud logging write retail-pipeline "FRESHNESS_SLO_BREACH hours=$H slo=26 source=dr_drill" --severity=ERROR >/dev/null
   echo "SLO breached -> breach logged at $(date -u +%T)Z; waiting for log-based metric (up to 6 min)"
   START=$(date -u -d '-10 min' +%FT%TZ)
