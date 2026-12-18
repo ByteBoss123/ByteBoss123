@@ -4,7 +4,8 @@
 set -euo pipefail
 P=$(gcloud config get-value project 2>/dev/null); B=$P-retail-landing
 cd "$(dirname "$0")/.."
-q() { bq query --quiet --use_legacy_sql=false --location=US --format=csv "$1" | tail -n +2; }
+export PYTHONWARNINGS=ignore
+q() { bq query --quiet --use_legacy_sql=false --location=US --format=csv "$1" > /tmp/q.out 2>&1 || { cat /tmp/q.out >&2; return 1; }; tail -n +2 /tmp/q.out; }
 T=$P.retail_marts.daily_store_sales; S=$P.retail_dr.daily_store_sales_drill; F=$P.retail_staging.fact_sales
 stats() { q "SELECT CONCAT(CAST(COUNT(*) AS STRING),'|',CAST(ROUND(SUM(sales_usd),2) AS STRING)) FROM \`$T\`"; }
 
@@ -23,7 +24,8 @@ n0=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'"); TS=$(q "SELECT FORMA
 sleep 2; q "DELETE FROM \`$F\` WHERE sale_date='$D'" >/dev/null
 n1=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'"); echo "rows for $D: before=$n0 after_delete=$n1"
 s=$(date +%s%3N)
-q "INSERT INTO \`$F\` SELECT * FROM \`$F\` FOR SYSTEM_TIME AS OF TIMESTAMP('$TS') WHERE sale_date='$D'" >/dev/null
+q "CREATE OR REPLACE TABLE \`$P.retail_dr.recover_tmp\` AS SELECT * FROM \`$F\` FOR SYSTEM_TIME AS OF TIMESTAMP('$TS') WHERE sale_date='$D'" >/dev/null
+q "INSERT INTO \`$F\` SELECT * FROM \`$P.retail_dr.recover_tmp\`; DROP TABLE \`$P.retail_dr.recover_tmp\`" >/dev/null
 e=$(date +%s%3N); n2=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'")
 echo "TIME_TRAVEL_RESTORE_SECONDS=$(awk "BEGIN{print ($e-$s)/1000}") rows_after_restore=$n2 MATCH=$([ "$n0" = "$n2" ] && echo TRUE || echo FALSE)"
 
