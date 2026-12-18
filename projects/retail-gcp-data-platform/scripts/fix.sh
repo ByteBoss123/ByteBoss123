@@ -9,4 +9,5 @@ if [ "$n" = 0 ]; then
 fi
 echo "RESTORED $D rows=$(bq query --quiet --use_legacy_sql=false --location=US --format=csv "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'" | tail -1) (expected 13625)"
 cd ~ && rm -rf bb && git clone -q --depth 1 https://github.com/ByteBoss123/ByteBoss123.git bb && cd bb/projects/retail-gcp-data-platform
-bash scripts/dr_drill.sh > ~/dr.log 2>&1; echo "DR exit=$?" >> ~/dr.log; clear; cat ~/dr.log
+nohup bash scripts/scale_test.sh 10 > ~/scale.log 2>&1 &
+bash scripts/dr_drill.sh > ~/dr.log 2>&1; echo "DR exit=$?" >> ~/dr.log; clear; grep -v -e arn -e "match a sup" ~/dr.log; echo "--- scale test:"; tail -5 ~/scale.log

@@ -18,16 +18,18 @@ s=$(date +%s%3N); q "CREATE TABLE \`$T\` CLONE \`$S\`" >/dev/null; e=$(date +%s%
 A1=$(stats); echo "AFTER  rows|sales_usd=$A1"
 echo "TABLE_RESTORE_SECONDS=$(awk "BEGIN{print ($e-$s)/1000}") MATCH=$([ "$B1" = "$A1" ] && echo TRUE || echo FALSE)"
 
-echo "== 2. Bad DELETE on the fact: recover with BigQuery time travel =="
-D=$(q "SELECT CAST(sale_date AS STRING) FROM \`$F\` WHERE sale_date BETWEEN '2024-06-01' AND '2024-06-30' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1")
-n0=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'"); TS=$(q "SELECT FORMAT_TIMESTAMP('%F %T', CURRENT_TIMESTAMP())")
-sleep 2; q "DELETE FROM \`$F\` WHERE sale_date='$D'" >/dev/null
-n1=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'"); echo "rows for $D: before=$n0 after_delete=$n1"
+echo "== 2. Bad DELETE: recover with BigQuery time travel (on a zero-copy clone, never the live fact) =="
+C=$P.retail_dr.fact_drill
+q "DROP TABLE IF EXISTS \`$C\`; CREATE TABLE \`$C\` CLONE \`$F\`" >/dev/null
+D=$(q "SELECT CAST(sale_date AS STRING) FROM \`$C\` WHERE sale_date BETWEEN '2024-06-01' AND '2024-06-30' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1")
+n0=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'"); TS=$(q "SELECT UNIX_MICROS(CURRENT_TIMESTAMP())")
+sleep 3; q "DELETE FROM \`$C\` WHERE sale_date='$D'" >/dev/null
+n1=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'"); echo "rows for $D: before=$n0 after_delete=$n1"
 s=$(date +%s%3N)
-q "CREATE OR REPLACE TABLE \`$P.retail_dr.recover_tmp\` AS SELECT * FROM \`$F\` FOR SYSTEM_TIME AS OF TIMESTAMP('$TS') WHERE sale_date='$D'" >/dev/null
-q "INSERT INTO \`$F\` SELECT * FROM \`$P.retail_dr.recover_tmp\`; DROP TABLE \`$P.retail_dr.recover_tmp\`" >/dev/null
-e=$(date +%s%3N); n2=$(q "SELECT COUNT(*) FROM \`$F\` WHERE sale_date='$D'")
+q "INSERT INTO \`$C\` SELECT * FROM \`$C\` FOR SYSTEM_TIME AS OF TIMESTAMP_MICROS($TS) WHERE sale_date='$D'" >/dev/null
+e=$(date +%s%3N); n2=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'")
 echo "TIME_TRAVEL_RESTORE_SECONDS=$(awk "BEGIN{print ($e-$s)/1000}") rows_after_restore=$n2 MATCH=$([ "$n0" = "$n2" ] && echo TRUE || echo FALSE)"
+q "DROP TABLE \`$C\`" >/dev/null
 
 echo "== 3. Deleted raw file: recover from GCS object versioning =="
 gsutil ls -L -b gs://$B | grep -E "Location (type|constraint)|Versioning"

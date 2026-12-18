@@ -7,8 +7,7 @@ P=$(gcloud config get-value project 2>/dev/null); B=$P-retail-landing
 SA=retail-pipeline@$P.iam.gserviceaccount.com; R=us-central1
 if [ "${1:-}" = --report ]; then BID=$2; RUN=$3; else
 N=${1:-10}; RUN=scale${N}x-$(date +%s)
-CPU=$(gcloud compute regions describe $R --flatten=quotas --filter="quotas.metric=CPUS" --format="value(quotas.limit)" | cut -d. -f1)
-DSK=$(gcloud compute regions describe $R --flatten=quotas --filter="quotas.metric=DISKS_TOTAL_GB" --format="value(quotas.limit)" | cut -d. -f1)
+read CPU DSK < <(gcloud compute regions describe $R --format=json | python3 -c "import json,sys;q={x['metric']:int(x['limit']) for x in json.load(sys.stdin)['quotas']};print(q.get('CPUS',24),q.get('DISKS_TOTAL_GB',4096))")
 MX=$(( (CPU-4)/4 )); MD=$(( DSK/400-1 )); [ $MD -lt $MX ] && MX=$MD; [ $MX -gt 25 ] && MX=25; [ $MX -lt 2 ] && MX=2
 echo "RUN=$RUN REPLICAS=$N REGIONAL_CPU_QUOTA=$CPU MAX_EXECUTORS=$MX"
 s=$(date +%s); bq query --quiet --use_legacy_sql=false --location=US \
