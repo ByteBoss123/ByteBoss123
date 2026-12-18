@@ -26,7 +26,8 @@ n0=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'"); TS=$(q "SELECT UNIX_
 sleep 3; q "DELETE FROM \`$C\` WHERE sale_date='$D'" >/dev/null
 n1=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'"); echo "rows for $D: before=$n0 after_delete=$n1"
 s=$(date +%s%3N)
-q "INSERT INTO \`$C\` SELECT * FROM \`$C\` FOR SYSTEM_TIME AS OF TIMESTAMP_MICROS($TS) WHERE sale_date='$D'" >/dev/null
+q "CREATE OR REPLACE TABLE \`$P.retail_dr.recover_tmp\` AS SELECT * FROM \`$C\` FOR SYSTEM_TIME AS OF TIMESTAMP_MICROS($TS) WHERE sale_date='$D'" >/dev/null
+q "INSERT INTO \`$C\` SELECT * FROM \`$P.retail_dr.recover_tmp\`; DROP TABLE \`$P.retail_dr.recover_tmp\`" >/dev/null
 e=$(date +%s%3N); n2=$(q "SELECT COUNT(*) FROM \`$C\` WHERE sale_date='$D'")
 echo "TIME_TRAVEL_RESTORE_SECONDS=$(awk "BEGIN{print ($e-$s)/1000}") rows_after_restore=$n2 MATCH=$([ "$n0" = "$n2" ] && echo TRUE || echo FALSE)"
 q "DROP TABLE \`$C\`" >/dev/null
