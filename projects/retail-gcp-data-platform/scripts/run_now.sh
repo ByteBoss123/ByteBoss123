@@ -32,5 +32,5 @@ bq query --use_legacy_sql=false --location=US --format=pretty \
 bq query --use_legacy_sql=false --location=US --format=pretty \
  "SELECT dq_reason, COUNT(*) n FROM \`$P.retail_ops.quarantine\` WHERE run_id='$RUN' GROUP BY 1 ORDER BY 2 DESC"
 bq query --use_legacy_sql=false --location=US --format=pretty \
- "SELECT ok, COUNT(*) AS files, SUM(`rows`) AS total_rows FROM \`$P.retail_ops.load_audit\` WHERE file LIKE '%$RUN%' GROUP BY 1"
+ "SELECT ok, COUNT(*) AS files, SUM(\`rows\`) AS total_rows FROM \`$P.retail_ops.load_audit\` WHERE file LIKE '%$RUN%' GROUP BY 1"
 echo DONE
