@@ -1,0 +1,71 @@
+{
+  "simulator": "highway-env 1.12 (kinematic bicycle model, IDM traffic)",
+  "episodes": 60,
+  "minutes": 60.0,
+  "thresholds": {
+    "hard_brake": 3.75,
+    "hard_swerve": 0.3
+  },
+  "noise": {
+    "accel_std": 0.53,
+    "gyro_std": 0.057
+  },
+  "quintic_lane_change_model": {
+    "events": {
+      "hard_brake": 77,
+      "normal_lane_change": 76,
+      "hard_swerve": 67,
+      "gentle_brake": 62,
+      "hard_accel": 49
+    },
+    "hard_brake": {
+      "tp": 76,
+      "detections": 78,
+      "gt_events": 77,
+      "precision": 0.9743589743589743,
+      "recall": 0.987012987012987,
+      "f1": 0.9806451612903225,
+      "fp_sources": {
+        "hard_accel": 2
+      }
+    },
+    "hard_swerve": {
+      "tp": 52,
+      "detections": 52,
+      "gt_events": 67,
+      "precision": 1.0,
+      "recall": 0.7761194029850746,
+      "f1": 0.8739495798319328,
+      "fp_sources": {}
+    }
+  },
+  "highway_env_controller_stress_test": {
+    "events": {
+      "hard_brake": 77,
+      "normal_lane_change": 76,
+      "hard_swerve": 67,
+      "gentle_brake": 62,
+      "hard_accel": 49
+    },
+    "hard_brake": {
+      "tp": 76,
+      "detections": 78,
+      "gt_events": 77,
+      "precision": 0.9743589743589743,
+      "recall": 0.987012987012987,
+      "f1": 0.9806451612903225,
+      "fp_sources": {
+        "hard_accel": 2
+      }
+    },
+    "hard_swerve": {
+      "tp": 0,
+      "detections": 0,
+      "gt_events": 67,
+      "precision": NaN,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fp_sources": {}
+    }
+  }
+}

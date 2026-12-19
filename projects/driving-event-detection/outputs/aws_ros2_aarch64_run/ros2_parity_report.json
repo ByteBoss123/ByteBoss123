@@ -1,0 +1,31 @@
+{
+  "all_match": true,
+  "events": 25,
+  "max_abs_deviation": 4.84075890483382e-10,
+  "cases": [
+    {
+      "trip": "16",
+      "expected": 3,
+      "ros_node": 3,
+      "match": true
+    },
+    {
+      "trip": "17",
+      "expected": 10,
+      "ros_node": 10,
+      "match": true
+    },
+    {
+      "trip": "20",
+      "expected": 0,
+      "ros_node": 0,
+      "match": true
+    },
+    {
+      "trip": "21",
+      "expected": 12,
+      "ros_node": 12,
+      "match": true
+    }
+  ]
+}

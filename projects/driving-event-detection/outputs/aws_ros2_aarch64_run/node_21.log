@@ -1,0 +1,14 @@
+[INFO] [1797652507.464426479] [driving_event_detector]: detector up: brake_on_thr=3.75 swerve_lobe_thr=0.30
+[INFO] [1797652510.555545514] [driving_event_detector]: {"detector":"hard_swerve","start":9.160000,"end":11.480000,"emit_t":11.480000,"score":0.323316977}
+[INFO] [1797652510.599159975] [driving_event_detector]: {"detector":"hard_swerve","start":21.320000,"end":24.040000,"emit_t":24.040000,"score":0.333549971}
+[INFO] [1797652510.935260951] [driving_event_detector]: {"detector":"hard_swerve","start":98.400000,"end":100.400000,"emit_t":100.400000,"score":0.319185630}
+[INFO] [1797652510.972798948] [driving_event_detector]: {"detector":"hard_swerve","start":108.680000,"end":110.280000,"emit_t":110.280000,"score":0.434845119}
+[INFO] [1797652511.204075651] [driving_event_detector]: {"detector":"hard_swerve","start":160.280000,"end":161.880000,"emit_t":161.880000,"score":0.347136923}
+[INFO] [1797652511.211202412] [driving_event_detector]: {"detector":"hard_swerve","start":163.960000,"end":165.720000,"emit_t":165.720000,"score":0.365725169}
+[INFO] [1797652511.379586057] [driving_event_detector]: {"detector":"hard_brake","start":199.520000,"end":202.880000,"emit_t":204.400000,"score":5.060754265}
+[INFO] [1797652511.629169248] [driving_event_detector]: {"detector":"hard_brake","start":260.120000,"end":261.760000,"emit_t":263.280000,"score":5.009303125}
+[INFO] [1797652511.766200306] [driving_event_detector]: {"detector":"hard_brake","start":291.720000,"end":293.680000,"emit_t":295.200000,"score":4.415080137}
+[INFO] [1797652511.904661905] [driving_event_detector]: {"detector":"hard_brake","start":323.400000,"end":326.800000,"emit_t":328.320000,"score":4.652137145}
+[INFO] [1797652512.202600717] [driving_event_detector]: {"detector":"hard_brake","start":391.200000,"end":393.880000,"emit_t":395.400000,"score":4.955861192}
+[INFO] [1797652512.789308216] [driving_event_detector]: {"detector":"hard_brake","start":532.520000,"end":533.800000,"emit_t":535.320000,"score":5.308330938}
+[INFO] [1797652516.103500066] [rclcpp]: signal_handler(SIGINT/SIGTERM)

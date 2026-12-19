@@ -1,14 +1,16 @@
 export PYTHONPATH := src
 PY ?= python3
 
-.PHONY: all data comma pipeline vehicle cpp parity dbt figures test bench clean
-all: data comma pipeline vehicle parity dbt figures test
+.PHONY: all data comma pipeline vehicle sim cpp parity dbt figures test bench clean
+all: data comma pipeline vehicle sim parity dbt figures test
 
 data:
 	bash scripts/fetch_data.sh data/raw
 comma:
 	bash scripts/fetch_comma.sh data/comma2k19
 	$(PY) -m ded.comma data/comma2k19
+sim:
+	$(PY) -m ded.sim --episodes 60 --out outputs
 vehicle:
 	$(PY) -m ded.vehicle --data data/comma2k19 --out outputs
 pipeline:

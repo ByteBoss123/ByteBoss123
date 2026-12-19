@@ -1,0 +1,2 @@
+[INFO] [1797652498.750822273] [driving_event_detector]: detector up: brake_on_thr=3.75 swerve_lobe_thr=0.30
+[INFO] [1797652506.445274814] [rclcpp]: signal_handler(SIGINT/SIGTERM)

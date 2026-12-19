@@ -1,0 +1,2 @@
+[INFO] [1797652481.778307262] [trip_replay]: subscribers: 1
+[INFO] [1797652489.694673545] [trip_replay]: replayed 31727 IMU messages from outputs/cpp_in/trip_16.csv

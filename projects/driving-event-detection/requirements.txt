@@ -7,3 +7,5 @@ matplotlib>=3.8
 duckdb>=1.0
 dbt-duckdb>=1.8
 pytest>=8
+highway-env==1.12.2
+gymnasium>=1.0

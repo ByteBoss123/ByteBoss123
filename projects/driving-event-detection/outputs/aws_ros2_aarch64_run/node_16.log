@@ -1,0 +1,5 @@
+[INFO] [1797652479.153971863] [driving_event_detector]: detector up: brake_on_thr=3.75 swerve_lobe_thr=0.30
+[INFO] [1797652487.146125419] [driving_event_detector]: {"detector":"hard_swerve","start":1140.480000,"end":1142.240000,"emit_t":1142.240000,"score":0.353392562}
+[INFO] [1797652487.415158071] [driving_event_detector]: {"detector":"hard_swerve","start":1201.720000,"end":1203.160000,"emit_t":1203.160000,"score":0.379832433}
+[INFO] [1797652487.423945662] [driving_event_detector]: {"detector":"hard_swerve","start":1206.560000,"end":1208.000000,"emit_t":1208.000000,"score":0.328375306}
+[INFO] [1797652489.824060185] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,12 @@
+[INFO] [1797652490.843815756] [driving_event_detector]: detector up: brake_on_thr=3.75 swerve_lobe_thr=0.30
+[INFO] [1797652493.947017454] [driving_event_detector]: {"detector":"hard_swerve","start":12.760000,"end":14.160000,"emit_t":14.160000,"score":0.329297167}
+[INFO] [1797652493.974347349] [driving_event_detector]: {"detector":"hard_swerve","start":16.840000,"end":18.160000,"emit_t":18.160000,"score":0.305998434}
+[INFO] [1797652493.983063439] [driving_event_detector]: {"detector":"hard_swerve","start":21.920000,"end":23.200000,"emit_t":23.200000,"score":0.350840783}
+[INFO] [1797652494.010215148] [driving_event_detector]: {"detector":"hard_swerve","start":25.920000,"end":27.240000,"emit_t":27.240000,"score":0.335928316}
+[INFO] [1797652494.492963982] [driving_event_detector]: {"detector":"hard_brake","start":141.560000,"end":142.560000,"emit_t":144.080000,"score":4.379456021}
+[INFO] [1797652494.550638911] [driving_event_detector]: {"detector":"hard_brake","start":151.920000,"end":152.840000,"emit_t":154.360000,"score":4.288938164}
+[INFO] [1797652494.619013306] [driving_event_detector]: {"detector":"hard_brake","start":166.320000,"end":169.320000,"emit_t":170.840000,"score":5.025793155}
+[INFO] [1797652494.854070545] [driving_event_detector]: {"detector":"hard_brake","start":221.120000,"end":224.560000,"emit_t":226.080000,"score":4.389806797}
+[INFO] [1797652494.896500363] [driving_event_detector]: {"detector":"hard_brake","start":234.560000,"end":237.760000,"emit_t":239.280000,"score":4.763839888}
+[INFO] [1797652494.957171773] [driving_event_detector]: {"detector":"hard_brake","start":248.880000,"end":249.680000,"emit_t":251.200000,"score":3.815314069}
+[INFO] [1797652497.729769916] [rclcpp]: signal_handler(SIGINT/SIGTERM)

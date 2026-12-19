@@ -1,0 +1,29 @@
+# AWS CodeBuild, ARM (Graviton) container running the official ROS 2 Humble image.
+# Builds the ded_ros package, replays each labeled trip as sensor_msgs/Imu, and
+# checks the node's events against the Python reference.
+version: 0.2
+phases:
+  build:
+    commands:
+      - uname -m
+      - bash -c 'source /opt/ros/humble/setup.bash && colcon build --base-paths ros2 --event-handlers console_direct+ 2>&1 | tail -5'
+      - mkdir -p ros_out
+      - |
+        bash -c 'source /opt/ros/humble/setup.bash && source install/setup.bash
+        export ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+        BIN=install/ded_ros/lib/ded_ros
+        for csv in outputs/cpp_in/trip_*.csv; do
+          trip=$(basename $csv .csv | cut -d_ -f2)
+          timeout 180 $BIN/detector_node --ros-args -p events_csv:=ros_out/events_${trip}.csv > ros_out/node_${trip}.log 2>&1 &
+          NODE=$!
+          sleep 2
+          timeout 150 python3 $BIN/replay_trip.py $csv > ros_out/replay_${trip}.log 2>&1 || echo "replay exit $?"
+          kill -INT $NODE 2>/dev/null; sleep 1; kill -KILL $NODE 2>/dev/null; wait $NODE 2>/dev/null
+          echo "trip $trip: $(($(wc -l < ros_out/events_${trip}.csv)-1)) events"; tail -2 ros_out/replay_${trip}.log
+        done'
+      - python3 ros2/check_ros_parity.py ros2/expected_events.csv ros_out ros_out/ros2_parity_report.json
+      - bash -c 'source /opt/ros/humble/setup.bash && ros2 --help >/dev/null; echo "ROS_DISTRO=$ROS_DISTRO arch=$(uname -m)" > ros_out/runtime_env.txt; cat /proc/cpuinfo | grep -m1 "CPU part" >> ros_out/runtime_env.txt'
+artifacts:
+  base-directory: ros_out
+  files:
+    - '**/*'

@@ -96,12 +96,57 @@ The improvement is not uniform across thresholds; at 1.5 m/s² the tracked versi
 
 ![vehicle frame](outputs/vehicle_frame_agreement.png)
 
+## Simulation validation (highway-env)
+
+`ded.sim` runs the detectors on **highway-env**, an open-source autonomous-driving simulator:
+- **Setup:** a kinematic bicycle model on a 4-lane highway with IDM traffic, at 25 Hz.
+- **Size:** 60 one-minute episodes.
+- **Ground truth:** each episode gets a random schedule of scripted maneuvers, and the labels come from what was injected, not from any threshold on the measured signal.
+  - Targets: hard brakes and aggressive lane changes.
+  - Hard negatives: gentle brakes, hard accelerations and normal lane changes.
+- **Sensor model:** the detectors see a simulated phone IMU. Its noise is matched to the real recordings (0.53 m/s² acceleration and 0.057 rad/s gyro, both above 1 Hz), plus a slow random-walk bias.
+- **No re-tuning:** thresholds stay at the values tuned on the real labeled trips (3.75 m/s² and 0.30 rad/s). This is a transfer test.
+
+**Lane-change models.**
+- **Primary (quintic):** a standard human-like quintic lateral path, with steer and counter-steer.
+  - Its durations were set so the simulated maneuvers match the real labeled ones: peak yaw 0.28–0.44 rad/s and 4.4–6.2 m/s² lateral, against 0.29–0.53 rad/s and 3.9–6 m/s² in the real data.
+  - That calibration looked only at signal magnitudes, never at detector output.
+- **Stress test:** highway-env's own lane controller, whose recovery has a counter-steer lobe of only about 30% of the first lobe. In real aggressive lane changes it is 58–99%.
+
+| Simulation (60 episodes, 60 min) | Precision | Recall | False positives |
+|---|---|---|---|
+| Hard brake | 0.974 (76/78) | 0.987 (76/77) | 2, both on hard accelerations |
+| Hard swerve, quintic lane changes | 1.000 (52/52) | 0.776 (52/67) | 0 (76 normal lane changes ignored) |
+| Hard swerve, highway-env controller | no detections | 0.000 (0/67) | 0 |
+
+**A failure mode the simulator found.** The swerve detector requires a counter-steer lobe above its threshold. A lane change that ends with a slow, controller-style recovery is invisible to it. The quintic misses are the slowest aggressive lane changes, which peak below the 0.30 rad/s threshold.
+
 ## Onboard C++ port
 
 `cpp/detector.hpp` is a header-only C++17 port of the filter and both state machines. It keeps O(1) state and makes no allocation per sample.
 
 - **Parity:** `python -m ded.parity` runs the binary and the Python reference on all 4 trips at 3 threshold settings. The 120 events from the two implementations are identical, with a maximum absolute deviation of 4.9e-10.
 - **Speed:** 13–17 ns per sample on an x86 development machine (it varies from run to run) and 16.8 ns per sample on AWS Graviton3 (aarch64, see below). Both are millions of times faster than the 25 Hz input requires. It has not been run on an actual vehicle computer.
+
+## ROS 2 node on ARM (onboard middleware)
+
+`ros2/ded_ros` wraps `cpp/detector.hpp` in a ROS 2 Humble node:
+- It subscribes to `sensor_msgs/Imu` on `/imu`.
+- It publishes each detected event as JSON on `/driving_events`.
+- Thresholds are ROS parameters.
+- `replay_trip.py` replays each labeled trip as stamped IMU messages, like a rosbag replay.
+
+`ros2/buildspec-ros2.yml` ran this on an AWS CodeBuild ARM container (Graviton3, aarch64) using the official `ros:humble-ros-base` image:
+- `colcon build`, then replay of all 4 trips (76,808 IMU messages, none dropped).
+- **Result, Dec 19, 2026:** all 25 events the node published matched the Python reference, maximum deviation 4.8e-10.
+- Artifacts are in `outputs/aws_ros2_aarch64_run/`.
+- The first attempt hung because `ros2 run` wasn't handling signals. The fix was running the binaries directly with `ROS_LOCALHOST_ONLY=1` and timeouts.
+
+## Detector tooling and AI-assisted workflow
+
+`python -m ded.scaffold <name> --signal ah_f --threshold 2.5` generates a new streaming detector, with the same `step()` interface, plus its tests.
+- `.claude/commands/new-detector.md` is a Claude Code slash command. It runs the scaffold, then has Claude Code add the physics gates and synthetic hard-negative tests, and evaluate leave-one-trip-out under the rules in `CLAUDE.md`. Those rules: causal detectors, C++ parity, and no tuning on held-out data.
+- The scaffold itself is covered by `tests/test_scaffold.py`.
 
 ## Cloud run on ARM (AWS CodeBuild, Graviton3)
 
@@ -116,7 +161,7 @@ The improvement is not uniform across thresholds; at 1.5 m/s² the tracked versi
 - The metrics and the vehicle-frame sweep are identical to the local x86 run.
 - C++ parity: 120 of 120 events matched, maximum deviation 4.9e-10.
 - Speed: 16.8 ns per sample.
-- Checks: 24 of 24 dbt checks and 18 of 18 pytest tests passed.
+- Checks: 24 of 24 dbt checks and 18 of 18 pytest tests passed (the scaffold test was added after this run; the local suite is now 19).
 - Build time: about 2 minutes.
 - Cleanup: the CodeBuild project and its least-privilege IAM role were deleted after the run.
 
@@ -136,7 +181,7 @@ The improvement is not uniform across thresholds; at 1.5 m/s² the tracked versi
 
 ```bash
 pip install -r requirements.txt
-make all      # fetch both datasets, pipeline, vehicle-frame eval, C++ build + parity, dbt, figures, pytest
+make all      # fetch both datasets, pipeline, vehicle-frame eval, simulation, C++ build + parity, dbt, figures, pytest
 ```
 
 ## Limitations
@@ -144,4 +189,6 @@ make all      # fetch both datasets, pipeline, vehicle-frame eval, C++ build + p
 - **Small data.** There are 4 trips, 2 drivers, 1 car and 1 phone, with only 12 brake and 9 swerve events. Every metric has wide uncertainty; a single event moves recall by 8–11 points.
 - **Design choices were made with all trips in view.** The rule gates (yaw gate, merge window, post-turn lockout, lateral-load gate) were designed while inspecting all 4 trips. Only the primary threshold is tuned out-of-sample, so the rules numbers are optimistic. The ML features and its 0.5 threshold were fixed in advance.
 - **The labels are incomplete.** They come from a scripted protocol and only cover the requested maneuvers. Unlabeled hard events in normal driving are counted as false positives.
+- **No real vehicle computer.** The detectors ran in ROS 2 on an ARM server (Graviton3), not on a vehicle's onboard computer with live sensors.
+- **Simulation is idealized.** highway-env is a kinematic model with no tire dynamics, pitch or roll, and its noise model is Gaussian plus drift. The simulated results measure transfer to cleaner conditions; they don't estimate on-road accuracy.
 - **Phone IMU in the labeled data.** The labeled dataset is a phone's IMU in the earth frame. The comma2k19 extension adds vehicle-frame CAN and IMU data, but it has no human labels, and the vehicle-frame logic runs in Python only (the C++ port covers the earth-frame detectors).
