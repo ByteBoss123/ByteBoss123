@@ -1,0 +1,15 @@
+name: driving_events
+version: "1.0.0"
+config-version: 2
+profile: driving_events
+model-paths: ["models"]
+test-paths: ["tests"]
+vars:
+  outputs_dir: "../outputs"
+  match_tolerance_s: 0.5
+models:
+  driving_events:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

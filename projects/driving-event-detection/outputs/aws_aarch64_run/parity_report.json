@@ -1,0 +1,103 @@
+{
+  "all_match": true,
+  "events_compared": 120,
+  "max_abs_deviation": 4.925695407109743e-10,
+  "cases": [
+    {
+      "trip": "16",
+      "brake.on_thr": 3.0,
+      "swerve.lobe_thr": 0.25,
+      "py_events": 6,
+      "cpp_events": 6,
+      "match": true
+    },
+    {
+      "trip": "16",
+      "brake.on_thr": 3.75,
+      "swerve.lobe_thr": 0.3,
+      "py_events": 3,
+      "cpp_events": 3,
+      "match": true
+    },
+    {
+      "trip": "16",
+      "brake.on_thr": 2.0,
+      "swerve.lobe_thr": 0.15,
+      "py_events": 10,
+      "cpp_events": 10,
+      "match": true
+    },
+    {
+      "trip": "17",
+      "brake.on_thr": 3.0,
+      "swerve.lobe_thr": 0.25,
+      "py_events": 10,
+      "cpp_events": 10,
+      "match": true
+    },
+    {
+      "trip": "17",
+      "brake.on_thr": 3.75,
+      "swerve.lobe_thr": 0.3,
+      "py_events": 10,
+      "cpp_events": 10,
+      "match": true
+    },
+    {
+      "trip": "17",
+      "brake.on_thr": 2.0,
+      "swerve.lobe_thr": 0.15,
+      "py_events": 18,
+      "cpp_events": 18,
+      "match": true
+    },
+    {
+      "trip": "20",
+      "brake.on_thr": 3.0,
+      "swerve.lobe_thr": 0.25,
+      "py_events": 0,
+      "cpp_events": 0,
+      "match": true
+    },
+    {
+      "trip": "20",
+      "brake.on_thr": 3.75,
+      "swerve.lobe_thr": 0.3,
+      "py_events": 0,
+      "cpp_events": 0,
+      "match": true
+    },
+    {
+      "trip": "20",
+      "brake.on_thr": 2.0,
+      "swerve.lobe_thr": 0.15,
+      "py_events": 5,
+      "cpp_events": 5,
+      "match": true
+    },
+    {
+      "trip": "21",
+      "brake.on_thr": 3.0,
+      "swerve.lobe_thr": 0.25,
+      "py_events": 17,
+      "cpp_events": 17,
+      "match": true
+    },
+    {
+      "trip": "21",
+      "brake.on_thr": 3.75,
+      "swerve.lobe_thr": 0.3,
+      "py_events": 12,
+      "cpp_events": 12,
+      "match": true
+    },
+    {
+      "trip": "21",
+      "brake.on_thr": 2.0,
+      "swerve.lobe_thr": 0.15,
+      "py_events": 29,
+      "cpp_events": 29,
+      "match": true
+    }
+  ]
+}

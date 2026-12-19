@@ -1,0 +1,61 @@
+[0m02:35:43  Running with dbt=1.12.8
+[0m02:35:46  Registered adapter: duckdb=1.12.0
+[0m02:35:46  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m02:35:48  Found 7 models, 17 data tests, 530 macros
+[0m02:35:48  
+[0m02:35:48  Concurrency: 2 threads (target='dev')
+[0m02:35:48  
+[0m02:35:51  1 of 24 START sql view model main.stg_detections ............................... [RUN]
+[0m02:35:51  2 of 24 START sql view model main.stg_ground_truth ............................. [RUN]
+[0m02:35:51  2 of 24 OK created sql view model main.stg_ground_truth ........................ [[32mOK[0m in 0.15s]
+[0m02:35:51  1 of 24 OK created sql view model main.stg_detections .......................... [[32mOK[0m in 0.15s]
+[0m02:35:51  3 of 24 START sql view model main.stg_signals .................................. [RUN]
+[0m02:35:51  4 of 24 START test accepted_values_stg_ground_truth_label__hard_brake__hard_accel__hard_swerve__hard_turn__non_aggressive  [RUN]
+[0m02:35:51  3 of 24 OK created sql view model main.stg_signals ............................. [[32mOK[0m in 0.06s]
+[0m02:35:51  5 of 24 START test not_null_stg_ground_truth_event_id .......................... [RUN]
+[0m02:35:51  5 of 24 PASS not_null_stg_ground_truth_event_id ................................ [[32mPASS[0m in 0.03s]
+[0m02:35:51  6 of 24 START test unique_stg_ground_truth_event_id ............................ [RUN]
+[0m02:35:51  4 of 24 PASS accepted_values_stg_ground_truth_label__hard_brake__hard_accel__hard_swerve__hard_turn__non_aggressive  [[32mPASS[0m in 0.11s]
+[0m02:35:51  7 of 24 START test accepted_values_stg_detections_detector__rules__ml .......... [RUN]
+[0m02:35:51  7 of 24 PASS accepted_values_stg_detections_detector__rules__ml ................ [[32mPASS[0m in 0.03s]
+[0m02:35:51  8 of 24 START test accepted_values_stg_detections_target__hard_brake__hard_swerve  [RUN]
+[0m02:35:51  6 of 24 PASS unique_stg_ground_truth_event_id .................................. [[32mPASS[0m in 0.06s]
+[0m02:35:51  9 of 24 START test not_null_stg_detections_detection_id ........................ [RUN]
+[0m02:35:52  8 of 24 PASS accepted_values_stg_detections_target__hard_brake__hard_swerve .... [[32mPASS[0m in 0.05s]
+[0m02:35:52  9 of 24 PASS not_null_stg_detections_detection_id .............................. [[32mPASS[0m in 0.03s]
+[0m02:35:52  10 of 24 START test unique_stg_detections_detection_id ......................... [RUN]
+[0m02:35:52  11 of 24 START sql table model main.signal_quality ............................. [RUN]
+[0m02:35:52  10 of 24 PASS unique_stg_detections_detection_id ............................... [[32mPASS[0m in 0.10s]
+[0m02:35:52  12 of 24 START sql table model main.fct_detection_matches ...................... [RUN]
+[0m02:35:52  12 of 24 OK created sql table model main.fct_detection_matches ................. [[32mOK 44[0m in 0.06s]
+[0m02:35:52  13 of 24 START test accepted_values_fct_detection_matches_outcome__true_positive__duplicate__unlabeled__hard_accel__hard_turn__non_aggressive__hard_brake__hard_swerve  [RUN]
+[0m02:35:52  13 of 24 PASS accepted_values_fct_detection_matches_outcome__true_positive__duplicate__unlabeled__hard_accel__hard_turn__non_aggressive__hard_brake__hard_swerve  [[32mPASS[0m in 0.02s]
+[0m02:35:52  14 of 24 START test assert_one_tp_per_event .................................... [RUN]
+[0m02:35:52  14 of 24 PASS assert_one_tp_per_event .......................................... [[32mPASS[0m in 0.01s]
+[0m02:35:52  15 of 24 START test not_null_fct_detection_matches_detection_id ................ [RUN]
+[0m02:35:52  15 of 24 PASS not_null_fct_detection_matches_detection_id ...................... [[32mPASS[0m in 0.02s]
+[0m02:35:52  16 of 24 START test not_null_fct_detection_matches_outcome ..................... [RUN]
+[0m02:35:52  16 of 24 PASS not_null_fct_detection_matches_outcome ........................... [[32mPASS[0m in 0.03s]
+[0m02:35:52  11 of 24 OK created sql table model main.signal_quality ........................ [[32mOK 4[0m in 0.26s]
+[0m02:35:52  17 of 24 START test relationships_fct_detection_matches_matched_event_id__event_id__ref_stg_ground_truth_  [RUN]
+[0m02:35:52  18 of 24 START test unique_fct_detection_matches_detection_id .................. [RUN]
+[0m02:35:52  18 of 24 PASS unique_fct_detection_matches_detection_id ........................ [[32mPASS[0m in 0.05s]
+[0m02:35:52  17 of 24 PASS relationships_fct_detection_matches_matched_event_id__event_id__ref_stg_ground_truth_  [[32mPASS[0m in 0.05s]
+[0m02:35:52  19 of 24 START test assert_signal_cadence ...................................... [RUN]
+[0m02:35:52  20 of 24 START test not_null_signal_quality_trip_id ............................ [RUN]
+[0m02:35:52  19 of 24 PASS assert_signal_cadence ............................................ [[32mPASS[0m in 0.03s]
+[0m02:35:52  20 of 24 PASS not_null_signal_quality_trip_id .................................. [[32mPASS[0m in 0.03s]
+[0m02:35:52  21 of 24 START test unique_signal_quality_trip_id .............................. [RUN]
+[0m02:35:52  22 of 24 START sql table model main.fct_detector_metrics ....................... [RUN]
+[0m02:35:52  21 of 24 PASS unique_signal_quality_trip_id .................................... [[32mPASS[0m in 0.03s]
+[0m02:35:52  23 of 24 START sql table model main.triage_queue ............................... [RUN]
+[0m02:35:52  22 of 24 OK created sql table model main.fct_detector_metrics .................. [[32mOK 4[0m in 0.07s]
+[0m02:35:52  24 of 24 START test assert_metrics_bounded ..................................... [RUN]
+[0m02:35:52  24 of 24 PASS assert_metrics_bounded ........................................... [[32mPASS[0m in 0.02s]
+[0m02:35:52  23 of 24 OK created sql table model main.triage_queue .......................... [[32mOK 14[0m in 0.14s]
+[0m02:35:52  
+[0m02:35:52  Finished running 4 table models, 17 data tests, 3 view models in 0 hours 0 minutes and 3.77 seconds (3.77s).
+[0m02:35:52  
+[0m02:35:52  [32mCompleted successfully[0m
+[0m02:35:52  
+[0m02:35:52  Done. PASS=24 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=24

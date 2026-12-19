@@ -1,0 +1,7 @@
+driving_events:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../outputs/driving_events.duckdb"
+      threads: 2

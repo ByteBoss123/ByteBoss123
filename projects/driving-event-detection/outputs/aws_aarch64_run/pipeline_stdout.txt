@@ -1,0 +1,4 @@
+rules/hard_brake     P=0.909 R=0.833 F1=0.870 (10/11 det, 12 gt) emit after maneuver end: median=1.80s max=3.20s
+ml/hard_brake        P=0.700 R=0.583 F1=0.636 (7/10 det, 12 gt) emit after maneuver end: median=1.66s max=2.52s
+rules/hard_swerve    P=0.615 R=0.889 F1=0.727 (8/13 det, 9 gt) emit after maneuver end: median=0.01s max=0.40s
+ml/hard_swerve       P=0.500 R=0.556 F1=0.526 (5/10 det, 9 gt) emit after maneuver end: median=1.32s max=2.10s

@@ -1,0 +1,73 @@
+{
+  "metrics": {
+    "rules/hard_brake": {
+      "tp": 10,
+      "detections": 11,
+      "gt_events": 12,
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043,
+      "latency_after_end_median_s": 1.799999999999983,
+      "latency_after_end_max_s": 3.1999999999999886
+    },
+    "ml/hard_brake": {
+      "tp": 7,
+      "detections": 10,
+      "gt_events": 12,
+      "precision": 0.7,
+      "recall": 0.5833333333333334,
+      "f1": 0.6363636363636365,
+      "latency_after_end_median_s": 1.6599999999999966,
+      "latency_after_end_max_s": 2.519999999999982
+    },
+    "rules/hard_swerve": {
+      "tp": 8,
+      "detections": 13,
+      "gt_events": 9,
+      "precision": 0.6153846153846154,
+      "recall": 0.8888888888888888,
+      "f1": 0.7272727272727274,
+      "latency_after_end_median_s": 0.010000000000005116,
+      "latency_after_end_max_s": 0.4000000000000057
+    },
+    "ml/hard_swerve": {
+      "tp": 5,
+      "detections": 10,
+      "gt_events": 9,
+      "precision": 0.5,
+      "recall": 0.5555555555555556,
+      "f1": 0.5263157894736842,
+      "latency_after_end_median_s": 1.3199999999999363,
+      "latency_after_end_max_s": 2.0999999999999943
+    }
+  },
+  "rule_defaults": {
+    "hard_brake": {
+      "on_thr": 3.0,
+      "off_ratio": 0.5,
+      "yaw_gate": 0.15,
+      "min_dur": 0.3,
+      "merge_gap": 1.5,
+      "turn_lockout": 1.5,
+      "turn_yaw": 0.3
+    },
+    "hard_swerve": {
+      "lobe_thr": 0.25,
+      "off_ratio": 0.5,
+      "max_gap": 2.0,
+      "net_max": 0.35,
+      "lobe_area_max": 0.9,
+      "min_lobe_dur": 0.2,
+      "min_peak_ah": 2.5
+    }
+  },
+  "ml_tau": 0.5,
+  "n_trips": 4,
+  "gt_counts": {
+    "hard_turn": 22,
+    "non_aggressive": 14,
+    "hard_brake": 12,
+    "hard_accel": 12,
+    "hard_swerve": 9
+  }
+}

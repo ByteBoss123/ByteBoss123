@@ -1,0 +1,15 @@
+start,end,emit_t,score,matched_event_id,fp_source,trip_id,detector,target,threshold,triage_note
+532.52,533.8,535.32,5.308330937624985,,unlabeled,21,rules,hard_brake,3.75,"unlabeled driving, no nearby labeled event"
+222.62,223.62,224.62,0.9718400372048052,,duplicate,17,ml,hard_brake,0.5,second detection on an already-matched event
+236.06,237.06,238.06,0.9737413757285044,,duplicate,17,ml,hard_brake,0.5,second detection on an already-matched event
+530.78,535.14,536.14,0.999541301197537,,unlabeled,21,ml,hard_brake,0.5,"unlabeled driving, no nearby labeled event"
+1206.56,1208.0,1208.0,0.3283753060242617,,unlabeled,16,rules,hard_swerve,0.3,within 3.4s of a labeled hard_swerve: possible unlabeled companion maneuver
+12.76,14.16,14.16,0.32929716683330457,,unlabeled,17,rules,hard_swerve,0.3,within 1.9s of a labeled hard_swerve: possible unlabeled companion maneuver
+21.92,23.2,23.2,0.3508407833637587,,unlabeled,17,rules,hard_swerve,0.3,within 1.9s of a labeled hard_swerve: possible unlabeled companion maneuver
+9.16,11.48,11.48,0.3233169770064348,,unlabeled,21,rules,hard_swerve,0.3,"unlabeled driving, no nearby labeled event"
+160.28,161.88,161.88,0.347136922953427,,unlabeled,21,rules,hard_swerve,0.3,within 1.4s of a labeled hard_swerve: possible unlabeled companion maneuver
+1136.98,1138.46,1139.46,0.690401125621187,,unlabeled,16,ml,hard_swerve,0.5,within 1.3s of a labeled hard_swerve: possible unlabeled companion maneuver
+12.38,14.34,15.34,0.8545864949008763,,unlabeled,17,ml,hard_swerve,0.5,within 1.8s of a labeled hard_swerve: possible unlabeled companion maneuver
+21.02,23.94,24.94,0.9919498322241608,,unlabeled,17,ml,hard_swerve,0.5,within 1.2s of a labeled hard_swerve: possible unlabeled companion maneuver
+104.06,106.98,107.98,0.6358817899869491,,unlabeled,21,ml,hard_swerve,0.5,within 1.1s of a labeled hard_swerve: possible unlabeled companion maneuver
+159.26,162.18,163.18,0.6278388710415632,,unlabeled,21,ml,hard_swerve,0.5,within 1.1s of a labeled hard_swerve: possible unlabeled companion maneuver

@@ -1,0 +1,11 @@
+data/raw/
+outputs/cpp_in/
+outputs/*.duckdb
+outputs/*.parquet
+cpp/build/
+dbt/target/
+dbt/logs/
+__pycache__/
+.pytest_cache/
+data/comma2k19/
+outputs/vehicle_frame_signals.parquet

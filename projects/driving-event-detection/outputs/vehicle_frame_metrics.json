@@ -1,0 +1,149 @@
+{
+  "dataset": "comma2k19 Hugging Face preview (commaai, MIT), real highway driving",
+  "segments": 64,
+  "drives": 21,
+  "minutes": 62.9,
+  "split": {
+    "tune_drives": 11,
+    "test_drives": 10,
+    "tune_segments": 36,
+    "test_segments": 28
+  },
+  "tau_selection_on_tune_drives": {
+    "scores_mean_f1": {
+      "5.0": 0.8555555555555555,
+      "10.0": 0.8000149521531101,
+      "20.0": 0.7389705882352942,
+      "40.0": 0.7372623291740938
+    },
+    "chosen_tau_s": 5.0
+  },
+  "agreement_vs_can_test_drives": {
+    "mount_bias_median": -0.7409818499958432,
+    "rmse_frozen_bias_median": 0.2989013786039685,
+    "rmse_tracked_bias_median": 0.1703988271749608,
+    "rmse_tracked_bias_p90": 0.2327495138073209
+  },
+  "braking_vs_can_reference_test_drives": {
+    "frozen_bias": [
+      {
+        "threshold": 1.0,
+        "tp": 18,
+        "detections": 25,
+        "gt_events": 20,
+        "precision": 0.72,
+        "recall": 0.9,
+        "f1": 0.7999999999999999
+      },
+      {
+        "threshold": 1.25,
+        "tp": 14,
+        "detections": 20,
+        "gt_events": 14,
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058
+      },
+      {
+        "threshold": 1.5,
+        "tp": 8,
+        "detections": 13,
+        "gt_events": 8,
+        "precision": 0.6153846153846154,
+        "recall": 1.0,
+        "f1": 0.761904761904762
+      },
+      {
+        "threshold": 1.75,
+        "tp": 5,
+        "detections": 9,
+        "gt_events": 6,
+        "precision": 0.5555555555555556,
+        "recall": 0.8333333333333334,
+        "f1": 0.6666666666666667
+      },
+      {
+        "threshold": 2.0,
+        "tp": 4,
+        "detections": 5,
+        "gt_events": 4,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889
+      },
+      {
+        "threshold": 2.5,
+        "tp": 0,
+        "detections": 2,
+        "gt_events": 0,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": 0.0
+      }
+    ],
+    "tracked_bias": [
+      {
+        "threshold": 1.0,
+        "tp": 19,
+        "detections": 22,
+        "gt_events": 20,
+        "precision": 0.8636363636363636,
+        "recall": 0.95,
+        "f1": 0.9047619047619048
+      },
+      {
+        "threshold": 1.25,
+        "tp": 14,
+        "detections": 16,
+        "gt_events": 14,
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333333333333333
+      },
+      {
+        "threshold": 1.5,
+        "tp": 7,
+        "detections": 12,
+        "gt_events": 8,
+        "precision": 0.5833333333333334,
+        "recall": 0.875,
+        "f1": 0.7000000000000001
+      },
+      {
+        "threshold": 1.75,
+        "tp": 6,
+        "detections": 7,
+        "gt_events": 6,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.923076923076923
+      },
+      {
+        "threshold": 2.0,
+        "tp": 3,
+        "detections": 3,
+        "gt_events": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      {
+        "threshold": 2.5,
+        "tp": 0,
+        "detections": 2,
+        "gt_events": 0,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": 0.0
+      }
+    ]
+  },
+  "false_alarms_all_segments": {
+    "hard_brake_threshold": 3.75,
+    "hard_brake_alarms": 0,
+    "can_reference_hard_brakes": 0,
+    "hard_swerve_threshold": 0.3,
+    "hard_swerve_alarms": 0,
+    "max_can_deceleration": 3.061584606583878
+  }
+}

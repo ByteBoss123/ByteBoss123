@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: stg_ground_truth
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: label
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [hard_brake, hard_accel, hard_swerve, hard_turn, non_aggressive]
+  - name: stg_detections
+    columns:
+      - name: detection_id
+        data_tests: [unique, not_null]
+      - name: detector
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [rules, ml]
+      - name: target
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [hard_brake, hard_swerve]
+  - name: fct_detection_matches
+    columns:
+      - name: detection_id
+        data_tests: [unique, not_null]
+      - name: matched_event_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_ground_truth')
+                field: event_id
+      - name: outcome
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true_positive, duplicate, unlabeled, hard_accel, hard_turn, non_aggressive, hard_brake, hard_swerve]
+  - name: signal_quality
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]

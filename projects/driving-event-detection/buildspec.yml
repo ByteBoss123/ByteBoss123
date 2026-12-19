@@ -1,0 +1,37 @@
+# AWS CodeBuild, ARM (Graviton, aarch64). Runs the full project end to end and
+# uploads the run's metrics, parity report, benchmark and logs as artifacts.
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - uname -m && g++ --version | head -1 && python3 --version
+      - python3 -m pip install -q -r requirements.txt
+  build:
+    commands:
+      - mkdir -p outputs
+      - export PYTHONPATH=src
+      - bash scripts/fetch_data.sh data/raw
+      - bash scripts/fetch_comma.sh data/comma2k19 && python3 -m ded.comma data/comma2k19
+      - python3 -m ded.pipeline --raw data/raw --out outputs | tee outputs/pipeline_stdout.txt
+      - python3 -m ded.vehicle --data data/comma2k19 --out outputs > outputs/vehicle_stdout.txt
+      - mkdir -p cpp/build && g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -o cpp/build/detector_cli cpp/main.cpp
+      - python3 -m ded.parity --raw data/raw --bin cpp/build/detector_cli
+      - ./cpp/build/detector_cli outputs/cpp_in/trip_16.csv --bench 200 | tee outputs/bench_aarch64.txt
+      - (cd dbt && dbt build --profiles-dir . > ../outputs/dbt_build.txt 2>&1)
+      - python3 -m pytest -q tests | tee outputs/pytest.txt
+      - echo "arch=$(uname -m) cpu=$(grep -m1 -i 'model name\|CPU part' /proc/cpuinfo || true)" > outputs/runtime_env.txt
+artifacts:
+  base-directory: outputs
+  files:
+    - metrics.json
+    - vehicle_frame_metrics.json
+    - parity_report.json
+    - fold_results.csv
+    - bench_aarch64.txt
+    - pytest.txt
+    - dbt_build.txt
+    - pipeline_stdout.txt
+    - vehicle_stdout.txt
+    - runtime_env.txt
