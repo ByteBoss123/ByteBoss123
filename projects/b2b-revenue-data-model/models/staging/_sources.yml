@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: raw
+    schema: b2b_raw
+    description: "Olist CSV files, loaded unchanged by scripts/load_raw.py"
+    tables:
+      - name: leads
+        description: "CRM lead export: one row per marketing-qualified lead"
+      - name: deals
+        description: "CRM closed-won export: one row per won lead"
+      - name: orders
+        description: "Production system: marketplace orders"
+      - name: order_items
+        description: "Transaction lines: what each signed seller sold"

@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: dim_date
+    columns: [{name: date_day, tests: [unique, not_null]}]
+  - name: dim_account
+    description: "One row per signed account. GMV is the item value the account sold, in BRL. It is not the platform's own revenue."
+    columns:
+      - {name: account_id, tests: [unique, not_null]}
+      - {name: lead_id, tests: [unique, not_null, {relationships: {arguments: {to: ref('fct_leads'), field: lead_id}}}]}
+      - {name: gmv, tests: [not_null, non_negative]}
+      - {name: gmv_90d, tests: [non_negative]}
+      - {name: days_to_first_order, tests: [non_negative]}
+      - name: is_activated
+        description: "First sale within 60 days of the won date. Rates use only accounts observed for 60 or more days."
+      - name: health_status
+        description: "active: sold in the last 30 days; at_risk: 31-60; dormant: over 60; never_sold; onboarding: under 60 days since won; not_observable: won after the observation date"
+        tests: [{accepted_values: {arguments: {values: [active, at_risk, dormant, never_sold, onboarding, not_observable]}}}]
+  - name: fct_leads
+    columns:
+      - {name: lead_id, tests: [unique, not_null]}
+      - {name: channel, tests: [not_null, {accepted_values: {arguments: {values: [organic_search, paid_search, social, unknown, direct_traffic, email, referral, other, display, other_publicities]}}}]}
+      - {name: first_contact_date, tests: [not_null, {relationships: {arguments: {to: ref('dim_date'), field: date_day}}}]}
+      - name: is_won_in_window
+        description: "1 if won within 160 days of first contact"
+        tests: [not_null, {accepted_values: {arguments: {values: [0, 1], quote: false}}}]
+  - name: fct_deals
+    columns:
+      - {name: lead_id, tests: [unique, not_null, {relationships: {arguments: {to: ref('fct_leads'), field: lead_id}}}]}
+      - {name: account_id, tests: [unique, not_null, {relationships: {arguments: {to: ref('dim_account'), field: account_id}}}]}
+      - {name: sales_rep_id, tests: [not_null]}
+      - {name: won_date, tests: [not_null, {relationships: {arguments: {to: ref('dim_date'), field: date_day}}}]}
+  - name: fct_account_revenue_monthly
+    columns:
+      - {name: account_id, tests: [not_null, {relationships: {arguments: {to: ref('dim_account'), field: account_id}}}]}
+      - {name: gmv, tests: [not_null, non_negative]}

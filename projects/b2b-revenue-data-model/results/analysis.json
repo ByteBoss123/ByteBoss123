@@ -1,0 +1,181 @@
+{
+ "leads_2018": 5998,
+ "won_2018": 737,
+ "win_rate_2018": 0.1229,
+ "win_rate_by_channel [n, rate, ci]": {
+  "organic_search": [
+   1736,
+   0.1348,
+   [
+    0.1195,
+    0.1517
+   ]
+  ],
+  "paid_search": [
+   1182,
+   0.1362,
+   [
+    0.1178,
+    0.1569
+   ]
+  ],
+  "social": [
+   1051,
+   0.0599,
+   [
+    0.0471,
+    0.076
+   ]
+  ]
+ },
+ "win_rate_3_channels_p": 4.428995633624997e-10,
+ "no_channel_share_of_leads": 0.1435,
+ "no_channel_share_of_wins": 0.2402,
+ "no_channel_share_of_gmv": 0.324,
+ "no_channel_share_of_gmv_without_top_account": 0.1813,
+ "observed_60d": 724,
+ "activated": [
+  724,
+  0.326,
+  [
+   0.2928,
+   0.361
+  ]
+ ],
+ "never_sold": 357,
+ "never_sold_rate": 0.4931,
+ "activation_by_channel_p": 0.24698679537414361,
+ "activation_paid_vs_organic": [
+  [
+   148,
+   0.4054,
+   [
+    0.3297,
+    0.4859
+   ]
+  ],
+  [
+   216,
+   0.3148,
+   [
+    0.2566,
+    0.3795
+   ]
+  ]
+ ],
+ "activation_paid_vs_organic_p": 0.09352414611079209,
+ "reps_with_30_accounts": 11,
+ "activation_by_rep": [
+  [
+   36,
+   0.1944
+  ],
+  [
+   60,
+   0.2
+  ],
+  [
+   32,
+   0.25
+  ],
+  [
+   72,
+   0.25
+  ],
+  [
+   59,
+   0.2712
+  ],
+  [
+   44,
+   0.3182
+  ],
+  [
+   50,
+   0.32
+  ],
+  [
+   43,
+   0.3488
+  ],
+  [
+   57,
+   0.386
+  ],
+  [
+   126,
+   0.3968
+  ],
+  [
+   72,
+   0.4583
+  ]
+ ],
+ "activation_by_rep_p": 0.025416791660151653,
+ "accounts_with_sales": 379,
+ "gmv": 674005.39,
+ "top_account_gmv_share": 0.1686,
+ "top_10_gmv_share": 0.4183,
+ "median_days_to_close": 14.0,
+ "median_days_to_first_sale": 44.0,
+ "activation_by_won_month": {
+  "2017-12": [
+   3,
+   0.3333
+  ],
+  "2018-01": [
+   73,
+   0.2877
+  ],
+  "2018-02": [
+   113,
+   0.2655
+  ],
+  "2018-03": [
+   147,
+   0.3333
+  ],
+  "2018-04": [
+   207,
+   0.3188
+  ],
+  "2018-05": [
+   122,
+   0.3852
+  ],
+  "2018-06": [
+   57,
+   0.386
+  ],
+  "2018-07": [
+   2,
+   0.0
+  ]
+ },
+ "activation_by_segment_30plus": {
+  "audio_video_electronics": [
+   52,
+   0.4038
+  ],
+  "car_accessories": [
+   66,
+   0.1818
+  ],
+  "construction_tools_house_garden": [
+   57,
+   0.3158
+  ],
+  "health_beauty": [
+   84,
+   0.3333
+  ],
+  "home_decor": [
+   89,
+   0.2697
+  ],
+  "household_utilities": [
+   64,
+   0.4219
+  ]
+ }
+}

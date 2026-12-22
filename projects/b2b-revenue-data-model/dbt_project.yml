@@ -1,0 +1,18 @@
+name: b2b_revenue
+version: "1.0.0"
+profile: b2b_revenue
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+vars:
+  # Orders are complete through Aug 2018; later months hold a handful of rows.
+  observation_date: "2018-08-31"
+  # Every 2018 lead has at least this many days of deal tracking.
+  close_window_days: 160
+  activation_window_days: 60
+models:
+  b2b_revenue:
+    staging: {+materialized: view, +schema: staging}
+    intermediate: {+materialized: view, +schema: intermediate}
+    marts: {+materialized: table, +schema: marts}
+    reports: {+materialized: table, +schema: reports}

@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: rpt_channel_funnel
+    columns:
+      - {name: channel, tests: [unique, not_null]}
+      - {name: win_rate, tests: [not_null, between_0_and_1]}
+      - {name: activation_rate, tests: [between_0_and_1]}
+  - name: rpt_rep_performance
+    columns: [{name: sales_rep_id, tests: [unique, not_null]}, {name: activation_rate, tests: [between_0_and_1]}]
+  - name: rpt_account_health
+    columns: [{name: health_status, tests: [unique, not_null]}]
+  - name: rpt_monthly_summary
+    columns: [{name: month_start, tests: [unique, not_null]}, {name: gmv, tests: [non_negative]}]
+exposures:
+  - name: gtm_revenue_dashboard
+    type: dashboard
+    maturity: medium
+    owner: {name: Amarnath Reddy Ganta, email: amarganta62@gmail.com}
+    depends_on: [ref('rpt_channel_funnel'), ref('rpt_rep_performance'), ref('rpt_account_health'), ref('rpt_monthly_summary')]
