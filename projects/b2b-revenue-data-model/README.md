@@ -14,7 +14,7 @@ product teams report on the same definitions from first contact to account healt
 | Independent pandas recompute (`scripts/validate.py`) | 240 of 240 reported values match |
 | Tableau dashboard | `tableau/B2B_Funnel_to_Account_Health.twbx`, data packaged inside, for Tableau Desktop 2026.2. Built by `tableau/build_tableau.py` from the checked extracts |
 | Metabase dashboard | Built and run on Metabase v0.66.3, created by `dashboard/build_metabase.py` |
-| Snowflake target | Loader, profile and checker included; compiled SQL parses as Snowflake SQL. **Not yet run on Snowflake** |
+| Snowflake | Run on 2026-12-22 (dbt 1.12.8): all 14 models and 50 tests passed, and 262 of 262 values in the report tables match the checked results (`snowflake/verify_snowflake.py`) |
 
 ![Metabase dashboard](dashboard/metabase_dashboard.png)
 
