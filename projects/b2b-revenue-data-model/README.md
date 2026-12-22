@@ -12,6 +12,7 @@ product teams report on the same definitions from first contact to account healt
 |---|---|
 | dbt build on PostgreSQL 16 | 14 models, 50 data tests, all passing |
 | Independent pandas recompute (`scripts/validate.py`) | 240 of 240 reported values match |
+| Tableau dashboard | `tableau/B2B_Funnel_to_Account_Health.twbx`, data packaged inside, for Tableau Desktop 2026.2. Built by `tableau/build_tableau.py` from the checked extracts |
 | Metabase dashboard | Built and run on Metabase v0.66.3, created by `dashboard/build_metabase.py` |
 | Snowflake target | Loader, profile and checker included; compiled SQL parses as Snowflake SQL. **Not yet run on Snowflake** |
 
