@@ -1,0 +1,9 @@
+outcome,comparison,n,reference_mean,difference,ci_low,ci_high,p
+Ever had a health screening,randomized offer,3567,0.9153,0.036,0.0212,0.0508,0.0
+Ever had a health screening,participants vs non-participants,2410,0.9068,0.073,0.052,0.094,0.0
+Physically active,randomized offer,3567,0.3708,-0.008,-0.0326,0.0166,0.5234
+Physically active,participants vs non-participants,2410,0.3729,0.0198,-0.021,0.0606,0.342
+Current smoker,randomized offer,3566,0.0753,-0.0099,-0.0197,-0.0,0.0497
+Current smoker,participants vs non-participants,2410,0.0738,-0.0328,-0.0532,-0.0125,0.0016
+Campus gym visits (days a year),randomized offer,4834,5.8814,0.3832,-0.407,1.1733,0.3419
+Campus gym visits (days a year),participants vs non-participants,3300,3.8444,3.5274,1.9337,5.1211,0.0

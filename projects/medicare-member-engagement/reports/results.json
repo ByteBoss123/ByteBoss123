@@ -1,0 +1,63 @@
+{
+  "gap_model": {
+    "members": 6796,
+    "ma_members": 3482,
+    "train": 4757,
+    "test": 2039,
+    "test_gaps": 535,
+    "cv_auc": {
+      "logistic": 0.741,
+      "lightgbm": 0.742
+    },
+    "chosen": "lightgbm",
+    "test_auc": 0.746,
+    "test_auc_ci95": [
+      0.721,
+      0.769
+    ],
+    "test_ap": 0.558,
+    "test_auc_ma_only": 0.754,
+    "test_ma": 1045,
+    "test_auc_without_covid_vaccine": 0.694,
+    "test_auc_rule_no_wellness_visit": 0.54,
+    "top20": {
+      "contacted": 408,
+      "open_gaps_reached": 233,
+      "hit_rate": 0.571,
+      "vs_random": 2.18
+    },
+    "top20_without_covid_vaccine": {
+      "contacted": 408,
+      "open_gaps_reached": 190,
+      "hit_rate": 0.466,
+      "vs_random": 1.77
+    },
+    "base_rate": 0.262,
+    "lowest_risk_signs": {
+      "covid_vaccine": -0.61,
+      "usual_place": -0.16,
+      "eye_exam": -0.15,
+      "messages_provider_online": -0.12,
+      "high_cholesterol": -0.12
+    },
+    "highest_risk_signs": {
+      "metro_2": 0.09,
+      "missingindicator_high_cholesterol": 0.11,
+      "avoids_doctor": 0.13,
+      "smokes": 0.13,
+      "missingindicator_internet": 0.19
+    }
+  },
+  "trial_funnel": {
+    "employees": 4834,
+    "offered": 3300,
+    "completed_assessment_year1": 0.56,
+    "completed_assessment_year2": 0.387,
+    "fall_activity_year1": 0.274,
+    "spring_activity_year2": 0.104
+  },
+  "trial_survey_response_by_arm": {
+    "0": 0.754,
+    "1": 0.73
+  }
+}

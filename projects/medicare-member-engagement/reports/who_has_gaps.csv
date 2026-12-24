@@ -1,0 +1,13 @@
+trait,value,members,pct_open_gap
+Annual wellness visit,no,1061,32.2
+Annual wellness visit,yes,2355,25.9
+Avoids going to the doctor,no,2738,24.8
+Avoids going to the doctor,yes,739,39.1
+Has a smartphone,no,869,31.9
+Has a smartphone,yes,2604,26.6
+Messages provider online,no,2191,31.8
+Messages provider online,yes,1280,21.6
+On Medicaid,no,2712,25.5
+On Medicaid,yes,770,36.5
+Saw a provider in 12 months,no,171,45.2
+Saw a provider in 12 months,yes,3151,25.4
