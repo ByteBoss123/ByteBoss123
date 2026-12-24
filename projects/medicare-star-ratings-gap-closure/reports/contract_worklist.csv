@@ -1,0 +1,367 @@
+contract,name,parent,measure,group,current_star,points_needed,new_rating,option_rank
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,1
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,2
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,3
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,4
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,3.0,4.0,5
+H0562,"HEALTH NET OF CALIFORNIA, INC.",Centene Corporation,Controlling High Blood Pressure,Clinical and other,4.0,10.0,4.0,6
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Complaints about the Health Plan,"Complaints, access, disenrollment",3.0,0.0,4.0,1
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,2.0,1.0,4.0,2
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,1.0,4.0,3
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",4.0,1.0,4.0,4
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Improving or Maintaining Physical Health,Clinical and other,3.0,2.0,4.0,5
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,2.0,4.0,6
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,7
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,2.0,4.0,8
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",3.0,2.0,4.0,9
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Controlling High Blood Pressure,Clinical and other,4.0,6.0,4.0,10
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Rating of Health Plan,CAHPS survey,3.0,,4.0,11
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Getting Needed Care,CAHPS survey,3.0,,4.0,12
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Customer Service,CAHPS survey,2.0,,4.0,13
+H0624,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Rating of Drug Plan,CAHPS survey,4.0,,4.0,14
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,1.0,4.0,1
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Plan All-Cause Readmissions,Clinical and other,4.0,1.0,4.0,2
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,3
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,4
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,5
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Improving or Maintaining Physical Health,Clinical and other,2.0,4.0,4.0,6
+H0628,AETNA HEALTH OF OHIO INC.,CVS Health Corporation,Controlling High Blood Pressure,Clinical and other,4.0,5.0,4.0,7
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Annual Flu Vaccine,Clinical and other,2.0,0.0,4.0,1
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Complaints about the Health Plan,"Complaints, access, disenrollment",3.0,0.1,4.0,2
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Medication Adherence for Cholesterol (Statins),Medication adherence,2.0,1.0,4.0,3
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Special Needs Plan (SNP) Care Management,Clinical and other,3.0,1.0,4.0,4
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,2.0,1.0,4.0,5
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,6
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,2.0,4.0,7
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,8
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,2.0,4.0,9
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Concurrent Use of Opioids and Benzodiazepines (COB),Clinical and other,4.0,2.0,4.0,10
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Improving Bladder Control,Clinical and other,2.0,2.0,4.0,11
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Statin Use in Persons with Diabetes (SUPD),Clinical and other,3.0,3.0,4.0,12
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Diabetes Care - Eye Exam,Clinical and other,2.0,3.0,4.0,13
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Care for Older Adults - Functional Status Assessment,Clinical and other,3.0,3.0,4.0,14
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,3.0,3.0,4.0,15
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Colorectal Cancer Screening,Clinical and other,3.0,3.0,4.0,16
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Breast Cancer Screening,Clinical and other,3.0,4.0,4.0,17
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,1.0,5.0,4.0,18
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Transitions of Care,Clinical and other,2.0,5.0,4.0,19
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Kidney Health Evaluation for Patients with Diabetes,Clinical and other,3.0,5.0,4.0,20
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Controlling High Blood Pressure,Clinical and other,2.0,6.0,4.0,21
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Osteoporosis Management in Women who had a Fracture,Clinical and other,3.0,6.0,4.0,22
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Monitoring Physical Activity,Clinical and other,4.0,6.0,4.0,23
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Members Choosing to Leave the Plan,"Complaints, access, disenrollment",3.0,10.0,4.0,24
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Reducing the Risk of Falling,Clinical and other,4.0,10.0,4.0,25
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Rating of Health Care Quality,CAHPS survey,4.0,,4.0,26
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Getting Needed Prescription Drugs,CAHPS survey,4.0,,4.0,27
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Getting Appointments and Care Quickly,CAHPS survey,4.0,,4.0,28
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Customer Service,CAHPS survey,4.0,,4.0,29
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Rating of Drug Plan,CAHPS survey,4.0,,4.0,30
+H1112,"WELLCARE OF GEORGIA, INC.",Centene Corporation,Rating of Health Plan,CAHPS survey,4.0,,4.0,31
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Improving or Maintaining Physical Health,Clinical and other,4.0,1.0,4.0,1
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,1.0,4.0,2
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,3
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,4
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,2.0,4.0,5
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,6
+H1225,"HOPKINS HEALTH ADVANTAGE, INC.",Johns Hopkins Healthcare LLC,Controlling High Blood Pressure,Clinical and other,3.0,4.0,4.0,7
+H2168,VILLAGE SENIOR SERVICES CORPORATION,"Village Care of New York, Inc.",Plan All-Cause Readmissions,Clinical and other,2.0,1.0,4.0,1
+H2168,VILLAGE SENIOR SERVICES CORPORATION,"Village Care of New York, Inc.",Reviewing Appeals Decisions,"Complaints, access, disenrollment",1.0,6.0,4.0,2
+H2168,VILLAGE SENIOR SERVICES CORPORATION,"Village Care of New York, Inc.",Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",2.0,8.0,4.0,3
+H2168,VILLAGE SENIOR SERVICES CORPORATION,"Village Care of New York, Inc.",Customer Service,CAHPS survey,2.0,,4.0,4
+H2168,VILLAGE SENIOR SERVICES CORPORATION,"Village Care of New York, Inc.",Rating of Drug Plan,CAHPS survey,2.0,,4.0,5
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Medication Adherence for Diabetes Medications,Medication adherence,4.0,1.0,4.0,1
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,3.0,4.0,2
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Controlling High Blood Pressure,Clinical and other,2.0,3.0,4.0,3
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,3.0,4.0,4
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,5
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",4.0,3.0,4.0,6
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",4.0,3.0,4.0,7
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Improving or Maintaining Physical Health,Clinical and other,2.0,4.0,4.0,8
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Rating of Drug Plan,CAHPS survey,4.0,,4.0,9
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Customer Service,CAHPS survey,4.0,,4.0,10
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Getting Appointments and Care Quickly,CAHPS survey,4.0,,4.0,11
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Getting Needed Care,CAHPS survey,3.0,,4.0,12
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Getting Needed Prescription Drugs,CAHPS survey,4.0,,4.0,13
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Rating of Health Care Quality,CAHPS survey,4.0,,4.0,14
+H2419,SOUTH COUNTRY HEALTH ALLIANCE,South Country Health Alliance,Rating of Health Plan,CAHPS survey,4.0,,4.0,15
+H2422,"HEALTHPARTNERS, INC.","HealthPartners, Inc.",Improving or Maintaining Mental Health,Clinical and other,1.0,1.0,4.0,1
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,1.0,4.0,1
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,2
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Controlling High Blood Pressure,Clinical and other,3.0,4.0,4.0,3
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Care Coordination,CAHPS survey,4.0,,4.0,4
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Getting Needed Care,CAHPS survey,3.0,,4.0,5
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Getting Appointments and Care Quickly,CAHPS survey,3.0,,4.0,6
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Rating of Health Care Quality,CAHPS survey,4.0,,4.0,7
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Rating of Drug Plan,CAHPS survey,4.0,,4.0,8
+H2461,"BCBSM, Inc.","Aware Integrated, Inc.",Customer Service,CAHPS survey,4.0,,4.0,9
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Complaints about the Health Plan,"Complaints, access, disenrollment",3.0,0.1,4.0,1
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Plan All-Cause Readmissions,Clinical and other,4.0,1.0,4.0,2
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,3
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",4.0,1.0,4.0,4
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Reviewing Appeals Decisions,"Complaints, access, disenrollment",4.0,1.0,4.0,5
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Transitions of Care,Clinical and other,4.0,1.0,4.0,6
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",MPF Price Accuracy,Clinical and other,4.0,1.0,4.0,7
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,8
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",1.0,2.0,4.0,9
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,3.0,2.0,4.0,10
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Statin Use in Persons with Diabetes (SUPD),Clinical and other,4.0,2.0,4.0,11
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,4.0,2.0,4.0,12
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,13
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,3.0,4.0,14
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Concurrent Use of Opioids and Benzodiazepines (COB),Clinical and other,4.0,3.0,4.0,15
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Diabetes Care - Eye Exam,Clinical and other,3.0,3.0,4.0,16
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Controlling High Blood Pressure,Clinical and other,3.0,4.0,4.0,17
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Colorectal Cancer Screening,Clinical and other,3.0,4.0,4.0,18
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,3.0,5.0,4.0,19
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Breast Cancer Screening,Clinical and other,3.0,7.0,4.0,20
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Monitoring Physical Activity,Clinical and other,1.0,8.0,4.0,21
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Kidney Health Evaluation for Patients with Diabetes,Clinical and other,4.0,8.0,4.0,22
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Annual Flu Vaccine,Clinical and other,1.0,14.0,4.0,23
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Getting Appointments and Care Quickly,CAHPS survey,3.0,,4.0,24
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Rating of Health Care Quality,CAHPS survey,3.0,,4.0,25
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Getting Needed Prescription Drugs,CAHPS survey,4.0,,4.0,26
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Rating of Health Plan,CAHPS survey,4.0,,4.0,27
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Care Coordination,CAHPS survey,3.0,,4.0,28
+H3080,DEVOTED HEALTH PLAN OF ALABAMA INC,"Devoted Health, Inc.",Rating of Drug Plan,CAHPS survey,2.0,,4.0,29
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,1.0,4.0,1
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Reviewing Appeals Decisions,"Complaints, access, disenrollment",1.0,1.0,4.0,2
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,2.0,4.0,3
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Medication Adherence for Diabetes Medications,Medication adherence,4.0,2.0,4.0,4
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,2.0,4.0,5
+H3186,SANFORD HEALTH PLAN OF MINNESOTA,Sanford Health,Controlling High Blood Pressure,Clinical and other,3.0,3.0,4.0,6
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Plan All-Cause Readmissions,Clinical and other,4.0,1.0,4.0,1
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Medication Adherence for Diabetes Medications,Medication adherence,2.0,1.0,4.0,2
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,3
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Controlling High Blood Pressure,Clinical and other,3.0,2.0,4.0,4
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,2.0,4.0,5
+H3192,AETNA HEALTH OF MICHIGAN INC.,CVS Health Corporation,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,3.0,4.0,6
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Improving or Maintaining Mental Health,Clinical and other,3.0,1.0,4.0,1
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Controlling High Blood Pressure,Clinical and other,3.0,1.0,4.0,2
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Plan All-Cause Readmissions,Clinical and other,3.0,1.0,4.0,3
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,1.0,4.0,4
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,1.0,4.0,5
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,2.0,4.0,6
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Improving or Maintaining Physical Health,Clinical and other,2.0,3.0,4.0,7
+H3359,"HEALTHFIRST HEALTH PLAN, INC.","Healthfirst, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,3.0,4.0,8
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Medication Adherence for Diabetes Medications,Medication adherence,2.0,1.0,4.0,1
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Medication Adherence for Cholesterol (Statins),Medication adherence,2.0,1.0,4.0,2
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Improving or Maintaining Physical Health,Clinical and other,2.0,1.0,4.0,3
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,2.0,1.0,4.0,4
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Reviewing Appeals Decisions,"Complaints, access, disenrollment",4.0,1.0,4.0,5
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Improving Bladder Control,Clinical and other,3.0,1.0,4.0,6
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,2.0,1.0,4.0,7
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",MPF Price Accuracy,Clinical and other,4.0,1.0,4.0,8
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Improving or Maintaining Mental Health,Clinical and other,3.0,2.0,4.0,9
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,10
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Statin Use in Persons with Diabetes (SUPD),Clinical and other,2.0,2.0,4.0,11
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Kidney Health Evaluation for Patients with Diabetes,Clinical and other,3.0,2.0,4.0,12
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,3.0,2.0,4.0,13
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Annual Flu Vaccine,Clinical and other,3.0,2.0,4.0,14
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,3.0,4.0,15
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,3.0,3.0,4.0,16
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Breast Cancer Screening,Clinical and other,4.0,4.0,4.0,17
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Colorectal Cancer Screening,Clinical and other,4.0,4.0,4.0,18
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Monitoring Physical Activity,Clinical and other,3.0,5.0,4.0,19
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Reducing the Risk of Falling,Clinical and other,2.0,5.0,4.0,20
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Diabetes Care - Eye Exam,Clinical and other,4.0,6.0,4.0,21
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Special Needs Plan (SNP) Care Management,Clinical and other,4.0,12.0,4.0,22
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Osteoporosis Management in Women who had a Fracture,Clinical and other,4.0,13.0,4.0,23
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Rating of Health Plan,CAHPS survey,4.0,,4.0,24
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Rating of Health Care Quality,CAHPS survey,4.0,,4.0,25
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Customer Service,CAHPS survey,4.0,,4.0,26
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Rating of Drug Plan,CAHPS survey,3.0,,4.0,27
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Care Coordination,CAHPS survey,4.0,,4.0,28
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Getting Appointments and Care Quickly,CAHPS survey,4.0,,4.0,29
+H3706,"GLOBALHEALTH, INC.","MHH Healthcare, L.P.",Getting Needed Prescription Drugs,CAHPS survey,2.0,,4.0,30
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Improving or Maintaining Mental Health,Clinical and other,3.0,1.0,4.0,1
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,1.0,4.0,2
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Plan All-Cause Readmissions,Clinical and other,3.0,1.0,4.0,3
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,4
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Improving or Maintaining Physical Health,Clinical and other,4.0,1.0,4.0,5
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,6
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,7
+H3794,"UNITEDHEALTHCARE OF WISCONSIN, INC.","UnitedHealth Group, Inc.",Controlling High Blood Pressure,Clinical and other,4.0,5.0,4.0,8
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Improving or Maintaining Physical Health,Clinical and other,3.0,1.0,4.0,1
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,1.0,4.0,2
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Reviewing Appeals Decisions,"Complaints, access, disenrollment",4.0,1.0,4.0,3
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,2.0,4.0,4
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Improving or Maintaining Mental Health,Clinical and other,3.0,2.0,4.0,5
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,2.0,4.0,6
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,7
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,2.0,4.0,8
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Controlling High Blood Pressure,Clinical and other,4.0,6.0,4.0,9
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Rating of Drug Plan,CAHPS survey,2.0,,4.0,10
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Rating of Health Plan,CAHPS survey,2.0,,4.0,11
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Getting Needed Care,CAHPS survey,1.0,,4.0,12
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Rating of Health Care Quality,CAHPS survey,2.0,,4.0,13
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Getting Needed Prescription Drugs,CAHPS survey,4.0,,4.0,14
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Customer Service,CAHPS survey,2.0,,4.0,15
+H3805,"UnitedHealthcare Benefits of Texas, Inc.","UnitedHealth Group, Inc.",Care Coordination,CAHPS survey,4.0,,4.0,16
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Improving or Maintaining Physical Health,Clinical and other,4.0,1.0,4.0,1
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,2
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,2.0,4.0,3
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,4
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,5
+H3931,AETNA HEALTH INC. (PA),CVS Health Corporation,Controlling High Blood Pressure,Clinical and other,3.0,4.0,4.0,6
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Complaints about the Health Plan,"Complaints, access, disenrollment",4.0,0.1,4.0,1
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,1.0,4.0,2
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Controlling High Blood Pressure,Clinical and other,3.0,1.0,4.0,3
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Plan All-Cause Readmissions,Clinical and other,3.0,1.0,4.0,4
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,1.0,4.0,5
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",4.0,1.0,4.0,6
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Reviewing Appeals Decisions,"Complaints, access, disenrollment",4.0,1.0,4.0,7
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Annual Flu Vaccine,Clinical and other,2.0,1.0,4.0,8
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Concurrent Use of Opioids and Benzodiazepines (COB),Clinical and other,4.0,1.0,4.0,9
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,10
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,11
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Statin Use in Persons with Diabetes (SUPD),Clinical and other,3.0,2.0,4.0,12
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Care for Older Adults - Medication Review,Clinical and other,4.0,2.0,4.0,13
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Monitoring Physical Activity,Clinical and other,4.0,2.0,4.0,14
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Reducing the Risk of Falling,Clinical and other,4.0,3.0,4.0,15
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Kidney Health Evaluation for Patients with Diabetes,Clinical and other,3.0,3.0,4.0,16
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,MPF Price Accuracy,Clinical and other,1.0,4.0,4.0,17
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,2.0,4.0,4.0,18
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,4.0,4.0,4.0,19
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Osteoporosis Management in Women who had a Fracture,Clinical and other,2.0,4.0,4.0,20
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Colorectal Cancer Screening,Clinical and other,4.0,5.0,4.0,21
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Diabetes Care - Eye Exam,Clinical and other,4.0,5.0,4.0,22
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Transitions of Care,Clinical and other,4.0,6.0,4.0,23
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Breast Cancer Screening,Clinical and other,4.0,6.0,4.0,24
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Members Choosing to Leave the Plan,"Complaints, access, disenrollment",3.0,8.0,4.0,25
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Special Needs Plan (SNP) Care Management,Clinical and other,4.0,12.0,4.0,26
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Customer Service,CAHPS survey,3.0,,4.0,27
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Getting Needed Care,CAHPS survey,3.0,,4.0,28
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Rating of Health Plan,CAHPS survey,3.0,,4.0,29
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Rating of Health Care Quality,CAHPS survey,3.0,,4.0,30
+H4141,"HUMANA EMPLOYERS HEALTH PLAN OF GEORGIA, INC.",Humana Inc.,Rating of Drug Plan,CAHPS survey,4.0,,4.0,31
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Medication Adherence for Diabetes Medications,Medication adherence,2.0,1.0,4.0,1
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,1.0,4.0,2
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",4.0,1.0,4.0,3
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Concurrent Use of Opioids and Benzodiazepines (COB),Clinical and other,3.0,1.0,4.0,4
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Diabetes Care - Eye Exam,Clinical and other,2.0,1.0,4.0,5
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,3.0,1.0,4.0,6
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Improving or Maintaining Mental Health,Clinical and other,2.0,2.0,4.0,7
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,8
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,2.0,4.0,9
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Annual Flu Vaccine,Clinical and other,3.0,2.0,4.0,10
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Osteoporosis Management in Women who had a Fracture,Clinical and other,2.0,2.0,4.0,11
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,2.0,2.0,4.0,12
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Diabetes Care - Blood Sugar Controlled,Clinical and other,4.0,3.0,4.0,13
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,14
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Monitoring Physical Activity,Clinical and other,1.0,3.0,4.0,15
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Kidney Health Evaluation for Patients with Diabetes,Clinical and other,2.0,3.0,4.0,16
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Reducing the Risk of Falling,Clinical and other,1.0,3.0,4.0,17
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Improving or Maintaining Physical Health,Clinical and other,2.0,4.0,4.0,18
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,4.0,4.0,4.0,19
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Statin Use in Persons with Diabetes (SUPD),Clinical and other,4.0,4.0,4.0,20
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Controlling High Blood Pressure,Clinical and other,3.0,5.0,4.0,21
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Colorectal Cancer Screening,Clinical and other,3.0,5.0,4.0,22
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Improving Bladder Control,Clinical and other,4.0,5.0,4.0,23
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Breast Cancer Screening,Clinical and other,4.0,6.0,4.0,24
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Transitions of Care,Clinical and other,4.0,6.0,4.0,25
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Rating of Health Care Quality,CAHPS survey,4.0,,4.0,26
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Rating of Health Plan,CAHPS survey,4.0,,4.0,27
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Care Coordination,CAHPS survey,4.0,,4.0,28
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Rating of Drug Plan,CAHPS survey,4.0,,4.0,29
+H5106,HIGHMARK SENIOR SOLUTIONS COMPANY,Highmark Health,Customer Service,CAHPS survey,4.0,,4.0,30
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Plan All-Cause Readmissions,Clinical and other,2.0,1.0,4.0,1
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Improving or Maintaining Physical Health,Clinical and other,1.0,2.0,4.0,2
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",3.0,2.0,4.0,3
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,4.0,4.0,4
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,1.0,6.0,4.0,5
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Care for Older Adults - Functional Status Assessment,Clinical and other,2.0,9.0,4.0,6
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Getting Appointments and Care Quickly,CAHPS survey,1.0,,4.0,7
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Customer Service,CAHPS survey,3.0,,4.0,8
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Getting Needed Care,CAHPS survey,1.0,,4.0,9
+H5608,"DENVER HEALTH MEDICAL PLAN, INC.",Denver Health and Hospital Authority,Rating of Health Plan,CAHPS survey,3.0,,4.0,10
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Complaints about the Health Plan,"Complaints, access, disenrollment",4.0,0.1,4.0,1
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Controlling High Blood Pressure,Clinical and other,3.0,1.0,4.0,2
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Plan All-Cause Readmissions,Clinical and other,2.0,1.0,4.0,3
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,1.0,4.0,4
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,5
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Medication Adherence for Cholesterol (Statins),Medication adherence,3.0,2.0,4.0,6
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",4.0,2.0,4.0,7
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",3.0,2.0,4.0,8
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,3.0,4.0,9
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,6.0,4.0,10
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Rating of Drug Plan,CAHPS survey,3.0,,4.0,11
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Rating of Health Care Quality,CAHPS survey,4.0,,4.0,12
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Customer Service,CAHPS survey,3.0,,4.0,13
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Getting Needed Care,CAHPS survey,3.0,,4.0,14
+H5991,HEALTH INSURANCE PLAN OF GREATER NEW YORK,"EmblemHealth, Inc.",Rating of Health Plan,CAHPS survey,4.0,,4.0,15
+H6396,"CARESOURCE OHIO, INC.",CareSource,Complaints about the Health Plan,"Complaints, access, disenrollment",2.0,0.0,4.0,1
+H6396,"CARESOURCE OHIO, INC.",CareSource,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,1.0,4.0,2
+H6396,"CARESOURCE OHIO, INC.",CareSource,Plan Makes Timely Decisions about Appeals,"Complaints, access, disenrollment",3.0,1.0,4.0,3
+H6396,"CARESOURCE OHIO, INC.",CareSource,Statin Use in Persons with Diabetes (SUPD),Clinical and other,3.0,1.0,4.0,4
+H6396,"CARESOURCE OHIO, INC.",CareSource,MPF Price Accuracy,Clinical and other,4.0,1.0,4.0,5
+H6396,"CARESOURCE OHIO, INC.",CareSource,Statin Therapy for Patients with Cardiovascular Disease,Clinical and other,3.0,1.0,4.0,6
+H6396,"CARESOURCE OHIO, INC.",CareSource,Annual Flu Vaccine,Clinical and other,1.0,1.0,4.0,7
+H6396,"CARESOURCE OHIO, INC.",CareSource,Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,2.0,4.0,8
+H6396,"CARESOURCE OHIO, INC.",CareSource,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,2.0,4.0,9
+H6396,"CARESOURCE OHIO, INC.",CareSource,Medication Adherence for Diabetes Medications,Medication adherence,4.0,2.0,4.0,10
+H6396,"CARESOURCE OHIO, INC.",CareSource,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",3.0,2.0,4.0,11
+H6396,"CARESOURCE OHIO, INC.",CareSource,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",4.0,2.0,4.0,12
+H6396,"CARESOURCE OHIO, INC.",CareSource,Monitoring Physical Activity,Clinical and other,1.0,2.0,4.0,13
+H6396,"CARESOURCE OHIO, INC.",CareSource,Care for Older Adults - Functional Status Assessment,Clinical and other,3.0,2.0,4.0,14
+H6396,"CARESOURCE OHIO, INC.",CareSource,Colorectal Cancer Screening,Clinical and other,3.0,2.0,4.0,15
+H6396,"CARESOURCE OHIO, INC.",CareSource,Breast Cancer Screening,Clinical and other,3.0,2.0,4.0,16
+H6396,"CARESOURCE OHIO, INC.",CareSource,Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,1.0,3.0,4.0,17
+H6396,"CARESOURCE OHIO, INC.",CareSource,Reducing the Risk of Falling,Clinical and other,3.0,3.0,4.0,18
+H6396,"CARESOURCE OHIO, INC.",CareSource,Concurrent Use of Opioids and Benzodiazepines (COB),Clinical and other,4.0,4.0,4.0,19
+H6396,"CARESOURCE OHIO, INC.",CareSource,Controlling High Blood Pressure,Clinical and other,3.0,5.0,4.0,20
+H6396,"CARESOURCE OHIO, INC.",CareSource,Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,6.0,4.0,21
+H6396,"CARESOURCE OHIO, INC.",CareSource,Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,Clinical and other,3.0,6.0,4.0,22
+H6396,"CARESOURCE OHIO, INC.",CareSource,Diabetes Care - Eye Exam,Clinical and other,3.0,7.0,4.0,23
+H6396,"CARESOURCE OHIO, INC.",CareSource,Kidney Health Evaluation for Patients with Diabetes,Clinical and other,3.0,9.0,4.0,24
+H6396,"CARESOURCE OHIO, INC.",CareSource,Special Needs Plan (SNP) Care Management,Clinical and other,4.0,10.0,4.0,25
+H6396,"CARESOURCE OHIO, INC.",CareSource,Transitions of Care,Clinical and other,3.0,10.0,4.0,26
+H6396,"CARESOURCE OHIO, INC.",CareSource,Care Coordination,CAHPS survey,3.0,,4.0,27
+H6396,"CARESOURCE OHIO, INC.",CareSource,Rating of Health Care Quality,CAHPS survey,4.0,,4.0,28
+H6396,"CARESOURCE OHIO, INC.",CareSource,Customer Service,CAHPS survey,4.0,,4.0,29
+H6396,"CARESOURCE OHIO, INC.",CareSource,Getting Appointments and Care Quickly,CAHPS survey,4.0,,4.0,30
+H6396,"CARESOURCE OHIO, INC.",CareSource,Getting Needed Care,CAHPS survey,3.0,,4.0,31
+H6396,"CARESOURCE OHIO, INC.",CareSource,Getting Needed Prescription Drugs,CAHPS survey,3.0,,4.0,32
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Improving or Maintaining Mental Health,Clinical and other,4.0,1.0,4.0,1
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,2.0,4.0,2
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Controlling High Blood Pressure,Clinical and other,2.0,2.0,4.0,3
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Plan All-Cause Readmissions,Clinical and other,4.0,2.0,4.0,4
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,5
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,2.0,4.0,6
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Members Choosing to Leave the Plan,"Complaints, access, disenrollment",4.0,2.0,4.0,7
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,8
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Improving or Maintaining Physical Health,Clinical and other,2.0,4.0,4.0,9
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Care Coordination,CAHPS survey,4.0,,4.0,10
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Getting Appointments and Care Quickly,CAHPS survey,4.0,,4.0,11
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Rating of Drug Plan,CAHPS survey,2.0,,4.0,12
+H6453,"HMO LOUISIANA, INC.",Louisiana Health Service & Indemnity Company,Getting Needed Prescription Drugs,CAHPS survey,3.0,,4.0,13
+H6723,MEDICAL MUTUAL OF OHIO,MEDICAL MUTUAL OF OHIO,Improving or Maintaining Mental Health,Clinical and other,1.0,1.0,4.0,1
+H6852,DEVOTED HEALTH PLAN OF PENNSYLVANIA INC,"Devoted Health, Inc.",Complaints about the Health Plan,"Complaints, access, disenrollment",2.0,0.5,4.0,1
+H6852,DEVOTED HEALTH PLAN OF PENNSYLVANIA INC,"Devoted Health, Inc.",Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,2
+H6852,DEVOTED HEALTH PLAN OF PENNSYLVANIA INC,"Devoted Health, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",2.0,3.0,4.0,3
+H7605,DEVOTED HEALTH PLAN OF TENNESSEE INC,"Devoted Health, Inc.",Members Choosing to Leave the Plan,"Complaints, access, disenrollment",1.0,7.0,4.0,1
+H7605,DEVOTED HEALTH PLAN OF TENNESSEE INC,"Devoted Health, Inc.",Getting Needed Prescription Drugs,CAHPS survey,2.0,,4.0,2
+H7605,DEVOTED HEALTH PLAN OF TENNESSEE INC,"Devoted Health, Inc.",Rating of Health Care Quality,CAHPS survey,1.0,,4.0,3
+H8003,BLUECROSS AND BLUESHIELD OF SOUTH CAROLINA,BlueCross BlueShield of South Carolina (BCBSSC),Medication Adherence for Diabetes Medications,Medication adherence,2.0,2.0,4.0,1
+H8003,BLUECROSS AND BLUESHIELD OF SOUTH CAROLINA,BlueCross BlueShield of South Carolina (BCBSSC),Reducing the Risk of Falling,Clinical and other,1.0,2.0,4.0,2
+H8003,BLUECROSS AND BLUESHIELD OF SOUTH CAROLINA,BlueCross BlueShield of South Carolina (BCBSSC),Rating of Drug Plan,CAHPS survey,2.0,,4.0,3
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Medication Adherence for Diabetes Medications,Medication adherence,4.0,1.0,4.0,1
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,1.0,4.0,2
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Plan All-Cause Readmissions,Clinical and other,2.0,2.0,4.0,3
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Diabetes Care - Blood Sugar Controlled,Clinical and other,2.0,3.0,4.0,4
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",4.0,3.0,4.0,5
+H8093,"GEORGIA ASSURANCE, INC.",Mitchell Family Office,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",3.0,6.0,4.0,6
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Improving or Maintaining Physical Health,Clinical and other,2.0,1.0,4.0,1
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Plan All-Cause Readmissions,Clinical and other,3.0,1.0,4.0,2
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Improving or Maintaining Mental Health,Clinical and other,2.0,2.0,4.0,3
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Controlling High Blood Pressure,Clinical and other,3.0,2.0,4.0,4
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Medication Adherence for Diabetes Medications,Medication adherence,3.0,2.0,4.0,5
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,4.0,3.0,4.0,6
+H8379,"PRIORITY HEALTH CHOICE, INC.",Corewell Health,Medication Adherence for Cholesterol (Statins),Medication adherence,4.0,3.0,4.0,7
+H9907,TUFTS ASSOCIATED HEALTH MAINTENANCE ORGANIZATION,"Point32Health, Inc.",Rating of Health Plan,CAHPS survey,1.0,,4.0,1
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Medication Adherence for Diabetes Medications,Medication adherence,3.0,1.0,4.0,1
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Medication Adherence for Hypertension (RAS antagonists),Medication adherence,3.0,2.0,4.0,2
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Diabetes Care - Blood Sugar Controlled,Clinical and other,3.0,5.0,4.0,3
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Call Center - Foreign Language Interpreter and TTY Availability,"Complaints, access, disenrollment",3.0,6.0,4.0,4
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),Clinical and other,1.0,8.0,4.0,5
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Kidney Health Evaluation for Patients with Diabetes,Clinical and other,1.0,13.0,4.0,6
+H9909,"AMERICAN HEALTH PLAN OF MS, INC.",Mitchell Family Office,Colorectal Cancer Screening,Clinical and other,1.0,24.0,4.0,7

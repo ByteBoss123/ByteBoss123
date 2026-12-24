@@ -1,0 +1,82 @@
+{
+  "data": {
+    "contract_years": 3150,
+    "measure_stars": 87994,
+    "contracts_2027": 735
+  },
+  "rating_check_2027": {
+    "rated": 508,
+    "matching": 502,
+    "share": 0.9882,
+    "not_matching": [
+      "H0755",
+      "H2802",
+      "H3959",
+      "H4279",
+      "H5141",
+      "H9686"
+    ]
+  },
+  "one_star_below_4": {
+    "contracts_at_3_5": 160,
+    "reach_4_by_closing_one_measure": 31,
+    "via_cahps": 17,
+    "via_adherence": 25,
+    "via_clinical": 28,
+    "via_complaints_access": 19
+  },
+  "cahps_forecast_2027": {
+    "train_pairs": 890,
+    "test_contracts": 414,
+    "test_low_next_year": 185,
+    "chosen_C": 0.01,
+    "cv_auc": 0.889,
+    "test_auc": 0.887,
+    "test_auc_ci95": [
+      0.855,
+      0.915
+    ],
+    "test_auc_last_year_star_only": 0.884,
+    "auc_gain_ci95": [
+      -0.008,
+      0.013
+    ],
+    "test_ap": 0.871,
+    "base_rate": 0.447,
+    "watchlist_size": 104,
+    "watchlist_hits_model": 94,
+    "watchlist_hits_last_year": 94,
+    "coefficients_standardized": {
+      "cahps_star": -0.46,
+      "cahps_score": -0.416,
+      "needed_care_score": -0.407,
+      "plan_rating_score": -0.347,
+      "parent_other_cahps": -0.165,
+      "clinical_star": -0.133,
+      "adherence_star": -0.071,
+      "leaving": -0.046,
+      "complaints": 0.035
+    }
+  },
+  "change_association": {
+    "contract_changes": 1278,
+    "contracts": 493,
+    "r2": 0.119,
+    "d_clinical": {
+      "coef": 0.601,
+      "ci95": [
+        0.33,
+        0.873
+      ],
+      "p": 1.4e-05
+    },
+    "d_complaints": {
+      "coef": -0.604,
+      "ci95": [
+        -0.991,
+        -0.217
+      ],
+      "p": 0.0022
+    }
+  }
+}

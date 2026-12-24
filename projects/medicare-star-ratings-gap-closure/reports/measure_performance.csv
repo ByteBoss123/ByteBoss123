@@ -1,0 +1,43 @@
+measure,is_cahps,contracts_rated,avg_star_2027,change_vs_2026,pct_below_4
+Follow-up after Emergency Department Visit for People with Multiple High-Risk Chronic Conditions,False,524,2.54,-0.3,80.5
+Medication Adherence for Diabetes Medications,False,604,2.74,-0.33,77.3
+Reducing the Risk of Falling,False,431,2.74,0.02,71.9
+Osteoporosis Management in Women who had a Fracture,False,311,2.8,0.05,70.4
+Monitoring Physical Activity,False,479,2.84,-0.29,69.1
+Controlling High Blood Pressure,False,512,3.03,-0.37,68.4
+Improving or Maintaining Physical Health,False,297,2.97,-0.27,66.7
+Kidney Health Evaluation for Patients with Diabetes,False,535,3.18,-0.29,62.6
+Statin Use in Persons with Diabetes (SUPD),False,593,3.11,-0.18,61.9
+Drug Plan Quality Improvement,False,556,3.04,-0.33,61.7
+Improving Bladder Control,False,378,3.12,0.37,61.4
+Diabetes Care - Eye Exam,False,531,3.16,-0.24,60.3
+Statin Therapy for Patients with Cardiovascular Disease,False,457,3.25,-0.01,58.4
+Improving or Maintaining Mental Health,False,295,3.19,-0.05,58.0
+Annual Flu Vaccine,False,491,3.09,-0.13,57.8
+Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults (Poly-ACH),False,587,3.3,,57.1
+Breast Cancer Screening,False,488,3.28,0.04,55.7
+Customer Service,True,452,3.36,-0.1,55.5
+Getting Needed Care,True,487,3.35,-0.04,55.2
+Health Plan Quality Improvement,False,462,3.32,-0.21,55.2
+Medication Adherence for Cholesterol (Statins),False,610,3.23,0.02,54.6
+Transitions of Care,False,510,3.4,0.29,52.5
+Rating of Health Plan,True,491,3.36,-0.05,49.3
+Special Needs Plan (SNP) Care Management,False,341,3.46,-0.08,49.0
+Concurrent Use of Opioids and Benzodiazepines (COB),False,583,3.45,,48.7
+Colorectal Cancer Screening,False,522,3.45,-0.33,47.5
+Medication Adherence for Hypertension (RAS antagonists),False,610,3.4,0.17,46.1
+Care Coordination,True,368,3.55,0.06,45.9
+Plan All-Cause Readmissions,False,467,3.41,0.47,45.4
+Diabetes Care - Blood Sugar Controlled,False,533,3.71,0.11,44.8
+Members Choosing to Leave the Plan,False,517,3.69,-0.04,42.4
+Getting Needed Prescription Drugs,True,389,3.55,0.02,41.9
+Rating of Drug Plan,True,521,3.49,0.22,40.1
+Rating of Health Care Quality,True,457,3.43,0.0,39.8
+Getting Appointments and Care Quickly,True,356,3.74,0.19,31.5
+Complaints about the Health Plan,False,521,3.97,-0.14,30.9
+Care for Older Adults - Functional Status Assessment,False,334,3.99,,29.9
+Reviewing Appeals Decisions,False,461,3.95,0.23,26.9
+Care for Older Adults - Medication Review,False,334,4.18,0.02,24.9
+Plan Makes Timely Decisions about Appeals,False,462,4.06,-0.02,23.6
+Call Center - Foreign Language Interpreter and TTY Availability,False,1262,4.38,0.09,20.1
+MPF Price Accuracy,False,583,4.25,-0.37,12.9
