@@ -1,0 +1,7 @@
+steps:
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args: [composer/run_once.sh]
+    env: ["P=$PROJECT_ID"]
+timeout: 9000s
+options: { logging: CLOUD_LOGGING_ONLY }

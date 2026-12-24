@@ -48,6 +48,16 @@ Sales from 2020-01-02 to 2026-04-30:
 - **Idempotency:** the fact table is overwritten per run, the quarantine table is keyed by `run_id`, and DAG retries are safe.
 - **Security:** one least-privilege service account runs the Function, Spark and Composer. Raw data never leaves the project.
 
+## Extension: Dataform, Pub/Sub and a one-off Composer run
+
+**Status: code complete and tested locally, not yet run on Google Cloud.** Results will be added here after the run.
+
+- **Dataform** (`dataform/`): replaces the hand-run marts SQL with 3 models and 7 assertions, including mart-to-fact and stream-to-batch reconciliation.
+- **Pub/Sub** (`streaming/`, `terraform/streaming.tf`): replays one real day of sales as events into BigQuery. 1% are sent twice and 25 are malformed on purpose, to test deduplication and the dead-letter topic.
+- **Composer** (`composer/`): a Cloud Build job creates Composer, waits for one DAG run, saves each task's state to `retail_ops.dag_runs`, then deletes Composer.
+
+Run: `bash scripts/run_extension.sh PROJECT_ID`, then about 90 minutes later `bash scripts/results.sh PROJECT_ID`.
+
 ## CI
 
 - **Jenkins:** `Jenkinsfile` runs unit tests, compile checks and `terraform fmt` + `validate`. Run on Jenkins 2.580.3: SUCCESS, 6/6 JUnit tests passed (`docs/ci/jenkins-build-1.log`).

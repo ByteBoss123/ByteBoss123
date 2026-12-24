@@ -1,0 +1,11 @@
+config {
+  type: "table",
+  description: "Streamed sales lines. Pub/Sub delivers at least once, so keep the first copy of each line.",
+  bigquery: { partitionBy: "sale_date" },
+  assertions: { uniqueKey: ["invoice_and_item_number"] }
+}
+SELECT invoice_and_item_number, sale_date, store_number, item_number, bottles_sold, sale_dollars,
+       publish_time
+FROM ${ref("sales_events_raw")}
+WHERE TRUE
+QUALIFY ROW_NUMBER() OVER (PARTITION BY invoice_and_item_number ORDER BY publish_time, message_id) = 1

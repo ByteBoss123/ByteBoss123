@@ -1,0 +1,5 @@
+config { type: "assertion", description: "Mart sales must equal fact sales to within a dollar." }
+SELECT m.total AS mart_usd, f.total AS fact_usd
+FROM (SELECT SUM(sales_usd) AS total FROM ${ref("daily_store_sales")}) AS m
+CROSS JOIN (SELECT SUM(sale_dollars) AS total FROM ${ref("fact_sales")}) AS f
+WHERE m.total IS NULL OR f.total IS NULL OR ABS(m.total - f.total) >= 1

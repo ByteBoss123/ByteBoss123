@@ -5,3 +5,4 @@ terraform/.terraform.lock.hcl
 reports/
 __pycache__/
 .pytest_cache/
+node_modules/

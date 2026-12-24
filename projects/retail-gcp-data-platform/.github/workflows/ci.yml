@@ -9,7 +9,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
-      - run: pip install pyspark==3.5.3 pyarrow pytest google-cloud-bigquery google-cloud-storage functions-framework
+      - run: pip install pyspark==3.5.3 pyarrow pytest google-cloud-bigquery google-cloud-storage functions-framework duckdb
       - run: python -m pytest -q tests
       - uses: hashicorp/setup-terraform@v3
       - run: cd terraform && terraform fmt -check -recursive && terraform init -backend=false && terraform validate

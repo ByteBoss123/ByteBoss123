@@ -77,10 +77,44 @@ def test_function_rejects_missing_columns():
 def test_dag_parses_and_has_expected_order():
     src = (ROOT / "dags" / "retail_sales_dag.py").read_text()
     ast.parse(src)
-    assert "extract >> transform >> marts >> dq >> snapshot" in src
+    assert "extract >> transform >> compile_marts >> marts >> dq >> snapshot >> record" in src
 
 
 def test_sql_templates_have_no_unfilled_placeholders_after_render():
-    for f in ("marts.sql", "dq_checks.sql"):
+    for f in ("dq_checks.sql",):
         s = (ROOT / "sql" / f).read_text().replace("${P}", "p").replace("${RUN}", "r")
         assert "${" not in s
+
+
+def test_publisher_counts_duplicates_and_bad_events():
+    sys.path.insert(0, str(ROOT / "streaming"))
+    from publish_sales import build_events
+    rows = [dict(invoice_and_item_number=str(i), sale_date="2024-01-02", store_number="1", item_number="2",
+                 bottles_sold=1.0, sale_dollars=2.0) for i in range(250)]
+    events, n = build_events(rows)
+    assert n == {"unique": 250, "duplicates": 3, "malformed": 25} and len(events) == 278
+    assert sum(e["sale_date"] == "not-a-date" for e in events) == 25
+
+
+def _render(name):
+    import re
+    s = (ROOT / "dataform" / "definitions" / name).read_text()
+    s = s[s.index("\n}") + 2:] if "\n}" in s else s.split("}", 1)[1]
+    return re.sub(r'\$\{ref\("(\w+)"\)\}', r"\1", s)
+
+
+def test_stream_dedupe_and_reconciliation_sql():
+    duckdb = pytest.importorskip("duckdb")
+    c = duckdb.connect()
+    c.execute("""CREATE TABLE sales_events_raw AS SELECT * FROM (VALUES
+      ('a', DATE '2024-01-02', '1','9',1.0,5.0, TIMESTAMP '2024-01-02 01:00:00','m1'),
+      ('a', DATE '2024-01-02', '1','9',1.0,5.0, TIMESTAMP '2024-01-02 01:00:05','m2'),
+      ('b', DATE '2024-01-02', '1','8',2.0,7.0, TIMESTAMP '2024-01-02 01:00:01','m3'))
+      t(invoice_and_item_number,sale_date,store_number,item_number,bottles_sold,sale_dollars,publish_time,message_id)""")
+    c.execute("CREATE TABLE sales_events AS " + _render("streaming/sales_events.sqlx"))
+    assert c.execute("SELECT count(*) FROM sales_events").fetchone()[0] == 2
+    c.execute("CREATE TABLE fact_sales AS SELECT invoice_and_item_number, sale_date, sale_dollars FROM sales_events")
+    q = _render("assertions/stream_matches_batch.sqlx")
+    assert c.execute(q).fetchall() == []
+    c.execute("DELETE FROM fact_sales WHERE invoice_and_item_number='b'")
+    assert len(c.execute(q).fetchall()) == 1

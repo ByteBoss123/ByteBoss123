@@ -3,6 +3,7 @@ terraform {
   required_providers {
     google  = { source = "hashicorp/google", version = "~> 6.0" }
     archive = { source = "hashicorp/archive", version = "~> 2.4" }
+    time    = { source = "hashicorp/time", version = "~> 0.12" }
   }
 }
 
@@ -16,11 +17,11 @@ locals {
     "run.googleapis.com", "cloudbuild.googleapis.com", "eventarc.googleapis.com", "pubsub.googleapis.com",
     "dataproc.googleapis.com", "composer.googleapis.com", "artifactregistry.googleapis.com",
     "logging.googleapis.com", "monitoring.googleapis.com", "iam.googleapis.com",
-  "cloudresourcemanager.googleapis.com", "serviceusage.googleapis.com"]
+  "cloudresourcemanager.googleapis.com", "serviceusage.googleapis.com", "dataform.googleapis.com"]
   sa_roles = ["roles/bigquery.dataEditor", "roles/bigquery.jobUser", "roles/dataproc.worker",
     "roles/composer.worker", "roles/eventarc.eventReceiver", "roles/run.invoker",
     "roles/logging.logWriter", "roles/iam.serviceAccountUser", "roles/dataproc.editor",
-  "roles/cloudbuild.builds.builder", "roles/artifactregistry.writer", "roles/storage.objectViewer"]
+  "roles/cloudbuild.builds.builder", "roles/artifactregistry.writer", "roles/storage.objectViewer", "roles/dataform.editor"]
 }
 
 resource "google_project_service" "apis" {
@@ -78,7 +79,7 @@ resource "google_project_iam_member" "gcs_pubsub" {
 
 # ---------- BigQuery ----------
 resource "google_bigquery_dataset" "ds" {
-  for_each                   = toset(["retail_staging", "retail_marts", "retail_ops", "retail_dr"])
+  for_each                   = toset(["retail_staging", "retail_marts", "retail_ops", "retail_dr", "retail_assertions"])
   dataset_id                 = each.value
   location                   = "US"
   delete_contents_on_destroy = true
@@ -186,7 +187,7 @@ resource "google_storage_bucket_object" "dag" {
 }
 
 resource "google_storage_bucket_object" "dag_sql" {
-  for_each = var.create_composer ? toset(["marts.sql", "dq_checks.sql"]) : toset([])
+  for_each = var.create_composer ? toset(["dq_checks.sql"]) : toset([])
   bucket   = local.dag_bucket
   name     = "dags/sql/${each.value}"
   source   = "${path.module}/../sql/${each.value}"

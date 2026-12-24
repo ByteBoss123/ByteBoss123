@@ -1,0 +1,5 @@
+defaultProject: YOUR_PROJECT
+defaultLocation: US
+defaultDataset: retail_marts
+defaultAssertionDataset: retail_assertions
+dataformCoreVersion: 3.0.0

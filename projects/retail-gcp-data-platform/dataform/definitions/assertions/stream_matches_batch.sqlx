@@ -1,0 +1,9 @@
+config { type: "assertion", description: "For every streamed day, the stream and the batch fact hold the same lines and dollars." }
+WITH s AS (SELECT * FROM ${ref("sales_events")}),
+b AS (SELECT invoice_and_item_number, sale_dollars FROM ${ref("fact_sales")}
+      WHERE sale_date IN (SELECT DISTINCT sale_date FROM s))
+SELECT COALESCE(s.invoice_and_item_number, b.invoice_and_item_number) AS line,
+       s.sale_dollars AS stream_usd, b.sale_dollars AS batch_usd
+FROM s FULL OUTER JOIN b ON s.invoice_and_item_number = b.invoice_and_item_number
+WHERE s.invoice_and_item_number IS NULL OR b.invoice_and_item_number IS NULL
+   OR ABS(s.sale_dollars - b.sale_dollars) > 0.005

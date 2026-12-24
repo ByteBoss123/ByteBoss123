@@ -13,7 +13,7 @@ echo "== 1. Table loss: snapshot -> DROP -> restore from snapshot =="
 B1=$(stats); echo "BEFORE rows|sales_usd=$B1"
 q "DROP SNAPSHOT TABLE IF EXISTS \`$S\`; CREATE SNAPSHOT TABLE \`$S\` CLONE \`$T\`" >/dev/null
 q "DROP TABLE \`$T\`" >/dev/null; echo "mart dropped (simulated loss)"
-trap 'echo "restore failed - rebuilding mart from fact"; sed "s/\${P}/$P/g" sql/marts.sql | bq query --quiet --use_legacy_sql=false --location=US' ERR
+trap 'echo "restore failed - rebuilding mart from fact"; bash scripts/build_marts.sh "$P"' ERR
 s=$(date +%s%3N); q "CREATE TABLE \`$T\` CLONE \`$S\`" >/dev/null; e=$(date +%s%3N); trap - ERR
 A1=$(stats); echo "AFTER  rows|sales_usd=$A1"
 echo "TABLE_RESTORE_SECONDS=$(awk "BEGIN{print ($e-$s)/1000}") MATCH=$([ "$B1" = "$A1" ] && echo TRUE || echo FALSE)"

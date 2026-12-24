@@ -19,7 +19,7 @@ s=$(t); gcloud dataproc batches submit pyspark gs://$B/code/transform_sales.py -
  --input gs://$B/landing/iowa/run=$RUN/ --fact $P.retail_staging.fact_sales \
  --quarantine $P.retail_ops.quarantine --run-id $RUN --temp-bucket $B 2>&1 | grep -E "ROWS_|ERROR|state|Batch" | tail -5
 echo "SPARK_SECONDS=$(( $(t)-s ))"
-s=$(t); sed "s/\${P}/$P/g" sql/marts.sql | bq query --quiet --use_legacy_sql=false --location=US >/dev/null
+s=$(t); bash scripts/build_marts.sh "$P"
 echo "MARTS_SECONDS=$(( $(t)-s ))"
 sed -e "s/\${P}/$P/g" -e "s/\${RUN}/$RUN/g" sql/dq_checks.sql | bq query --use_legacy_sql=false --location=US --format=pretty
 bq query --use_legacy_sql=false --location=US --format=pretty \

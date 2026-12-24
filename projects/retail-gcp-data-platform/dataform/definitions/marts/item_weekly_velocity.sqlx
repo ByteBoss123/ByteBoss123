@@ -1,0 +1,11 @@
+config {
+  type: "table",
+  description: "Weekly units and sales per item and store, for replenishment planning.",
+  bigquery: { partitionBy: "week", clusterBy: ["item_number", "store_number"] },
+  assertions: { uniqueKey: ["week", "store_number", "item_number"], nonNull: ["week"] }
+}
+SELECT DATE_TRUNC(sale_date, WEEK(MONDAY)) AS week, store_number, item_number,
+       ANY_VALUE(item_description) AS item_description,
+       SUM(bottles_sold) AS units, SUM(sale_dollars) AS sales_usd
+FROM ${ref("fact_sales")}
+GROUP BY week, store_number, item_number

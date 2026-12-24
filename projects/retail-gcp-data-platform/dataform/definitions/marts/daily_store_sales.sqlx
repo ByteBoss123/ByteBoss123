@@ -1,0 +1,10 @@
+config {
+  type: "table",
+  description: "One row per store per day.",
+  bigquery: { partitionBy: "sale_date", clusterBy: ["store_number"] },
+  assertions: { uniqueKey: ["sale_date", "store_number"], nonNull: ["sale_date", "store_number"] }
+}
+SELECT sale_date, store_number, ANY_VALUE(store_name) AS store_name, ANY_VALUE(city) AS city,
+       SUM(sale_dollars) AS sales_usd, SUM(bottles_sold) AS units, COUNT(*) AS lines
+FROM ${ref("fact_sales")}
+GROUP BY sale_date, store_number
