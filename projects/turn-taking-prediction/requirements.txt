@@ -1,0 +1,11 @@
+torch
+transformers
+silero-vad
+onnxruntime
+praat-parselmouth
+soundfile
+pyarrow
+pandas
+scikit-learn
+matplotlib
+pytest

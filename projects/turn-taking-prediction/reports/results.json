@@ -1,0 +1,432 @@
+{
+  "events": {
+    "train": {
+      "n": 6384,
+      "hold_share": 0.782,
+      "meetings": 43,
+      "people": 114,
+      "lapse_share_of_finished": 0.159
+    },
+    "dev": {
+      "n": 2686,
+      "hold_share": 0.741,
+      "meetings": 18,
+      "people": 21,
+      "lapse_share_of_finished": 0.144
+    },
+    "test": {
+      "n": 2347,
+      "hold_share": 0.809,
+      "meetings": 16,
+      "people": 16,
+      "lapse_share_of_finished": 0.189
+    }
+  },
+  "hold_pause_seconds_test": {
+    "p25": 0.35,
+    "median": 0.51,
+    "p75": 0.9,
+    "p90": 1.41
+  },
+  "choices_on_dev": {
+    "Prosody features": {
+      "chosen": "boosted trees",
+      "dev_auroc": {
+        "logistic": 0.6096,
+        "boosted trees": 0.6175
+      }
+    },
+    "Smart Turn v3.2": {
+      "dev_auroc": 0.6421
+    },
+    "Whisper-tiny, frozen": {
+      "chosen": "C=0.001",
+      "dev_auroc": {
+        "C=0.0001": 0.7532,
+        "C=0.001": 0.7556,
+        "C=0.01": 0.7324
+      }
+    },
+    "Last words (manual transcript)": {
+      "chosen": "C=0.3",
+      "dev_auroc": {
+        "C=0.3": 0.5744,
+        "C=1": 0.5671,
+        "C=3": 0.5556
+      }
+    },
+    "Whisper-tiny, fine-tuned": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4858,
+        "dev_auroc": 0.7477
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4169,
+        "dev_auroc": 0.7547
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2966,
+        "dev_auroc": 0.7401
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1855,
+        "dev_auroc": 0.7288
+      }
+    ]
+  },
+  "test": {
+    "Silence timer": {
+      "policy": {
+        "0.05": {
+          "threshold": null,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": null,
+          "limit": 1.45,
+          "interrupted": 0.0906,
+          "wait": 1.45,
+          "interrupted_ci95": [
+            0.0772,
+            0.1039
+          ],
+          "wait_ci95": [
+            1.45,
+            1.45
+          ]
+        },
+        "0.2": {
+          "threshold": null,
+          "limit": 1.0,
+          "interrupted": 0.2071,
+          "wait": 1.0,
+          "interrupted_ci95": [
+            0.1788,
+            0.2361
+          ],
+          "wait_ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "Prosody features": {
+      "policy": {
+        "0.05": {
+          "threshold": 0.7246,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": 0.4699,
+          "limit": 1.45,
+          "interrupted": 0.1001,
+          "wait": 1.4277,
+          "interrupted_ci95": [
+            0.0858,
+            0.1132
+          ],
+          "wait_ci95": [
+            1.4155,
+            1.4401
+          ]
+        },
+        "0.2": {
+          "threshold": 0.4503,
+          "limit": 1.0,
+          "interrupted": 0.2192,
+          "wait": 0.9751,
+          "interrupted_ci95": [
+            0.1926,
+            0.2454
+          ],
+          "wait_ci95": [
+            0.9636,
+            0.9865
+          ]
+        }
+      },
+      "auroc": 0.6276,
+      "auroc_ci95": [
+        0.6073,
+        0.6494
+      ]
+    },
+    "Smart Turn v3.2": {
+      "policy": {
+        "0.05": {
+          "threshold": null,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": 0.9901,
+          "limit": 1.45,
+          "interrupted": 0.0985,
+          "wait": 1.4194,
+          "interrupted_ci95": [
+            0.0845,
+            0.1129
+          ],
+          "wait_ci95": [
+            1.4033,
+            1.4346
+          ]
+        },
+        "0.2": {
+          "threshold": 0.99,
+          "limit": 1.0,
+          "interrupted": 0.2144,
+          "wait": 0.9751,
+          "interrupted_ci95": [
+            0.1857,
+            0.244
+          ],
+          "wait_ci95": [
+            0.966,
+            0.9845
+          ]
+        }
+      },
+      "auroc": 0.6378,
+      "auroc_ci95": [
+        0.6075,
+        0.6726
+      ]
+    },
+    "Whisper-tiny, frozen": {
+      "policy": {
+        "0.05": {
+          "threshold": 0.9132,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": 0.535,
+          "limit": 1.6,
+          "interrupted": 0.1022,
+          "wait": 1.3537,
+          "interrupted_ci95": [
+            0.0883,
+            0.1164
+          ],
+          "wait_ci95": [
+            1.2979,
+            1.4211
+          ]
+        },
+        "0.2": {
+          "threshold": 0.3906,
+          "limit": 1.25,
+          "interrupted": 0.2297,
+          "wait": 0.7963,
+          "interrupted_ci95": [
+            0.1947,
+            0.2667
+          ],
+          "wait_ci95": [
+            0.7324,
+            0.8714
+          ]
+        }
+      },
+      "auroc": 0.7785,
+      "auroc_ci95": [
+        0.7453,
+        0.8093
+      ]
+    },
+    "Last words (manual transcript)": {
+      "policy": {
+        "0.05": {
+          "threshold": null,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": 0.3906,
+          "limit": 1.45,
+          "interrupted": 0.0959,
+          "wait": 1.4082,
+          "interrupted_ci95": [
+            0.084,
+            0.1081
+          ],
+          "wait_ci95": [
+            1.3828,
+            1.4284
+          ]
+        },
+        "0.2": {
+          "threshold": 0.3744,
+          "limit": 1.0,
+          "interrupted": 0.2202,
+          "wait": 0.9661,
+          "interrupted_ci95": [
+            0.1956,
+            0.2463
+          ],
+          "wait_ci95": [
+            0.952,
+            0.9801
+          ]
+        }
+      },
+      "auroc": 0.5807,
+      "auroc_ci95": [
+        0.5514,
+        0.613
+      ]
+    },
+    "Whisper-tiny, fine-tuned": {
+      "policy": {
+        "0.05": {
+          "threshold": null,
+          "limit": 1.8,
+          "interrupted": 0.0448,
+          "wait": 1.8,
+          "interrupted_ci95": [
+            0.0347,
+            0.0546
+          ],
+          "wait_ci95": [
+            1.8,
+            1.8
+          ]
+        },
+        "0.1": {
+          "threshold": 0.5081,
+          "limit": 1.7,
+          "interrupted": 0.1101,
+          "wait": 1.2958,
+          "interrupted_ci95": [
+            0.0868,
+            0.1336
+          ],
+          "wait_ci95": [
+            1.2351,
+            1.3685
+          ]
+        },
+        "0.2": {
+          "threshold": 0.3788,
+          "limit": 1.25,
+          "interrupted": 0.235,
+          "wait": 0.7846,
+          "interrupted_ci95": [
+            0.1911,
+            0.2807
+          ],
+          "wait_ci95": [
+            0.7083,
+            0.8659
+          ]
+        }
+      },
+      "auroc": 0.762,
+      "auroc_ci95": [
+        0.7204,
+        0.8024
+      ]
+    }
+  },
+  "fine_tuned_minus_other_ci95": {
+    "Silence timer": {
+      "wait_seconds": [
+        -0.2149,
+        -0.0815
+      ]
+    },
+    "Prosody features": {
+      "wait_seconds": [
+        -0.1969,
+        -0.0574
+      ],
+      "auroc": [
+        0.0968,
+        0.1695
+      ]
+    },
+    "Smart Turn v3.2": {
+      "wait_seconds": [
+        -0.1865,
+        -0.0531
+      ],
+      "auroc": [
+        0.0792,
+        0.1664
+      ]
+    },
+    "Whisper-tiny, frozen": {
+      "wait_seconds": [
+        -0.1134,
+        0.0049
+      ],
+      "auroc": [
+        -0.0344,
+        0.0006
+      ]
+    },
+    "Last words (manual transcript)": {
+      "wait_seconds": [
+        -0.1708,
+        -0.0372
+      ],
+      "auroc": [
+        0.1461,
+        0.2202
+      ]
+    }
+  }
+}

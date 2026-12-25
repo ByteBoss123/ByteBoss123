@@ -1,0 +1,128 @@
+{
+ "prosody only": {
+  "auroc": 0.6261,
+  "saved@0.05": -0.003,
+  "saved@0.1": 0.038,
+  "saved@0.2": 0.049,
+  "mean": 0.028
+ },
+ "history only": {
+  "auroc": 0.6806,
+  "saved@0.05": 0.108,
+  "saved@0.1": 0.144,
+  "saved@0.2": 0.098,
+  "mean": 0.1165
+ },
+ "prosody+history": {
+  "auroc": 0.6984,
+  "saved@0.05": 0.078,
+  "saved@0.1": 0.158,
+  "saved@0.2": 0.12,
+  "mean": 0.1189
+ },
+ "layer 4 linear": {
+  "auroc": 0.7664,
+  "saved@0.05": 0.086,
+  "saved@0.1": 0.118,
+  "saved@0.2": 0.191,
+  "mean": 0.1313
+ },
+ "layer 6 linear": {
+  "auroc": 0.7822,
+  "saved@0.05": 0.089,
+  "saved@0.1": 0.181,
+  "saved@0.2": 0.223,
+  "mean": 0.1644
+ },
+ "layer 8 linear": {
+  "auroc": 0.7913,
+  "saved@0.05": 0.164,
+  "saved@0.1": 0.202,
+  "saved@0.2": 0.247,
+  "mean": 0.2046
+ },
+ "layer 10 linear": {
+  "auroc": 0.7955,
+  "saved@0.05": 0.185,
+  "saved@0.1": 0.222,
+  "saved@0.2": 0.267,
+  "mean": 0.2247
+ },
+ "layer 12 linear": {
+  "auroc": 0.7919,
+  "saved@0.05": 0.134,
+  "saved@0.1": 0.204,
+  "saved@0.2": 0.238,
+  "mean": 0.1922
+ },
+ "layers [10] + extras, hidden=0": {
+  "auroc": 0.8005,
+  "saved@0.05": 0.171,
+  "saved@0.1": 0.239,
+  "saved@0.2": 0.26,
+  "mean": 0.2236
+ },
+ "layers [10] + extras, hidden=128": {
+  "auroc": 0.7984,
+  "saved@0.05": 0.165,
+  "saved@0.1": 0.226,
+  "saved@0.2": 0.275,
+  "mean": 0.2221
+ },
+ "layers [12] + extras, hidden=0": {
+  "auroc": 0.7954,
+  "saved@0.05": 0.157,
+  "saved@0.1": 0.197,
+  "saved@0.2": 0.255,
+  "mean": 0.2029
+ },
+ "layers [12] + extras, hidden=128": {
+  "auroc": 0.7921,
+  "saved@0.05": 0.116,
+  "saved@0.1": 0.172,
+  "saved@0.2": 0.239,
+  "mean": 0.1757
+ },
+ "layers [8, 10] + extras, hidden=0": {
+  "auroc": 0.7995,
+  "saved@0.05": 0.14,
+  "saved@0.1": 0.217,
+  "saved@0.2": 0.263,
+  "mean": 0.2067
+ },
+ "layers [8, 10] + extras, hidden=128": {
+  "auroc": 0.7972,
+  "saved@0.05": 0.159,
+  "saved@0.1": 0.213,
+  "saved@0.2": 0.253,
+  "mean": 0.2085
+ },
+ "layers [10, 12] + extras, hidden=0": {
+  "auroc": 0.7964,
+  "saved@0.05": 0.16,
+  "saved@0.1": 0.195,
+  "saved@0.2": 0.266,
+  "mean": 0.2067
+ },
+ "layers [10, 12] + extras, hidden=128": {
+  "auroc": 0.7943,
+  "saved@0.05": 0.118,
+  "saved@0.1": 0.181,
+  "saved@0.2": 0.229,
+  "mean": 0.1761
+ },
+ "layers [8, 10, 12] + extras, hidden=0": {
+  "auroc": 0.7974,
+  "saved@0.05": 0.188,
+  "saved@0.1": 0.183,
+  "saved@0.2": 0.246,
+  "mean": 0.206
+ },
+ "layers [8, 10, 12] + extras, hidden=128": {
+  "auroc": 0.7932,
+  "saved@0.05": 0.113,
+  "saved@0.1": 0.19,
+  "saved@0.2": 0.237,
+  "mean": 0.1801
+ }
+}

@@ -1,0 +1,162 @@
+{
+  "Prosody features": {
+    "0.05": {
+      "interrupted": 0.0448,
+      "wait": 1.8,
+      "timer_wait_same_interruptions": 1.793,
+      "seconds_saved": -0.007,
+      "ci95": [
+        -0.007,
+        -0.006
+      ]
+    },
+    "0.1": {
+      "interrupted": 0.1001,
+      "wait": 1.428,
+      "timer_wait_same_interruptions": 1.408,
+      "seconds_saved": -0.02,
+      "ci95": [
+        -0.06,
+        0.008
+      ]
+    },
+    "0.2": {
+      "interrupted": 0.2192,
+      "wait": 0.975,
+      "timer_wait_same_interruptions": 0.992,
+      "seconds_saved": 0.017,
+      "ci95": [
+        -0.027,
+        0.025
+      ]
+    }
+  },
+  "Smart Turn v3.2": {
+    "0.05": {
+      "interrupted": 0.0448,
+      "wait": 1.8,
+      "timer_wait_same_interruptions": 1.793,
+      "seconds_saved": -0.007,
+      "ci95": [
+        -0.007,
+        -0.006
+      ]
+    },
+    "0.1": {
+      "interrupted": 0.1001,
+      "wait": 1.417,
+      "timer_wait_same_interruptions": 1.408,
+      "seconds_saved": -0.009,
+      "ci95": [
+        -0.054,
+        0.021
+      ]
+    },
+    "0.2": {
+      "interrupted": 0.2144,
+      "wait": 0.973,
+      "timer_wait_same_interruptions": 0.992,
+      "seconds_saved": 0.019,
+      "ci95": [
+        -0.006,
+        0.027
+      ]
+    }
+  },
+  "Whisper-tiny, frozen": {
+    "0.05": {
+      "interrupted": 0.0448,
+      "wait": 1.8,
+      "timer_wait_same_interruptions": 1.793,
+      "seconds_saved": -0.007,
+      "ci95": [
+        -0.007,
+        -0.006
+      ]
+    },
+    "0.1": {
+      "interrupted": 0.1001,
+      "wait": 1.354,
+      "timer_wait_same_interruptions": 1.408,
+      "seconds_saved": 0.054,
+      "ci95": [
+        -0.027,
+        0.125
+      ]
+    },
+    "0.2": {
+      "interrupted": 0.2297,
+      "wait": 0.796,
+      "timer_wait_same_interruptions": 0.96,
+      "seconds_saved": 0.164,
+      "ci95": [
+        0.053,
+        0.225
+      ]
+    }
+  },
+  "Last words (manual transcript)": {
+    "0.05": {
+      "interrupted": 0.0448,
+      "wait": 1.8,
+      "timer_wait_same_interruptions": 1.793,
+      "seconds_saved": -0.007,
+      "ci95": [
+        -0.007,
+        -0.006
+      ]
+    },
+    "0.1": {
+      "interrupted": 0.0959,
+      "wait": 1.408,
+      "timer_wait_same_interruptions": 1.411,
+      "seconds_saved": 0.003,
+      "ci95": [
+        -0.025,
+        0.048
+      ]
+    },
+    "0.2": {
+      "interrupted": 0.2202,
+      "wait": 0.966,
+      "timer_wait_same_interruptions": 0.992,
+      "seconds_saved": 0.026,
+      "ci95": [
+        -0.036,
+        0.038
+      ]
+    }
+  },
+  "Whisper-tiny, fine-tuned": {
+    "0.05": {
+      "interrupted": 0.0448,
+      "wait": 1.8,
+      "timer_wait_same_interruptions": 1.793,
+      "seconds_saved": -0.007,
+      "ci95": [
+        -0.007,
+        -0.006
+      ]
+    },
+    "0.1": {
+      "interrupted": 0.1101,
+      "wait": 1.296,
+      "timer_wait_same_interruptions": 1.376,
+      "seconds_saved": 0.08,
+      "ci95": [
+        -0.056,
+        0.157
+      ]
+    },
+    "0.2": {
+      "interrupted": 0.235,
+      "wait": 0.785,
+      "timer_wait_same_interruptions": 0.928,
+      "seconds_saved": 0.143,
+      "ci95": [
+        0.034,
+        0.246
+      ]
+    }
+  }
+}
