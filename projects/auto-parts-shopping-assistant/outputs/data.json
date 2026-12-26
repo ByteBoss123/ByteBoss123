@@ -1,0 +1,15 @@
+{
+ "queries": 651,
+ "judged_pairs": 11729,
+ "products": 9694,
+ "split": {
+  "test": 175,
+  "train": 476
+ },
+ "labels": {
+  "E": 8508,
+  "S": 1837,
+  "I": 986,
+  "C": 398
+ }
+}

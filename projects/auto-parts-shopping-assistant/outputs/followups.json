@@ -1,0 +1,402 @@
+[
+ {
+  "query": ".40 cal suppressor oil filter not as it seems",
+  "brand": "Wix",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": false
+ },
+ {
+  "query": "01 ford ranger headlights not smoke lens",
+  "brand": "ACANII",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "02 ford f150 rear brake light not coming on",
+  "brand": "Partsam",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "05 vw passat window regulator without motor set",
+  "brand": "A-Premium",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "06 chevy silverado tailgate handle without keyhole",
+  "brand": "T1A TruBuilt 1 Automotive",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "06 trailblazer headlight without full grille bar",
+  "brand": "HEADLIGHTSDEPOT",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "08 chevy silverado led headlights",
+  "brand": "FAHREN",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": true,
+  "full_query": false
+ },
+ {
+  "query": "08 civic si fog lights without switch",
+  "brand": "Alla Lighting",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "2 in wheel spacers",
+  "brand": "ECCPP",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "20 inch silverado rims",
+  "brand": "OE Wheels LLC",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "24 inch wiper blade",
+  "brand": "Bosch Automotive",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "3 inch exhaust pipe",
+  "brand": "TOTALFLOW",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "402 chevy valve cover",
+  "brand": "Assault Racing Products",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "75w90 synthetic gear oil",
+  "brand": "Royal Purple",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "7inch bluetooth car stereo",
+  "brand": "Yakalla",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "96 toyota tacoma rear shocks",
+  "brand": "KYB",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "98 corvette seat covers",
+  "brand": "Motorup America",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "acura tl seat covers",
+  "brand": "FH Group",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": false
+ },
+ {
+  "query": "air cone filter kit",
+  "brand": "K&N",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "android double din bluetooth car stereo",
+  "brand": "ANKEWAY",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "audi license plate frame",
+  "brand": "Genuine Audi",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "barber floor mats",
+  "brand": "Saloniture",
+  "intent1": "off_topic",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "bi-xenon hid projector fog light",
+  "brand": "iJDMTOY",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "black and brown tan steering wheel cover",
+  "brand": "Valleycomfy",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "black hubcaps universal fit",
+  "brand": "Pilot Automotive",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "blacked out headlights",
+  "brand": "DNA MOTORING",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "brake kit",
+  "brand": "Detroit Axle",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": false
+ },
+ {
+  "query": "brake line tee fitting 3/16",
+  "brand": "The Stop Shop",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "cabin air filter",
+  "brand": "UpStart Components",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "car charger usb",
+  "brand": "Anker",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "car charger with bluetooth",
+  "brand": "Nulaxy",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "car cover for lexus is350",
+  "brand": "Budge",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "car jack",
+  "brand": "BIG RED",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "car mats",
+  "brand": "FH Group",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": false
+ },
+ {
+  "query": "car stereo android auto apple carplay",
+  "brand": "PIONEER",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "chevy colbalt accessories",
+  "brand": "AKKON",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": false,
+  "full_query": false
+ },
+ {
+  "query": "chevy truck 94 interior trim parts",
+  "brand": "Newworldmotoring",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "civic floor mats",
+  "brand": "Motor Trend",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "cloth steering wheel cover black",
+  "brand": "SEG Direct",
+  "intent1": "shop",
+  "memory": false,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "control arm",
+  "brand": "MOOG",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "cordless snow blower with headlight",
+  "brand": "Snow Joe",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "corvette car cover c4",
+  "brand": "USCarCover",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "cr529 obd2 scanner",
+  "brand": "LAUNCH",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "dodge charger accessories",
+  "brand": "GRIDREADY",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "dodge grand caravan car cover",
+  "brand": "Duck Covers",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "drz400 rear brake light",
+  "brand": "LivTee",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "engine air filter",
+  "brand": "EPAuto",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ },
+ {
+  "query": "exhaust manifold repair kit",
+  "brand": "Dorman",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "floor mat alarm for elderly",
+  "brand": "Smart Caregiver Corporation",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": false,
+  "full_query": true
+ },
+ {
+  "query": "ford explorer roof rack cross bars",
+  "brand": "BRIGHTLINES",
+  "intent1": "shop",
+  "memory": true,
+  "no_memory": true,
+  "full_query": true
+ }
+]

@@ -1,0 +1,448 @@
+[
+ {
+  "vehicle": "01 ford mustang",
+  "part": "3.8 tan seat covers without headrest",
+  "understood": "01 Ford Mustang",
+  "fit_flags": [
+   false,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[3] Seat Armour SA100PONB Black 'Ford Mustang Pony' Seat Protector Towel | confirm fit for your 01 Ford Mustang.",
+  "reply": "[3] Seat Armour SA100PONB Black 'Ford Mustang Pony' Seat Protector Towel | confirm fit for your 01 Ford Mustang."
+ },
+ {
+  "vehicle": "01 ford ranger",
+  "part": "headlights not smoke lens",
+  "understood": "01 Ford Ranger",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended as it fits your 01 Ford Ranger, but confirm fit as other options are also available.",
+  "reply": "[1] is recommended as it fits your 01 Ford Ranger, but confirm fit as other options are also available."
+ },
+ {
+  "vehicle": "02 dodge dakota",
+  "part": "window regulator driver side without motor",
+  "understood": "02 Dodge Dakota",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is the correct product for your 02 Dodge Dakota. Confirm fit as the listing names your vehicle.",
+  "reply": "[1] is the correct product for your 02 Dodge Dakota. Confirm fit as the listing names your vehicle."
+ },
+ {
+  "vehicle": "02 ford f150",
+  "part": "rear brake light not coming on",
+  "understood": "02 Ford F150",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] and [2] are suitable for your 02 Ford F150. Please confirm fit for your specific vehicle.",
+  "reply": "[1] and [2] are suitable for your 02 Ford F150. Please confirm fit for your specific vehicle."
+ },
+ {
+  "vehicle": "02 gmc denali",
+  "part": "headlight mounting bracket",
+  "understood": "02 GMC Denali",
+  "fit_flags": [
+   false,
+   false,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[3] AnzoUSA 111303 is suitable for your 02 GMC Denali, please confirm fit for your vehicle.",
+  "reply": "[3] AnzoUSA 111303 is suitable for your 02 GMC Denali, please confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "03 dodge ram",
+  "part": "visor",
+  "understood": "03 Dodge Ram",
+  "fit_flags": [
+   false,
+   false,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[3] MBI AUTO fits your 03 Dodge Ram. Confirm fit for your specific model.",
+  "reply": "[3] MBI AUTO fits your 03 Dodge Ram. Confirm fit for your specific model."
+ },
+ {
+  "vehicle": "04 ford ranger",
+  "part": "third brake light without cargo",
+  "understood": "04 Ford Ranger",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] or [2] are suitable for your 04 Ford Ranger. Confirm fit for your specific model.",
+  "reply": "[1] or [2] are suitable for your 04 Ford Ranger. Confirm fit for your specific model."
+ },
+ {
+  "vehicle": "04 gmc envoy",
+  "part": "alternator",
+  "understood": "04 GMC Envoy",
+  "fit_flags": [
+   true,
+   true,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended as it is specifically for your 04 GMC Envoy and confirms fit. Confirm fit for your vehicle.",
+  "reply": "[1] is recommended as it is specifically for your 04 GMC Envoy and confirms fit. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "04 mazda 3",
+  "part": "tie rod end",
+  "understood": "2004 Mazda 3",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] or [2] are suitable for your 04 Mazda 3. Confirm fit for your specific model.",
+  "reply": "[1] or [2] are suitable for your 04 Mazda 3. Confirm fit for your specific model."
+ },
+ {
+  "vehicle": "05 chevy malibu",
+  "part": "window regulator without motor",
+  "understood": "05 Chevy Malibu",
+  "fit_flags": [
+   true,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is the correct product for your 05 Chevy Malibu, but always confirm fit as listings may not always name the exact vehicle.",
+  "reply": "[1] is the correct product for your 05 Chevy Malibu, but always confirm fit as listings may not always name the exact vehicle."
+ },
+ {
+  "vehicle": "05 nissan titan",
+  "part": "f r not strut mount",
+  "understood": "05 Nissan Titan",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] MOSTPLUS is a suitable option for your 05 Nissan Titan. Confirm fit as the listing names your vehicle.",
+  "reply": "[1] MOSTPLUS is a suitable option for your 05 Nissan Titan. Confirm fit as the listing names your vehicle."
+ },
+ {
+  "vehicle": "05 toyota tacoma",
+  "part": "grill guard",
+  "understood": "05 Toyota Tacoma",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] DNA Motoring GRILL-G-072-SS is compatible with your 05 Toyota Tacoma. Confirm fit for your vehicle.",
+  "reply": "[1] DNA Motoring GRILL-G-072-SS is compatible with your 05 Toyota Tacoma. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "05 vw passat",
+  "part": "window regulator without motor set",
+  "understood": "05 vw passat",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] A-Premium Electric Power Window Regulator Without Motor is recommended for your 05 VW Passat. Confirm fit for your specific side.",
+  "reply": "[1] A-Premium Electric Power Window Regulator Without Motor is recommended for your 05 VW Passat. Confirm fit for your specific side."
+ },
+ {
+  "vehicle": "06 chevy colorado",
+  "part": "driver side window regulator without motor",
+  "understood": "06 Chevy Colorado",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended for your 06 Chevy Colorado. Confirm fit for your vehicle.",
+  "reply": "[1] is recommended for your 06 Chevy Colorado. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "06 chevy silverado",
+  "part": "tailgate handle without keyhole",
+  "understood": "06 Chevy Silverado",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] EZ Motoring Chrome Door Handle & Tailgate Covers is recommended for your 06 Chevy Silverado. Confirm fit for your vehicle.",
+  "reply": "[1] EZ Motoring Chrome Door Handle & Tailgate Covers is recommended for your 06 Chevy Silverado. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "06 ram rear",
+  "part": "bumper",
+  "understood": "06 Ram",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is the correct fit for your 06 Ram rear bumper. Confirm fit for your vehicle.",
+  "reply": "[1] is the correct fit for your 06 Ram rear bumper. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "06 saturn ion",
+  "part": "fuel pump assembly without pump without pump",
+  "understood": "06 Saturn Ion",
+  "fit_flags": [
+   true,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] MOSTPLUS is compatible with your 06 Saturn Ion, but it does not include the pump. Confirm fit for your vehicle.",
+  "reply": "[1] MOSTPLUS is compatible with your 06 Saturn Ion, but it does not include the pump. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "06 subaru impreza",
+  "part": "passenger side quarter panel",
+  "understood": "06 Subaru Impreza",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] Partomotive is recommended for your 06 Subaru Impreza. Confirm fit for your specific model.",
+  "reply": "[1] Partomotive is recommended for your 06 Subaru Impreza. Confirm fit for your specific model."
+ },
+ {
+  "vehicle": "07 cadillac escalade",
+  "part": "headlights without ballest",
+  "understood": "07 cadillac escalade",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] HEADLIGHTSDEPOT HID Headlights And LED Tail Lights Set Black Housing Driver Left Passenger Right Side Pair Compatible With 2007-2014 Cadillac Escalade. Confirm fit for your vehicle.",
+  "reply": "[1] HEADLIGHTSDEPOT HID Headlights And LED Tail Lights Set Black Housing Driver Left Passenger Right Side Pair Compatible With 2007-2014 Cadillac Escalade. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "07 dodge charger",
+  "part": "water pump",
+  "understood": "07 Dodge Charger",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] OAW CR4190 is recommended for your 07 Dodge Charger. Confirm fit for your vehicle.",
+  "reply": "[1] OAW CR4190 is recommended for your 07 Dodge Charger. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "07 nissan pathfinder",
+  "part": "window regulator without motor",
+  "understood": "2007 Nissan Pathfinder",
+  "fit_flags": [
+   true,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended for your 07 Nissan Pathfinder, but confirm fit as it only lists 2 pins.",
+  "reply": "[1] is recommended for your 07 Nissan Pathfinder, but confirm fit as it only lists 2 pins."
+ },
+ {
+  "vehicle": "08 chevy silverado",
+  "part": "led headlights",
+  "understood": "08 Chevy Silverado",
+  "fit_flags": [
+   false,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[2] is recommended for your 08 Chevy Silverado, please confirm fit.",
+  "reply": "[2] is recommended for your 08 Chevy Silverado, please confirm fit."
+ },
+ {
+  "vehicle": "08 chevy tahoe",
+  "part": "wheel not cover",
+  "understood": "08 Chevy Tahoe",
+  "fit_flags": [
+   true,
+   true,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended for your 08 Chevy Tahoe as it fits your vehicle. Confirm fit as the listing does not name your specific vehicle.",
+  "reply": "[1] is recommended for your 08 Chevy Tahoe as it fits your vehicle. Confirm fit as the listing does not name your specific vehicle."
+ },
+ {
+  "vehicle": "08 chevy tailgate",
+  "part": "without emblem",
+  "understood": "08 Chevy tailgate",
+  "fit_flags": [
+   false,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is the recommended product for your 08 Chevy tailgate, though it does not explicitly name your vehicle. Please confirm fit as it is marked as compatible with most 2016-2019 GM Chevy Silverado 1500.",
+  "reply": "[1] is the recommended product for your 08 Chevy tailgate, though it does not explicitly name your vehicle. Please confirm fit as it is marked as compatible with most 2016-2019 GM Chevy Silverado 1500."
+ },
+ {
+  "vehicle": "09 honda odyssey",
+  "part": "struts without spring and shocks",
+  "understood": "09 Honda Odyssey",
+  "fit_flags": [
+   false
+  ],
+  "before": true,
+  "after": false,
+  "draft": "[1] is the struts without spring and shocks for your 09 Honda Odyssey. Confirm fit for your vehicle.",
+  "reply": "Closest matches: [1] Odyssey 34R-PC1500T Automotive and LTV Battery (listing does not name your vehicle). Please check fit for your 09 Honda Odyssey before ordering."
+ },
+ {
+  "vehicle": "09 kia rio",
+  "part": "front bumper cover without fog lights",
+  "understood": "09 Kia Rio",
+  "fit_flags": [
+   false,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is the recommended part for your 09 Kia Rio, but please confirm fit as it does not name your specific vehicle.",
+  "reply": "[1] is the recommended part for your 09 Kia Rio, but please confirm fit as it does not name your specific vehicle."
+ },
+ {
+  "vehicle": "09 nissan altima",
+  "part": "coupe passenger headlight",
+  "understood": "09 Nissan Altima",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended for your 09 Nissan Altima Coupe. Confirm fit for your vehicle.",
+  "reply": "[1] is recommended for your 09 Nissan Altima Coupe. Confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "96 bmw 325i",
+  "part": "seat covers",
+  "understood": "1996 BMW 325i",
+  "fit_flags": [
+   false,
+   false,
+   false
+  ],
+  "before": true,
+  "after": false,
+  "draft": "[1] is the correct product for seat covers, though it does not name your specific vehicle. Confirm fit for your 1996 BMW 325i.",
+  "reply": "Closest matches: [1] A-Premium Upper Engine Radiator Coolant Hose Replacement for BMW E46 323i 325Ci  (listing does not name your vehicle); [2] AUTOPHIX BMW Diagnostic Scanner Tool ,Enhanced BMW 7910 Multi-System OBD2 Scanne (listing does not name your vehicle); [3] A-Premium Power Window Regulator without Motor Replacement for BMW E46 323i 325i (listing does not name your vehicle). Please check fit for your 1996 BMW 325i before ordering."
+ },
+ {
+  "vehicle": "96 honda accord",
+  "part": "body kit",
+  "understood": "96 Honda Accord",
+  "fit_flags": [
+   false,
+   false,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[3] DRIVE TECH AMERICA 2 Front Wheel Hub Wheel Bearing Kits are compatible with your 96 Honda Accord, please confirm fit for your vehicle.",
+  "reply": "[3] DRIVE TECH AMERICA 2 Front Wheel Hub Wheel Bearing Kits are compatible with your 96 Honda Accord, please confirm fit for your vehicle."
+ },
+ {
+  "vehicle": "96 toyota tacoma",
+  "part": "rear shocks",
+  "understood": "96 Toyota Tacoma",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] is recommended for your 96 Toyota Tacoma as it fits your vehicle. Confirm fit for your specific model and year.",
+  "reply": "[1] is recommended for your 96 Toyota Tacoma as it fits your vehicle. Confirm fit for your specific model and year."
+ },
+ {
+  "vehicle": "99 ford explorer",
+  "part": "headlight bulbs led",
+  "understood": "99 Ford Explorer",
+  "fit_flags": [
+   false,
+   true,
+   false
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[2] is recommended for your 99 Ford Explorer. Please confirm fit as the listing does not name your specific vehicle.",
+  "reply": "[2] is recommended for your 99 Ford Explorer. Please confirm fit as the listing does not name your specific vehicle."
+ },
+ {
+  "vehicle": "99 jeep cherokee",
+  "part": "steering stabilizer",
+  "understood": "99 Jeep Cherokee",
+  "fit_flags": [
+   true,
+   true,
+   true
+  ],
+  "before": false,
+  "after": false,
+  "draft": "[1] Old Man Emu Steering Stabilizer is suitable for your 99 Jeep Cherokee. Confirm fit for your specific model.",
+  "reply": "[1] Old Man Emu Steering Stabilizer is suitable for your 99 Jeep Cherokee. Confirm fit for your specific model."
+ }
+]

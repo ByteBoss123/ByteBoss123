@@ -1,0 +1,7 @@
+dl/
+data/*.parquet
+__pycache__/
+.pytest_cache/
+*.log
+usage.json
+opensearch/
