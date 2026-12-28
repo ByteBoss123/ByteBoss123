@@ -29,8 +29,8 @@ These are project evaluation results, not production metrics. Each repository co
 
 ## Experience
 
-- **Data Engineer, Pearmund Cellars** (Jan 2026 – Sep 2026): Modeled 3M+ point-of-sale, inventory and harvest records in PostgreSQL, cut the nightly ETL from 80 to 44 minutes, and built three Tableau KPI dashboards.
-- **Machine Learning Engineer Co-Op, CEC TechConnect DC** (Feb 2026 – Apr 2026): Built a LangChain assistant that cut property lookups from about 8 minutes to under 1, a PyTorch image-screening pipeline (91% precision at 82% recall), and an Apache Beam pipeline over 7 sources.
+- **Data Engineer, Pearmund Cellars (Capstone)** (Jan 2026 – Sep 2026): Modeled 3M+ point-of-sale, inventory and harvest records in PostgreSQL, cut the nightly ETL from 80 to 44 minutes, and built three Tableau KPI dashboards.
+- **Machine Learning Engineer Co-Op, CEC TechConnect DC** (Feb 2026 – Apr 2026): Built a LangChain assistant that matched trusted records on 147 of 150 fields (98%), a PyTorch image-screening model (91% precision and 82% recall on the good-condition class), and an Apache Beam pipeline over 7 sources.
 - **Data Science Intern, Smart Mieten Tech** (Apr 2023 – Apr 2024): Built an XGBoost fraud model on 300K+ pharmacy claims that cut false positives 20%, and a churn model (0.91 ROC-AUC against a 0.78 baseline) whose outreach raised 90-day retention 3.2 points in a 10,000-customer A/B test.
 - **Data Analyst Intern, Pantechelearning** (Dec 2021 – Jan 2023): Raised dropout-prediction precision from 50% to 64% across 5,000+ learners and automated SQL data-quality checks behind six Tableau dashboards.
 
