@@ -25,6 +25,7 @@ These are project evaluation results, not production metrics. Each repository co
 - **Applied AI and NLP:** [Customer message routing](https://github.com/ByteBoss123/AI-Powered-Customer-Servicing-Pipeline-AWS-ECS-Fargate-) · [Auto parts shopping assistant (LangGraph)](projects/auto-parts-shopping-assistant) · [Agent trajectory evaluation](https://github.com/ByteBoss123/agent-trajectory-quality-eval) · [Turn-taking prediction](projects/turn-taking-prediction)
 - **Risk and fraud:** [Fair-lending credit risk](https://github.com/ByteBoss123/CreditDesert-Fairness-Gated-Credit-Risk-Modeling-Adverse-Impact-Auditing-System) · [Subprime auto charge-offs](https://github.com/ByteBoss123/Subprime-Auto-Loan-Charge-Off-Risk) · [Windows threat detection](https://github.com/ByteBoss123/process-lineage-threat-detection)
 - **Experimentation and forecasting:** [abstats (A/B testing package)](https://github.com/ByteBoss123/abstats) · [Driver incentive pricing](https://github.com/ByteBoss123/driver-pricing-marketplace) · [Restaurant demand forecasting](https://github.com/ByteBoss123/restaurant-demand-ai) · [Loan process mining](https://github.com/ByteBoss123/bankops-process-intelligence)
+- **Life sciences:** [Bioassay selectivity and dose-response curve fitting](projects/bioassay-analytics)
 - **GPU computing:** [CUDA C++ quant risk engine](https://github.com/ByteBoss123/gpu-quant-risk-engine)
 
 ## Experience
