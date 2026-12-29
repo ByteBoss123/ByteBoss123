@@ -1,5 +1,12 @@
 # Building the compound selectivity dashboard in Spotfire
 
+`bioassay-selectivity-dashboard.dxp` in this folder is the built analysis
+(Spotfire Industry Pro 15.2.0). It has two pages: a selectivity landscape and a
+compound-by-target affinity heat map with censored results filtered out
+(9,125 of 30,056 rows kept). Open it against the CSVs in `../results/` and
+`activity_long.csv`, which the data-prep script regenerates.
+
+
 These five CSVs are the analysis outputs of the bioassay knowledge graph project,
 shaped for direct import. Nothing here needs Python once loaded.
 
