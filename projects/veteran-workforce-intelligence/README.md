@@ -30,6 +30,7 @@ hold up.
 | Earnings gap, industry representation, geography, VA disability | `src/analyze2.py` |
 | Validate the weighting against Census's own published table | `src/validate.py` |
 | Charts | `src/plots.py` |
+| Talent pipeline and turnover by sector, from BLS JOLTS | `src/pipeline_jolts.py`, `src/pipeline_plots.py` |
 
 Every rate carries a standard error computed from the 80 ACS replicate weights using
 successive difference replication, `SE = sqrt((4/80) · Σ(X_r − X)²)`. Weighted sums are done
@@ -130,6 +131,41 @@ holds up almost unchanged through a 60% rating — 78.4% at 0%, 80.1% at 10–20
 So a rating by itself says little about availability for work; the drop is concentrated at the
 top of the scale.
 
+### 6. Talent pipeline: where veterans are actually movable
+
+Density alone does not make a hiring pool. Joining the representation index above to **BLS JOLTS**
+(national, seasonally adjusted, 12 months to October 2026) shows how much each sector's workforce
+moves:
+
+| Sector | Veteran index | Job openings rate | Hires rate | Quits rate | Openings per hire |
+|---|---|---|---|---|---|
+| Government | 3.00× | 3.19% | 1.38% | **0.77%** | 2.40 |
+| Transport, warehousing, utilities | 1.78× | 4.28% | 4.10% | **2.21%** | 1.09 |
+| Manufacturing | 1.32× | 3.78% | 2.38% | 1.43% | 1.64 |
+| Information | 0.94× | 3.05% | 2.89% | 1.27% | 1.08 |
+| Health care and social assistance | 0.70× | 5.62% | 2.85% | 1.92% | 2.07 |
+
+![veteran density vs mobility](reports/veteran_density_vs_mobility.png)
+
+**The two most veteran-dense sectors sit at opposite ends of mobility.** Government holds three
+times its share of veterans and loses 0.77% of staff a month to quits — the lowest rate of any
+sector here. Transport, warehousing and utilities holds 1.78× and loses 2.21% a month, nearly
+three times as fast. A recruiter reading density alone would target government; the people who
+are actually available are in transport and utilities.
+
+**Information is a buyer's market and a layoff market.** At 1.08 job openings per hire it is among
+the easiest sectors to hire into — against 2.59 in finance and 2.40 in government. But quits are
+only **39% of all separations**, the lowest share of the thirteen sectors: most people leaving
+Information are not choosing to.
+
+![quits share](reports/quits_share.png)
+
+**What this does not show.** JOLTS is industry-level and carries no veteran flag, so the veteran
+index and the turnover rates come from different surveys and are joined by sector, not by person.
+It says where veterans are concentrated and, separately, how much those sectors churn — not that
+veterans themselves quit at those rates. A real sourcing plan would need employer-level applicant
+data, which is not public.
+
 ## Honest limitations
 
 - **ACS is a survey, not a register.** Veteran status is self-reported. Every figure carries
@@ -148,6 +184,9 @@ top of the scale.
   would go to PUMA or commuting zone.
 - `WKWN` and `WKHP` define full-time year-round; people with positive earnings but no recorded
   hours are excluded, which drops some self-employed workers.
+- **The JOLTS join is by sector, not by person.** ACS sectors and JOLTS industries do not map
+  one to one; utilities and transportation are a single JOLTS industry and are blended by
+  employment weight on the ACS side. Agriculture has no JOLTS counterpart and is dropped.
 
 ## Running it
 
@@ -165,4 +204,5 @@ python src/plots.py
 
 - [ACS 2023 1-Year PUMS person file](https://www2.census.gov/programs-surveys/acs/data/pums/2023/1-Year/), US Census Bureau (public domain)
 - [ACS 2023 1-Year PUMS data dictionary](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2023.csv)
+- [BLS JOLTS time series](https://download.bls.gov/pub/time.series/jt/), national seasonally adjusted, hires, quits, layoffs and job openings by industry
 - [ACS 2023 1-Year summary table B21001](https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/), used for validation only

@@ -1,0 +1,152 @@
+{
+  "source": "BLS JOLTS, national, seasonally adjusted",
+  "window": "2025-11-01 to 2026-10-01",
+  "latest_month": "2026-10-01",
+  "note": "Rates are monthly, as a percent of employment. openings_per_hire = average job openings / average hires.",
+  "veteran_representation_index": "from the ACS 2023 PUMS analysis in projects/veteran-workforce-intelligence; UTL+TRN is the employment-weighted blend of utilities and transportation",
+  "industries": [
+    {
+      "industry_text": "Government",
+      "acs_sector": "ADM",
+      "veteran_representation_index": 3.005,
+      "openings_rate": 3.192,
+      "hires_rate": 1.375,
+      "quits_rate": 0.767,
+      "layoffs_rate": 0.342,
+      "openings_per_hire": 2.404,
+      "quits_share_of_separations": 0.548
+    },
+    {
+      "industry_text": "Transportation, warehousing, and utilities",
+      "acs_sector": "UTL+TRN",
+      "veteran_representation_index": 1.78,
+      "openings_rate": 4.283,
+      "hires_rate": 4.1,
+      "quits_rate": 2.208,
+      "layoffs_rate": 1.675,
+      "openings_per_hire": 1.094,
+      "quits_share_of_separations": 0.545
+    },
+    {
+      "industry_text": "Manufacturing",
+      "acs_sector": "MFG",
+      "veteran_representation_index": 1.316,
+      "openings_rate": 3.775,
+      "hires_rate": 2.375,
+      "quits_rate": 1.433,
+      "layoffs_rate": 0.767,
+      "openings_per_hire": 1.645,
+      "quits_share_of_separations": 0.608
+    },
+    {
+      "industry_text": "Construction",
+      "acs_sector": "CON",
+      "veteran_representation_index": 1.137,
+      "openings_rate": 3.1,
+      "hires_rate": 3.958,
+      "quits_rate": 1.783,
+      "layoffs_rate": 1.825,
+      "openings_per_hire": 0.805,
+      "quits_share_of_separations": 0.467
+    },
+    {
+      "industry_text": "Professional and business services",
+      "acs_sector": "PRF",
+      "veteran_representation_index": 1.065,
+      "openings_rate": 5.408,
+      "hires_rate": 4.4,
+      "quits_rate": 2.042,
+      "layoffs_rate": 2.025,
+      "openings_per_hire": 1.292,
+      "quits_share_of_separations": 0.47
+    },
+    {
+      "industry_text": "Wholesale trade",
+      "acs_sector": "WHL",
+      "veteran_representation_index": 1.033,
+      "openings_rate": 3.05,
+      "hires_rate": 2.467,
+      "quits_rate": 1.55,
+      "layoffs_rate": 0.792,
+      "openings_per_hire": 1.265,
+      "quits_share_of_separations": 0.635
+    },
+    {
+      "industry_text": "Information",
+      "acs_sector": "INF",
+      "veteran_representation_index": 0.939,
+      "openings_rate": 3.05,
+      "hires_rate": 2.892,
+      "quits_rate": 1.267,
+      "layoffs_rate": 1.8,
+      "openings_per_hire": 1.079,
+      "quits_share_of_separations": 0.391
+    },
+    {
+      "industry_text": "Retail trade",
+      "acs_sector": "RET",
+      "veteran_representation_index": 0.734,
+      "openings_rate": 4.275,
+      "hires_rate": 4.083,
+      "quits_rate": 2.933,
+      "layoffs_rate": 0.925,
+      "openings_per_hire": 1.095,
+      "quits_share_of_separations": 0.717
+    },
+    {
+      "industry_text": "Finance and insurance",
+      "acs_sector": "FIN",
+      "veteran_representation_index": 0.732,
+      "openings_rate": 4.442,
+      "hires_rate": 1.792,
+      "quits_rate": 1.083,
+      "layoffs_rate": 0.517,
+      "openings_per_hire": 2.592,
+      "quits_share_of_separations": 0.573
+    },
+    {
+      "industry_text": "Other services",
+      "acs_sector": "SRV",
+      "veteran_representation_index": 0.732,
+      "openings_rate": 4.483,
+      "hires_rate": 3.558,
+      "quits_rate": 2.358,
+      "layoffs_rate": 0.958,
+      "openings_per_hire": 1.312,
+      "quits_share_of_separations": 0.682
+    },
+    {
+      "industry_text": "Health care and social assistance",
+      "acs_sector": "MED",
+      "veteran_representation_index": 0.697,
+      "openings_rate": 5.617,
+      "hires_rate": 2.85,
+      "quits_rate": 1.917,
+      "layoffs_rate": 0.65,
+      "openings_per_hire": 2.073,
+      "quits_share_of_separations": 0.701
+    },
+    {
+      "industry_text": "Private educational services",
+      "acs_sector": "EDU",
+      "veteran_representation_index": 0.603,
+      "openings_rate": 2.95,
+      "hires_rate": 2.325,
+      "quits_rate": 1.325,
+      "layoffs_rate": 0.808,
+      "openings_per_hire": 1.309,
+      "quits_share_of_separations": 0.587
+    },
+    {
+      "industry_text": "Leisure and hospitality",
+      "acs_sector": "ENT",
+      "veteran_representation_index": 0.502,
+      "openings_rate": 4.85,
+      "hires_rate": 5.725,
+      "quits_rate": 4.0,
+      "layoffs_rate": 1.517,
+      "openings_per_hire": 0.896,
+      "quits_share_of_separations": 0.707
+    }
+  ]
+}
