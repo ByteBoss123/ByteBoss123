@@ -26,6 +26,7 @@ These are project evaluation results, not production metrics. Each repository co
 - **Risk and fraud:** [Fair-lending credit risk](https://github.com/ByteBoss123/CreditDesert-Fairness-Gated-Credit-Risk-Modeling-Adverse-Impact-Auditing-System) · [Subprime auto charge-offs](https://github.com/ByteBoss123/Subprime-Auto-Loan-Charge-Off-Risk) · [Windows threat detection](https://github.com/ByteBoss123/process-lineage-threat-detection)
 - **Experimentation and forecasting:** [abstats (A/B testing package)](https://github.com/ByteBoss123/abstats) · [Driver incentive pricing](https://github.com/ByteBoss123/driver-pricing-marketplace) · [Restaurant demand forecasting](https://github.com/ByteBoss123/restaurant-demand-ai) · [Loan process mining](https://github.com/ByteBoss123/bankops-process-intelligence)
 - **Life sciences:** [Bioassay selectivity and dose-response curve fitting](projects/bioassay-analytics)
+- **Workforce and market intelligence:** [Veteran labour market analysis on ACS microdata](projects/veteran-workforce-intelligence)
 - **GPU computing:** [CUDA C++ quant risk engine](https://github.com/ByteBoss123/gpu-quant-risk-engine)
 
 ## Experience

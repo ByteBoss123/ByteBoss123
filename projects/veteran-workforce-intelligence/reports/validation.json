@@ -1,0 +1,12 @@
+{
+  "check": "PUMS weighted totals vs published ACS 2023 1-Year table B21001 (civilian population 18+)",
+  "published_civilian_18plus": 260971464,
+  "pums_civilian_18plus": 261033970,
+  "civilian_diff_pct": 0.024,
+  "published_veterans_18plus": 15813955,
+  "published_veterans_moe": 66116,
+  "pums_veterans_18plus": 15857646,
+  "veteran_diff": 43691,
+  "veteran_diff_pct": 0.276,
+  "within_published_moe": true
+}

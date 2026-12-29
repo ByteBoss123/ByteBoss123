@@ -1,0 +1,57 @@
+{
+  "source": "ACS 2023 1-Year PUMS, national person file (psam_pusa/b)",
+  "universe": "civilian, age 18-64, not currently on active duty",
+  "veteran_definition": "MIL=2, served on active duty in the past but not now",
+  "standard_errors": "80 replicate weights, successive difference replication",
+  "unweighted_records": 1963311,
+  "unweighted_veterans": 82147,
+  "population": {
+    "veterans": 8086979,
+    "non_veterans": 193617575,
+    "veteran_share_of_working_age": 0.0401
+  },
+  "headline_rates": {
+    "veteran": {
+      "labor_force_participation": {
+        "rate": 0.7754,
+        "se": 0.0016
+      },
+      "employment_population_ratio": {
+        "rate": 0.7496,
+        "se": 0.0017
+      },
+      "unemployment_rate": {
+        "rate": 0.0333,
+        "se": 0.0009
+      }
+    },
+    "non_veteran": {
+      "labor_force_participation": {
+        "rate": 0.7834,
+        "se": 0.0004
+      },
+      "employment_population_ratio": {
+        "rate": 0.7497,
+        "se": 0.0004
+      },
+      "unemployment_rate": {
+        "rate": 0.0431,
+        "se": 0.0002
+      }
+    }
+  },
+  "age_standardised": {
+    "veteran_crude_emp_ratio": 0.7496,
+    "veteran_standardised_to_non_veteran_age_mix": 0.7642,
+    "non_veteran_crude_emp_ratio": 0.7497,
+    "veteran_share_aged_55_64": 0.3628,
+    "non_veteran_share_aged_55_64": 0.2008,
+    "robustness_excluding_18_24": {
+      "veteran_standardised": 0.7707,
+      "non_veteran_standardised": 0.771,
+      "gap_pts": -0.04,
+      "note": "The headline standardised gap leans heavily on the 18-24 band, where veterans are few (about 208,000) and the rate is imprecise. Excluding that band the veteran advantage shrinks to this."
+    },
+    "gap_pts": 1.45
+  }
+}

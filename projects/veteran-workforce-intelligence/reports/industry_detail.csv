@@ -1,0 +1,126 @@
+INDP,vet_emp,tot_emp,label,sector,vet_share,representation_index
+9590,284000.0,883900.0,ADM-National Security And International Affairs,ADM,0.3213,8.0152
+6080,25704.0,221458.0,TRN-Rail Transportation,TRN,0.1161,2.8954
+6070,77170.0,678147.0,TRN-Air Transportation,TRN,0.1138,2.8387
+3580,95375.0,860304.0,"MFG-Aircraft, Aircraft Engine, And Aircraft Parts",MFG,0.1109,2.7655
+9470,303687.0,2767531.0,"ADM-Justice, Public Order, And Safety Activities",ADM,0.1097,2.7374
+6370,68356.0,666517.0,TRN-Postal Service,TRN,0.1026,2.5584
+9570,52518.0,528308.0,ADM-Administration Of Economic Programs And Space Research And Technology,ADM,0.0994,2.4798
+7680,77560.0,824230.0,PRF-Investigation And Security Services,PRF,0.0941,2.3474
+9480,99876.0,1102339.0,ADM-Administration Of Human Resource Programs,ADM,0.0906,2.2602
+0570,60229.0,719416.0,"UTL-Electric Power Generation, Transmission And Distribution",UTL,0.0837,2.0884
+6290,66464.0,815427.0,TRN-Support Activities For Transportation,TRN,0.0815,2.0333
+6170,141820.0,1876697.0,TRN-Truck Transportation,TRN,0.0756,1.8851
+6690,24565.0,329348.0,"INF-Telecommunications, Except Wired Telecommunications Carriers",INF,0.0746,1.8606
+7290,119823.0,1619762.0,"PRF-Architectural, Engineering, And Related Services",PRF,0.074,1.8454
+9490,18446.0,252787.0,"ADM-Administration Of Environmental Quality, And Housing Programs, Urban Planning And Community Development",ADM,0.073,1.8203
+2670,20306.0,284490.0,MFG-Iron And Steel Mills And Steel Product,MFG,0.0714,1.7806
+6680,31498.0,452522.0,INF-Wired Telecommunications Carriers,INF,0.0696,1.7364
+9370,80508.0,1229885.0,ADM-Executive Offices And Legislative Bodies,ADM,0.0655,1.6329
+0670,16580.0,258146.0,"UTL-Water Supply And Irrigation Systems, And Steam And Air-Conditioning Supply",UTL,0.0642,1.6022
+9380,18500.0,299827.0,ADM-Public Finance Activities,ADM,0.0617,1.5392
+3490,21757.0,359017.0,"MFG-Electric Lighting And Electrical Equipment, And Other Electrical Component, N.E.C.",MFG,0.0606,1.5118
+2290,24115.0,401418.0,"MFG-Basic Chemical, And Other Chemical Product And Preparation Chemicals",MFG,0.0601,1.4986
+4270,18888.0,318892.0,"WHL-Machinery, Equipment, And Supplies Merchant Wholesalers",WHL,0.0592,1.4775
+7790,31439.0,535626.0,PRF-Waste Management And Remediation Services,PRF,0.0587,1.4642
+0490,19850.0,342508.0,EXT-Support Activities For Mining,EXT,0.058,1.4457
+2980,18706.0,329128.0,MFG-Miscellaneous Fabricated Metal Product,MFG,0.0568,1.4178
+8870,15464.0,278235.0,SRV-Commercial And Industrial Machinery And Equipment Repair And Maintenance,SRV,0.0556,1.3865
+7380,209886.0,3780682.0,PRF-Computer Systems Design And Related Services,PRF,0.0555,1.3849
+4691,24331.0,438737.0,"RET-Automotive Parts, Accessories, And Tire Retailers",RET,0.0555,1.3834
+2880,15997.0,290553.0,"MFG-Machine Shops; Turned Product; Screw, Nut, And Bolt",MFG,0.0551,1.3734
+6180,23732.0,436516.0,"TRN-Transit And Ground Passenger Transportation, Except Taxi And Limousine Service",TRN,0.0544,1.3562
+3291,43516.0,808324.0,"MFG-Machinery, N.E.C. Or Not Specified",MFG,0.0538,1.343
+2870,15241.0,297307.0,"MFG-Architectural And Structural Metals, And Boiler, Tank, And Shipping Container",MFG,0.0513,1.2788
+1370,16380.0,323801.0,MFG-Beverage,MFG,0.0506,1.2619
+4170,12539.0,250244.0,WHL-Professional And Commercial Equipment And Supplies Merchant Wholesalers,WHL,0.0501,1.25
+3390,33417.0,673761.0,"MFG-Semiconductor, Magnetic And Optical Media, And Other Electronic Component",MFG,0.0496,1.2373
+7390,97938.0,1981640.0,"PRF-Management, Scientific, And Technical Consulting Services",PRF,0.0494,1.2329
+3570,69852.0,1417931.0,MFG-Motor Vehicles And Motor Vehicle Equipment,MFG,0.0493,1.2289
+8770,57266.0,1215521.0,"SRV-Automotive Repair And Maintenance, Except Car Washes",SRV,0.0471,1.1753
+4871,47766.0,1018323.0,"RET-Building Material And Supplies Dealers, Except Hardware Retailers",RET,0.0469,1.1701
+4670,54554.0,1184589.0,RET-Automobile Dealers,RET,0.0461,1.1488
+0770,488662.0,10718846.0,CON-Construction (The Cleaning Of Buildings And Dwellings Is Incidental During Construction And Immediately After Construction),CON,0.0456,1.1373
+2370,15344.0,344428.0,MFG-Plastics Product,MFG,0.0445,1.1113
+7780,19109.0,430035.0,PRF-Other Administrative And Other Support Services,PRF,0.0444,1.1085
+3980,21260.0,480776.0,"MFG-Miscellaneous Manufacturing, N.E.C.",MFG,0.0442,1.1031
+6380,64190.0,1478570.0,TRN-Couriers And Messengers,TRN,0.0434,1.083
+1280,10056.0,236121.0,"MFG-Seafood And Other Miscellaneous Foods, N.E.C.",MFG,0.0426,1.0624
+3960,33183.0,779897.0,MFG-Medical Equipment And Supplies,MFG,0.0425,1.0614
+3990,20518.0,483309.0,MFG-Not Specified Manufacturing Industries,MFG,0.0425,1.059
+3875,8485.0,204729.0,MFG-Miscellaneous Wood Product,MFG,0.0414,1.0339
+1990,16223.0,398978.0,MFG-Printing And Related Support Activities,MFG,0.0407,1.0143
+7072,17471.0,436894.0,FIN-Activities Related To Real Estate,FIN,0.04,0.9976
+1180,17139.0,429391.0,MFG-Animal Slaughtering And Processing,MFG,0.0399,0.9957
+4470,28564.0,729703.0,WHL-Grocery And Related Product Merchant Wholesalers,WHL,0.0391,0.9765
+4891,9360.0,240342.0,RET-Lawn And Garden Equipment And Supplies Retailers,RET,0.0389,0.9715
+7460,32773.0,882315.0,PRF-Scientific Research And Development Services,PRF,0.0371,0.9266
+7590,27491.0,741144.0,PRF-Business Support Services,PRF,0.0371,0.9253
+3895,14151.0,388295.0,MFG-Furniture And Related Product,MFG,0.0364,0.9091
+4796,18392.0,505257.0,RET-Electronics And Appliance Retailers,RET,0.0364,0.9081
+9160,31866.0,877645.0,SRV-Religious Organizations,SRV,0.0363,0.9057
+8180,47122.0,1313983.0,MED-Other Health Care Services,MED,0.0359,0.8946
+7580,31607.0,905678.0,PRF-Employment Services,PRF,0.0349,0.8706
+6390,36424.0,1060498.0,TRN-Warehousing And Storage,TRN,0.0343,0.8568
+5276,14913.0,438137.0,"RET-Sporting Goods, And Hobby, Toy, And Game Retailers",RET,0.034,0.8491
+8191,251621.0,7410636.0,"MED-General Medical And Surgical Hospitals, And Specialty (Except Psychiatric And Substance Abuse) Hospitals",MED,0.034,0.847
+8570,13123.0,389703.0,"ENT-Museums, Historical Sites, And Similar Institutions",ENT,0.0337,0.84
+8590,63978.0,1913431.0,"ENT-Other Amusement, Gambling, And Recreation Industries",ENT,0.0334,0.8341
+6671,16534.0,497097.0,INF-Broadcasting And Content Providers,INF,0.0333,0.8297
+4771,15103.0,459327.0,RET-Furniture And Home Furnishings Retailers,RET,0.0329,0.8202
+6992,35089.0,1070258.0,"FIN-Agencies, Brokerages, And Other Insurance Related Activities",FIN,0.0328,0.8179
+7670,10467.0,331272.0,PRF-Travel Arrangements And Reservation Services,PRF,0.0316,0.7882
+6695,7457.0,237694.0,"INF-Computing Infrastructure Providers, Data Processing, Web Hosting, And Related Services",INF,0.0314,0.7826
+0180,11872.0,389509.0,AGR-Animal Production And Aquaculture,AGR,0.0305,0.7603
+7890,24279.0,799153.0,"EDU-Other Schools And Instruction, And Educational Support Services",EDU,0.0304,0.7579
+7071,54668.0,1818178.0,"FIN-Lessors Of Real Estate, And Offices Of Real Estate Agents And Brokers",FIN,0.0301,0.7501
+6190,15103.0,506510.0,TRN-Taxi And Limousine Service,TRN,0.0298,0.7438
+4973,9062.0,311027.0,RET-Convenience Retailers And Vending Machine Operators,RET,0.0291,0.7268
+5090,13727.0,471302.0,RET-Gasoline Stations,RET,0.0291,0.7266
+5392,81351.0,2798403.0,"RET-Warehouse Clubs, Supercenters, And Other General Merchandise Retailers",RET,0.0291,0.7252
+6890,30360.0,1056963.0,FIN-Nondepository Credit Intermediation And Related Activities,FIN,0.0287,0.7165
+6991,51711.0,1809228.0,FIN-Insurance Carriers,FIN,0.0286,0.713
+6970,36984.0,1353345.0,"FIN-Securities, Commodities, Funds, Trusts, And Other Financial Investments",FIN,0.0273,0.6817
+7490,12355.0,452903.0,"PRF-Other Professional, Scientific, And Technical, Except Veterinary, Services",PRF,0.0273,0.6805
+8090,64472.0,2373553.0,MED-Outpatient Care Centers,MED,0.0272,0.6776
+6881,10771.0,405345.0,"FIN-Credit Unions, And Savings Institutions And Other Depository Credit Intermediation",FIN,0.0266,0.6629
+2190,18747.0,707598.0,MFG-Pharmaceutical And Medicine,MFG,0.0265,0.6609
+4981,5274.0,205943.0,RET-Specialty Food Retailers,RET,0.0256,0.6388
+9170,24137.0,948357.0,"SRV-Civic, Social, Advocacy Organizations, And Grantmaking And Giving Services",SRV,0.0255,0.6349
+5581,16004.0,633656.0,RET-Other Miscellaneous Retailers,RET,0.0253,0.63
+8690,5128.0,203331.0,ENT-Drinking Places (Alcoholic Beverages),ENT,0.0252,0.6291
+7690,38236.0,1520626.0,"PRF-Services To Buildings And Dwellings, Except Landscaping Services",PRF,0.0251,0.6273
+7770,30095.0,1201149.0,PRF-Landscaping Services,PRF,0.0251,0.625
+8564,8126.0,330301.0,"ENT-Independent Artists, Writers, And Performers",ENT,0.0246,0.6137
+7870,102998.0,4288681.0,"EDU-Junior Colleges, Colleges, Universities, And Professional Schools",EDU,0.024,0.5991
+8660,27056.0,1127594.0,ENT-Traveler Accommodation,ENT,0.024,0.5986
+6871,40889.0,1748274.0,"FIN-Monetary Authorities-Central Bank, And Commerical Banking",FIN,0.0234,0.5834
+7860,214981.0,9243988.0,EDU-Elementary And Secondary Schools,EDU,0.0233,0.5801
+5491,5496.0,237236.0,RET-Used Merchandise Retailers,RET,0.0232,0.5779
+5791,11587.0,511390.0,RET-Not Specified Retail Trade,RET,0.0227,0.5652
+7270,33400.0,1475150.0,PRF-Legal Services,PRF,0.0226,0.5648
+7970,36292.0,1603929.0,MED-Offices Of Physicians,MED,0.0226,0.5644
+0170,22163.0,995229.0,AGR-Crop Production,AGR,0.0223,0.5555
+8290,18950.0,870625.0,"MED-Residential Care Facilities, Except Skilled Nursing Facilities",MED,0.0218,0.543
+4971,51568.0,2387422.0,RET-Supermarkets And Other Grocery (Except Convenience) Retailers,RET,0.0216,0.5388
+7980,20666.0,975973.0,MED-Offices Of Dentists,MED,0.0212,0.5282
+8080,7462.0,355210.0,MED-Offices Of Other Health Practitioners,MED,0.021,0.524
+9090,10621.0,528974.0,SRV-Other Personal Services,SRV,0.0201,0.5009
+7280,22211.0,1109423.0,"PRF-Accounting, Tax Preparation, Bookkeeping, And Payroll Services",PRF,0.02,0.4994
+5071,17786.0,893982.0,RET-Pharmacies And Drug Retailers,RET,0.0199,0.4963
+6770,4471.0,226156.0,INF-Libraries And Archives,INF,0.0198,0.4932
+5081,9099.0,481400.0,"RET-Health And Personal Care, Except Pharmacies And Drug, Retailers",RET,0.0189,0.4715
+8370,31938.0,1711738.0,SCA-Individual And Family Services,SCA,0.0187,0.4654
+7470,11610.0,629778.0,"PRF-Advertising, Public Relations, And Related Services",PRF,0.0184,0.4599
+8270,24040.0,1312782.0,MED-Nursing Care Facilities (Skilled Nursing Facilities),MED,0.0183,0.4568
+7480,9041.0,494881.0,PRF-Veterinary Services,PRF,0.0183,0.4557
+6570,8350.0,480936.0,INF-Motion Pictures And Video Industries,INF,0.0174,0.4331
+7370,5881.0,346107.0,PRF-Specialized Design Services,PRF,0.017,0.4239
+8170,20014.0,1240159.0,MED-Home Health Care Services,MED,0.0161,0.4026
+8990,8577.0,538859.0,SRV-Nail Salons And Other Personal Care Services,SRV,0.0159,0.3971
+8680,124590.0,8133423.0,"ENT-Food Services And Drinking Places, except Alcoholic Beverages",ENT,0.0153,0.3821
+5382,3267.0,291140.0,RET-Department Stores,RET,0.0112,0.2799
+5171,8334.0,839252.0,RET-Clothing And Clothing Accessories Retailers,RET,0.0099,0.2477
+8980,7464.0,944501.0,SRV-Beauty Salons,SRV,0.0079,0.1971
+8470,10823.0,1412789.0,SCA-Child Care Services,SCA,0.0077,0.1911
+9290,3812.0,566017.0,SRV-Private Households,SRV,0.0067,0.168
