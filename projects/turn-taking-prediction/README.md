@@ -66,3 +66,7 @@ python -m turntaking.v2.tune_audio 0    # fine-tune, about an hour on 2 CPU core
 python -m turntaking.v2.final 1         # final test
 pytest -q
 ```
+
+## Reproducible follow-up audit
+
+See [the saved-prediction audit](POSTHOC_AUDIT.md) for the exact-rate timer comparison, paired bootstrap, calibration, tail latency and leave-one-meeting-series-out analysis. No new training or threshold selection was performed.

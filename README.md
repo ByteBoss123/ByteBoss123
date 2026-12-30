@@ -19,6 +19,12 @@ M.S. Data Analytics Engineering, George Mason University (May 2026). I build mac
 
 These are project evaluation results, not production metrics. Each repository covers its data, method and limitations.
 
+## Speech and conversational AI
+
+- [Turn-taking prediction](projects/turn-taking-prediction): on 5,215 saved held-out decisions from 22 AMI meetings, the development-selected Whisper ensemble saved 192 ms (14%) versus an exact-rate silence timer at 7.25% mid-turn interruption (95% meeting-series bootstrap interval 93–258 ms). Offline policy delay, not live inference latency. [Reproducible audit](projects/turn-taking-prediction/POSTHOC_AUDIT.md).
+- [Speaker-aware speech LLM](https://github.com/ByteBoss123/bytes_work/tree/main/speaker-aware-speech-llm): Whisper encoder, Qwen and LoRA for audio-to-transcript and intent; training and evaluation code. No new WER claim without model outputs.
+- [Agent trajectory evaluation](https://github.com/ByteBoss123/agent-trajectory-quality-eval): deterministic replay and outcome/consent audit of 1,980 public customer-service conversations; 55 passing conversations with writes flagged by a confirmation proxy.
+
 ## More work by area
 
 - **Data engineering:** [Kafka/Java event pipeline](https://github.com/ByteBoss123/newsfeed-event-pipeline) · [Market data reconciliation (Airflow)](https://github.com/ByteBoss123/market-data-reconciliation-pipeline) · [Card transaction features on EMR](https://github.com/ByteBoss123/Card-Transaction-Feature-Pipeline) · [Scala Spark data quality](https://github.com/ByteBoss123/grocery-retail-data-quality)

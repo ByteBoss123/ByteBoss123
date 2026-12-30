@@ -1,0 +1,516 @@
+{
+  "events": 5215,
+  "meetings": 22,
+  "meeting_series": 7,
+  "bootstrap_draws": 2000,
+  "seed": 0,
+  "design": "post-hoc audit; v2 development-selected policies unchanged",
+  "models": {
+    "Prosody features": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 324,
+      "interruption_rate": 0.0782608695652174,
+      "mean_wait_ms": 1350.9581395348837,
+      "median_wait_ms": 1400.0,
+      "p95_wait_ms": 1800.0,
+      "exact_rate_timer_expected_ms": 1329.142857142857,
+      "saved_ms": -21.815282392026567,
+      "relative_saved": -0.01641304565178267,
+      "auroc": 0.5721109987641838,
+      "average_precision": 0.2552098582607294,
+      "brier": 0.1627474122780441,
+      "calibration": {
+        "ece": 0.022662186001917536,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 86,
+            "confidence": 0.08936976744186047,
+            "observed_finished": 0.12790697674418605
+          },
+          {
+            "bin": 1,
+            "n": 2169,
+            "confidence": 0.15976666666666667,
+            "observed_finished": 0.16966343937298295
+          },
+          {
+            "bin": 2,
+            "n": 2274,
+            "confidence": 0.24397990325417765,
+            "observed_finished": 0.2233948988566403
+          },
+          {
+            "bin": 3,
+            "n": 626,
+            "confidence": 0.33354632587859423,
+            "observed_finished": 0.2715654952076677
+          },
+          {
+            "bin": 4,
+            "n": 60,
+            "confidence": 0.42987833333333325,
+            "observed_finished": 0.3
+          }
+        ]
+      }
+    },
+    "Speaker's earlier pauses": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 349,
+      "interruption_rate": 0.08429951690821257,
+      "mean_wait_ms": 1244.5581395348836,
+      "median_wait_ms": 1200.0,
+      "p95_wait_ms": 1800.0,
+      "exact_rate_timer_expected_ms": 1287.3846153846152,
+      "saved_ms": 42.82647584973165,
+      "relative_saved": 0.033266263506603215,
+      "auroc": 0.6344286035276936,
+      "average_precision": 0.3047930333080402,
+      "brier": 0.15780659038542666,
+      "calibration": {
+        "ece": 0.019379098753595385,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 613,
+            "confidence": 0.07543115823817292,
+            "observed_finished": 0.08482871125611746
+          },
+          {
+            "bin": 1,
+            "n": 1850,
+            "confidence": 0.1513881081081081,
+            "observed_finished": 0.1627027027027027
+          },
+          {
+            "bin": 2,
+            "n": 1665,
+            "confidence": 0.24639021021021018,
+            "observed_finished": 0.21861861861861862
+          },
+          {
+            "bin": 3,
+            "n": 909,
+            "confidence": 0.3404559955995599,
+            "observed_finished": 0.31133113311331134
+          },
+          {
+            "bin": 4,
+            "n": 176,
+            "confidence": 0.42967272727272726,
+            "observed_finished": 0.42045454545454547
+          },
+          {
+            "bin": 5,
+            "n": 2,
+            "confidence": 0.51635,
+            "observed_finished": 0.5
+          }
+        ]
+      }
+    },
+    "Smart Turn v3.2": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 274,
+      "interruption_rate": 0.06618357487922705,
+      "mean_wait_ms": 1404.6511627906978,
+      "median_wait_ms": 1600.0,
+      "p95_wait_ms": 1600.0,
+      "exact_rate_timer_expected_ms": 1411.5555555555554,
+      "saved_ms": 6.90439276485777,
+      "relative_saved": 0.004891336184171909,
+      "auroc": 0.6313218739467477,
+      "average_precision": 0.2824845158126563,
+      "brier": 0.15906041468839888,
+      "calibration": {
+        "ece": 0.020514132310642374,
+        "bins": [
+          {
+            "bin": 1,
+            "n": 2406,
+            "confidence": 0.14944933499584373,
+            "observed_finished": 0.13881961762261014
+          },
+          {
+            "bin": 2,
+            "n": 1346,
+            "confidence": 0.2522544576523031,
+            "observed_finished": 0.22585438335809807
+          },
+          {
+            "bin": 3,
+            "n": 1463,
+            "confidence": 0.3300557758031442,
+            "observed_finished": 0.2987012987012987
+          }
+        ]
+      }
+    },
+    "Whisper-small, frozen": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 307,
+      "interruption_rate": 0.07415458937198068,
+      "mean_wait_ms": 1196.7627906976743,
+      "median_wait_ms": 1200.0,
+      "p95_wait_ms": 2500.0,
+      "exact_rate_timer_expected_ms": 1353.8461538461538,
+      "saved_ms": 157.0833631484796,
+      "relative_saved": 0.11602748414376333,
+      "auroc": 0.788468823727671,
+      "average_precision": 0.4803079850431684,
+      "brier": 0.1341295924199425,
+      "calibration": {
+        "ece": 0.008045848513902217,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 1986,
+            "confidence": 0.05348242698892246,
+            "observed_finished": 0.052870090634441085
+          },
+          {
+            "bin": 1,
+            "n": 1172,
+            "confidence": 0.1457184300341297,
+            "observed_finished": 0.14505119453924914
+          },
+          {
+            "bin": 2,
+            "n": 687,
+            "confidence": 0.24657947598253277,
+            "observed_finished": 0.2430858806404658
+          },
+          {
+            "bin": 3,
+            "n": 437,
+            "confidence": 0.3483228832951945,
+            "observed_finished": 0.34553775743707094
+          },
+          {
+            "bin": 4,
+            "n": 379,
+            "confidence": 0.4440437994722955,
+            "observed_finished": 0.44327176781002636
+          },
+          {
+            "bin": 5,
+            "n": 233,
+            "confidence": 0.5457133047210301,
+            "observed_finished": 0.5321888412017167
+          },
+          {
+            "bin": 6,
+            "n": 198,
+            "confidence": 0.6432525252525253,
+            "observed_finished": 0.5606060606060606
+          },
+          {
+            "bin": 7,
+            "n": 86,
+            "confidence": 0.7467337209302325,
+            "observed_finished": 0.6511627906976745
+          },
+          {
+            "bin": 8,
+            "n": 35,
+            "confidence": 0.8330514285714284,
+            "observed_finished": 0.6
+          },
+          {
+            "bin": 9,
+            "n": 2,
+            "confidence": 0.91995,
+            "observed_finished": 1.0
+          }
+        ]
+      }
+    },
+    "Whisper-small, fine-tuned": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 302,
+      "interruption_rate": 0.07294685990338164,
+      "mean_wait_ms": 1180.2976744186049,
+      "median_wait_ms": 1040.0,
+      "p95_wait_ms": 1800.0,
+      "exact_rate_timer_expected_ms": 1366.153846153846,
+      "saved_ms": 185.85617173524116,
+      "relative_saved": 0.13604336895034547,
+      "auroc": 0.7806090326929559,
+      "average_precision": 0.4658777960942407,
+      "brier": 0.13529233170661553,
+      "calibration": {
+        "ece": 0.011490949185043132,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 2058,
+            "confidence": 0.0591801749271137,
+            "observed_finished": 0.061224489795918366
+          },
+          {
+            "bin": 1,
+            "n": 1247,
+            "confidence": 0.1428774659182037,
+            "observed_finished": 0.1475541299117883
+          },
+          {
+            "bin": 2,
+            "n": 596,
+            "confidence": 0.24432567114093964,
+            "observed_finished": 0.2600671140939597
+          },
+          {
+            "bin": 3,
+            "n": 381,
+            "confidence": 0.34900813648293966,
+            "observed_finished": 0.34908136482939633
+          },
+          {
+            "bin": 4,
+            "n": 322,
+            "confidence": 0.4518673913043479,
+            "observed_finished": 0.40683229813664595
+          },
+          {
+            "bin": 5,
+            "n": 300,
+            "confidence": 0.5498379999999999,
+            "observed_finished": 0.5333333333333333
+          },
+          {
+            "bin": 6,
+            "n": 238,
+            "confidence": 0.6446739495798318,
+            "observed_finished": 0.592436974789916
+          },
+          {
+            "bin": 7,
+            "n": 72,
+            "confidence": 0.7328625,
+            "observed_finished": 0.625
+          },
+          {
+            "bin": 8,
+            "n": 1,
+            "confidence": 0.8253,
+            "observed_finished": 0.0
+          }
+        ]
+      }
+    },
+    "Average of the two": {
+      "events": 5215,
+      "holds": 4140,
+      "finished": 1075,
+      "interruptions": 300,
+      "interruption_rate": 0.07246376811594203,
+      "mean_wait_ms": 1179.5162790697675,
+      "median_wait_ms": 1060.0,
+      "p95_wait_ms": 2240.0,
+      "exact_rate_timer_expected_ms": 1371.076923076923,
+      "saved_ms": 191.56064400715556,
+      "relative_saved": 0.13971546073232843,
+      "auroc": 0.7919449500056174,
+      "average_precision": 0.4841926385328129,
+      "brier": 0.1329197434151486,
+      "calibration": {
+        "ece": 0.008955263662511995,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 1956,
+            "confidence": 0.05803553169734151,
+            "observed_finished": 0.05265848670756646
+          },
+          {
+            "bin": 1,
+            "n": 1244,
+            "confidence": 0.14315570739549838,
+            "observed_finished": 0.14389067524115756
+          },
+          {
+            "bin": 2,
+            "n": 670,
+            "confidence": 0.24328597014925374,
+            "observed_finished": 0.23432835820895523
+          },
+          {
+            "bin": 3,
+            "n": 441,
+            "confidence": 0.34824580498866214,
+            "observed_finished": 0.35827664399092973
+          },
+          {
+            "bin": 4,
+            "n": 335,
+            "confidence": 0.4497167164179104,
+            "observed_finished": 0.45671641791044776
+          },
+          {
+            "bin": 5,
+            "n": 293,
+            "confidence": 0.548255290102389,
+            "observed_finished": 0.5255972696245734
+          },
+          {
+            "bin": 6,
+            "n": 195,
+            "confidence": 0.6484953846153847,
+            "observed_finished": 0.6051282051282051
+          },
+          {
+            "bin": 7,
+            "n": 75,
+            "confidence": 0.739896,
+            "observed_finished": 0.6666666666666666
+          },
+          {
+            "bin": 8,
+            "n": 6,
+            "confidence": 0.8187000000000001,
+            "observed_finished": 0.5
+          }
+        ]
+      },
+      "saved_ms_ci95": [
+        93.1197846683892,
+        258.4100100401608
+      ],
+      "by_series": {
+        "EN2003": {
+          "events": 250,
+          "holds": 205,
+          "finished": 45,
+          "interruptions": 17,
+          "interruption_rate": 0.08292682926829269,
+          "mean_wait_ms": 1404.0,
+          "median_wait_ms": 1600.0,
+          "p95_wait_ms": 2191.999999999999,
+          "exact_rate_timer_expected_ms": 1514.6666666666667,
+          "saved_ms": 110.66666666666691,
+          "relative_saved": 0.0730633802816903,
+          "auroc": 0.7508943089430894,
+          "average_precision": 0.42220453649272754,
+          "brier": 0.12884954972
+        },
+        "EN2004": {
+          "events": 250,
+          "holds": 200,
+          "finished": 50,
+          "interruptions": 7,
+          "interruption_rate": 0.035,
+          "mean_wait_ms": 1201.6,
+          "median_wait_ms": 1040.0,
+          "p95_wait_ms": 2260.0,
+          "exact_rate_timer_expected_ms": 1408.0,
+          "saved_ms": 206.39999999999992,
+          "relative_saved": 0.14659090909090905,
+          "auroc": 0.7742,
+          "average_precision": 0.4279006593843064,
+          "brier": 0.13637247816
+        },
+        "EN2005": {
+          "events": 1000,
+          "holds": 796,
+          "finished": 204,
+          "interruptions": 37,
+          "interruption_rate": 0.04648241206030151,
+          "mean_wait_ms": 1176.8627450980393,
+          "median_wait_ms": 1060.0,
+          "p95_wait_ms": 1800.0,
+          "exact_rate_timer_expected_ms": 1205.3333333333333,
+          "saved_ms": 28.470588235294024,
+          "relative_saved": 0.02362051015096296,
+          "auroc": 0.771886392748054,
+          "average_precision": 0.4575007990389389,
+          "brier": 0.13746127999
+        },
+        "ES2003": {
+          "events": 910,
+          "holds": 771,
+          "finished": 139,
+          "interruptions": 42,
+          "interruption_rate": 0.054474708171206226,
+          "mean_wait_ms": 1337.5539568345325,
+          "median_wait_ms": 1400.0,
+          "p95_wait_ms": 2260.0,
+          "exact_rate_timer_expected_ms": 1592.0,
+          "saved_ms": 254.4460431654676,
+          "relative_saved": 0.15982791656122336,
+          "auroc": 0.8314391288525599,
+          "average_precision": 0.46223160192216384,
+          "brier": 0.10252421968131868
+        },
+        "ES2006": {
+          "events": 959,
+          "holds": 755,
+          "finished": 204,
+          "interruptions": 52,
+          "interruption_rate": 0.06887417218543046,
+          "mean_wait_ms": 1173.8235294117649,
+          "median_wait_ms": 1040.0,
+          "p95_wait_ms": 2203.9999999999986,
+          "exact_rate_timer_expected_ms": 1424.0,
+          "saved_ms": 250.176470588235,
+          "relative_saved": 0.17568572372769312,
+          "auroc": 0.8114335800545384,
+          "average_precision": 0.49000370080050604,
+          "brier": 0.13308834729927008
+        },
+        "ES2014": {
+          "events": 953,
+          "holds": 751,
+          "finished": 202,
+          "interruptions": 67,
+          "interruption_rate": 0.08921438082556592,
+          "mean_wait_ms": 1138.019801980198,
+          "median_wait_ms": 1040.0,
+          "p95_wait_ms": 2260.0,
+          "exact_rate_timer_expected_ms": 1408.0,
+          "saved_ms": 269.9801980198018,
+          "relative_saved": 0.19174729972997287,
+          "auroc": 0.8266469789455644,
+          "average_precision": 0.5858342847570293,
+          "brier": 0.12470476037775448
+        },
+        "TS3012": {
+          "events": 893,
+          "holds": 662,
+          "finished": 231,
+          "interruptions": 78,
+          "interruption_rate": 0.11782477341389729,
+          "mean_wait_ms": 1079.5670995670996,
+          "median_wait_ms": 1040.0,
+          "p95_wait_ms": 1800.0,
+          "exact_rate_timer_expected_ms": 1176.0,
+          "saved_ms": 96.43290043290031,
+          "relative_saved": 0.08200076567423496,
+          "auroc": 0.7329749807091197,
+          "average_precision": 0.4925177478726691,
+          "brier": 0.16756693543113102
+        }
+      },
+      "leave_one_series_out": {
+        "EN2003": 190.29126213592207,
+        "EN2004": 190.1763602251405,
+        "EN2005": 211.8622273249138,
+        "ES2003": 175.9529914529916,
+        "ES2006": 172.29325897982628,
+        "ES2014": 154.8820160366553,
+        "TS3012": 213.92796208530785
+      }
+    }
+  },
+  "source_sha256": "a95ad2c04c9fef320672e6ac9f72ef64bd4ad84ea2b2d42796a2f7e46092a26a"
+}
