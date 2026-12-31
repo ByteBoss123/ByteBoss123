@@ -1,0 +1,10 @@
+llama-index-core
+langgraph
+weave==0.51.59
+emoji
+llama-cpp-python
+onnxruntime
+tokenizers<1
+scikit-learn
+numpy
+pytest

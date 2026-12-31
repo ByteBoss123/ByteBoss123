@@ -1,0 +1,6 @@
+*.db
+*.log
+__pycache__/
+.pytest_cache/
+dl/
+hvb/

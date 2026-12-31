@@ -1,0 +1,42 @@
+{
+ "calls": 81,
+ "rules": {
+  "reason_acc": 1.0,
+  "field_acc": 0.8333333333333334,
+  "fields": 120,
+  "call_all_correct": 0.7530864197530864
+ },
+ "zero_shot": {
+  "reason_acc": 0.2222222222222222,
+  "field_acc": 0.2833333333333333,
+  "fields": 120,
+  "call_all_correct": 0.13580246913580246
+ },
+ "three_examples": {
+  "reason_acc": 0.9876543209876543,
+  "field_acc": 0.8416666666666667,
+  "fields": 120,
+  "call_all_correct": 0.7777777777777778
+ },
+ "graph_final": {
+  "reason_acc": 0.9876543209876543,
+  "field_acc": 0.85,
+  "fields": 120,
+  "call_all_correct": 0.7901234567901234
+ },
+ "accepted_share": 0.8518518518518519,
+ "accepted_all_correct": 0.9130434782608695,
+ "reviewed_all_correct": 0.08333333333333333,
+ "wrong_calls_caught": "11 of 17",
+ "accepted": "63 of 69",
+ "field_gain_vs_zero_shot_ci95": [
+  0.44442204301075267,
+  0.6960945033751205
+ ],
+ "field_gain_vs_rules_ci95": [
+  -0.0408205085312813,
+  0.07088020247469057
+ ],
+ "median_sec_graph": 8.88899850845337,
+ "repaired": 18
+}
