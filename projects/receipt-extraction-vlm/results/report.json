@@ -1,0 +1,69 @@
+{
+ "vlm": {
+  "company": 0.662,
+  "date": 0.981,
+  "address": 0.593,
+  "total": 0.91,
+  "mean": 0.787,
+  "all_four": 0.367,
+  "receipts": 376
+ },
+ "ocr_rules": {
+  "company": 0.497,
+  "date": 0.854,
+  "address": 0.162,
+  "total": 0.787,
+  "mean": 0.575,
+  "all_four": 0.114,
+  "receipts": 376
+ },
+ "gain_ci95": [
+  0.187,
+  0.235
+ ],
+ "vlm_rotate4": {
+  "company": 0.68,
+  "date": 0.92,
+  "address": 0.38,
+  "total": 0.79,
+  "mean": 0.693,
+  "all_four": 0.24,
+  "receipts": 100
+ },
+ "vlm_clean_same_100": {
+  "company": 0.74,
+  "date": 0.97,
+  "address": 0.51,
+  "total": 0.92,
+  "mean": 0.785,
+  "all_four": 0.4,
+  "receipts": 100
+ },
+ "vlm_blur1.5": {
+  "company": 0.67,
+  "date": 0.89,
+  "address": 0.36,
+  "total": 0.91,
+  "mean": 0.708,
+  "all_four": 0.26,
+  "receipts": 100
+ },
+ "vlm_lowres3x": {
+  "company": 0.63,
+  "date": 0.8,
+  "address": 0.34,
+  "total": 0.89,
+  "mean": 0.665,
+  "all_four": 0.25,
+  "receipts": 100
+ },
+ "vlm_jpeg10": {
+  "company": 0.76,
+  "date": 0.94,
+  "address": 0.44,
+  "total": 0.92,
+  "mean": 0.765,
+  "all_four": 0.35,
+  "receipts": 100
+ }
+}

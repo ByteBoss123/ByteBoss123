@@ -1,0 +1,128 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: docextract
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: docextract-config
+  namespace: docextract
+data:
+  EXTRACT_MODE: "ocr"          # ocr | vlm | cascade
+  MAX_CONCURRENCY: "1"         # one OCR at a time per pod; scale out with replicas, not threads
+  MAX_UPLOAD_BYTES: "8388608"
+  VLM_BACKEND: "openai"
+  VLM_MODEL: "Qwen/Qwen2.5-VL-3B-Instruct"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docextract
+  namespace: docextract
+  labels: {app: docextract}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: docextract}
+  template:
+    metadata:
+      labels: {app: docextract}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: docextract:0.1.1
+          imagePullPolicy: IfNotPresent
+          # uvicorn finishes in-flight requests for up to 20s after SIGTERM
+          args: ["-m", "uvicorn", "docextract.service:app", "--host", "0.0.0.0", "--port", "8080",
+                 "--timeout-graceful-shutdown", "20"]
+          command: ["/usr/bin/python3"]
+          lifecycle:
+            preStop:
+              # Keep serving while the endpoint is removed from Service routing; without this,
+              # requests routed in the gap after SIGTERM were reset during a rolling update
+              # (1 of 25 failed in testing). Image has no shell, so sleep via Python.
+              exec:
+                command: ["/usr/bin/python3", "-c", "import time; time.sleep(8)"]
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: docextract-config}
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}
+            limits: {memory: "1536Mi"}   # no CPU limit: avoid CFS throttling on bursty OCR
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+          startupProbe:            # model load + warm-up; don't let liveness kill a cold pod
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docextract
+  namespace: docextract
+  labels: {app: docextract}
+spec:
+  selector: {app: docextract}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: docextract
+  namespace: docextract
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: docextract}
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+  behavior:
+    scaleUp: {stabilizationWindowSeconds: 0}
+    scaleDown: {stabilizationWindowSeconds: 120}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: docextract
+  namespace: docextract
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: docextract}

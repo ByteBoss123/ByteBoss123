@@ -1,0 +1,17 @@
+fastapi==0.142.2
+uvicorn==0.53.0
+python-multipart==0.0.32
+prometheus_client==0.26.0
+pillow==12.3.0
+numpy==2.5.3
+onnxruntime==1.29.0
+opencv-python-headless
+pyclipper==1.4.0
+PyYAML==6.0.3
+shapely==2.1.2
+six==1.17.0
+httpx
+# rapidocr_onnxruntime==1.2.3 is installed with --no-deps (it pins the GUI opencv build)
+
+boto3
+pytest
